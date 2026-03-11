@@ -1,27 +1,19 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# Intel Skylake mini PC (Lenovo M710q), full role.
 
-{ config, pkgs, vars, ... }:
-# let
-#   vars = import ./variables.nix;
-# in
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./../../drivers/intel-driver.nix
-      ./../../modules
-    ];  
-  # _module.args = { inherit vars; };
-  
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+_: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./disko.nix
+  ];
 
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  myConfig.apps.microvm = {
+    vms.dockerTest = true;
+    authorizedKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFyA0hju3CFIBjcjtlcNpuTKN+owszgOS8HZ747PDVO6 bensuperpc@server-1-m710q"
+    ];
+  };
 
   # Don't touch that unless you know what you're doing!
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
 }

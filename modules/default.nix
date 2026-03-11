@@ -1,18 +1,16 @@
-{ pkgs, inputs, vars, ... }:
+{
+  ...
+}:
 {
   imports = [
-    ./apps
-    ./services.nix
-    ./environment.nix
-    ./nixos.nix
-    ./font.nix
-    ./locales.nix
-    ./networking.nix
-    ./gui/kdeplasma.nix
+    ./common
+    ./drivers
+    ./gui
+    ./applications
   ];
 
-  environment.systemPackages = [
-    (pkgs.callPackage ./custom/lib/bs-thread-pool.nix { })
-    (pkgs.callPackage ./custom/lib/fake-function-framework.nix { })
-  ];
+  config = {
+    # Allow unfree packages
+    nixpkgs.config.allowUnfree = true;
+  };
 }

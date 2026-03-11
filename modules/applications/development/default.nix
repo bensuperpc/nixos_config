@@ -1,0 +1,20 @@
+{
+  ...
+}:
+
+{
+  imports = [
+    ./ide.nix
+    ./dev.nix
+    ./qt6.nix
+    ./python.nix
+    ./modeling.nix
+    ./databases.nix
+    ./benchmark.nix
+    ./documentation.nix
+    ./nixtools.nix
+    ./cpp-tools.nix
+    ./rust.nix
+    ./go.nix
+  ];
+}
