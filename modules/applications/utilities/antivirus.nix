@@ -24,7 +24,7 @@ in
   config = lib.mkMerge [
     generated.config
     (lib.mkIf cfg.enable {
-      myConfig.system.impermanence.persistDirectories = [ "/var/lib/clamav" ];
+      environment.persistence."/persist".directories = [ "/var/lib/clamav" ];
     })
   ];
 }

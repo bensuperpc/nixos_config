@@ -1,20 +1,7 @@
 { config, varsHost, ... }:
 
-let
-  ntpServers = [
-    "0.pool.ntp.org"
-    "1.pool.ntp.org"
-    "2.pool.ntp.org"
-    "3.pool.ntp.org"
-  ];
-in
 {
-  services.timesyncd = {
-    enable = true;
-    servers = ntpServers;
-  };
-
-  myConfig.system.impermanence.persistDirectories = [
+  environment.persistence."/persist".directories = [
     "/var/lib/NetworkManager"
     "/etc/NetworkManager/system-connections"
   ];

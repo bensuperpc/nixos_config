@@ -10,7 +10,7 @@ let
 in
 {
   config = lib.mkIf (cfg.desktop == "lxqt") {
-    myConfig.system.impermanence.persistDirectories = [ "/var/lib/sddm" ];
+    environment.persistence."/persist".directories = [ "/var/lib/sddm" ];
 
     services = {
       xserver = {

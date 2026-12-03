@@ -37,7 +37,7 @@ in
   config = lib.mkMerge [
     generated.config
     (lib.mkIf generated.anyEnabled {
-      myConfig.system.impermanence.persistDirectories = [ "/var/lib/libvirt" ];
+      environment.persistence."/persist".directories = [ "/var/lib/libvirt" ];
 
       virtualisation.libvirtd = {
         enable = true;

@@ -42,10 +42,10 @@ $(1).build:
 
 # Colmena only knows hosts with an `ip` (see flake/hosts.nix).
 $(1).push:
-	@colmena apply $(COLMENA_FLAGS) $(COLMENA_BUILD_FLAGS) --on $(1)
+	@$(NIX) run --inputs-from . colmena -- apply $(COLMENA_FLAGS) $(COLMENA_BUILD_FLAGS) --on $(1)
 
 $(1).boot:
-	@colmena apply boot $(COLMENA_FLAGS) $(COLMENA_BUILD_FLAGS) --reboot --on $(1)
+	@$(NIX) run --inputs-from . colmena -- apply boot $(COLMENA_FLAGS) $(COLMENA_BUILD_FLAGS) --reboot --on $(1)
 
 $(1).vm:
 	@$(NIX) build .$(HASH)nixosConfigurations.$(1).config.system.build.vm --show-trace

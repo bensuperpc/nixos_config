@@ -3,6 +3,7 @@
     {
       pkgs,
       pkgsSets,
+      inputs',
       ...
     }:
     {
@@ -12,6 +13,7 @@
 
       devShells = import ../devshells {
         inherit pkgsSets;
+        inherit (inputs'.colmena.packages) colmena;
       };
     };
 }

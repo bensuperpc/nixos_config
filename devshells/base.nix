@@ -1,8 +1,10 @@
-{ pkgs }:
+{ pkgs, colmena }:
 
 pkgs.mkShellNoCC {
-  packages = with pkgs; [
+  packages = [
     colmena
+  ]
+  ++ (with pkgs; [
     sops
     age
     ssh-to-age
@@ -11,5 +13,5 @@ pkgs.mkShellNoCC {
     nixfmt-tree
     deadnix
     statix
-  ];
+  ]);
 }

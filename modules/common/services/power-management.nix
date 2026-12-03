@@ -32,7 +32,7 @@ in
       };
     })
     (lib.mkIf config.services.power-profiles-daemon.enable {
-      myConfig.system.impermanence.persistDirectories = [ "/var/lib/power-profiles-daemon" ];
+      environment.persistence."/persist".directories = [ "/var/lib/power-profiles-daemon" ];
     })
   ];
 }

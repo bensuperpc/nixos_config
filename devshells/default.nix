@@ -1,5 +1,6 @@
 {
   pkgsSets,
+  colmena,
   ...
 }:
 let
@@ -7,7 +8,10 @@ let
   inherit (pkgsSets) unstable;
 in
 {
-  default = import ./base.nix { pkgs = stable; };
+  default = import ./base.nix {
+    pkgs = stable;
+    inherit colmena;
+  };
   qt6 = import ./qt6.nix { pkgs = stable; };
   gcc = import ./gcc.nix { pkgs = stable; };
   gcc-arm64 = import ./gcc-cross.nix {

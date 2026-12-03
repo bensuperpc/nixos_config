@@ -26,7 +26,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    myConfig.system.impermanence.persistDirectories = [ "/var/lib/flatpak" ];
+    environment.persistence."/persist".directories = [ "/var/lib/flatpak" ];
 
     services.flatpak = {
       enable = true;

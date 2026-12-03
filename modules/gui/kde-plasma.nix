@@ -16,7 +16,6 @@ let
       integration = {
         description = "Install Plasma themes, KIO helpers, system tools and KDE Connect";
         packages = with pkgs; [
-          kdePackages.breeze-plymouth
           kdePackages.oxygen
           # https://github.com/NixOS/nixpkgs/issues/594966, remove with KF 6.33
           (kdePackages.oxygen-icons.overrideAttrs (old: {
@@ -162,7 +161,7 @@ in
       generated.config
       {
         # Greeter state (last user and session).
-        myConfig.system.impermanence.persistDirectories = [
+        environment.persistence."/persist".directories = [
           {
             directory = "/var/lib/plasmalogin";
             user = "plasmalogin";
@@ -181,6 +180,8 @@ in
 
           xserver.enable = true;
         };
+
+        boot.plymouth.theme = "breeze";
 
         # Installs KDE Connect and opens its TCP/UDP 1714-1764 range.
         programs.kdeconnect.enable = cfg.plasma.integration;

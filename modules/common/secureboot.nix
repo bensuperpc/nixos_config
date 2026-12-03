@@ -21,7 +21,7 @@ in
 
   config = lib.mkMerge [
     {
-      myConfig.system.impermanence.persistDirectories = [ cfg.pkiBundle ];
+      environment.persistence."/persist".directories = [ cfg.pkiBundle ];
     }
     (lib.mkIf cfg.enable {
       boot.loader.systemd-boot.enable = lib.mkForce false;

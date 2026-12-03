@@ -26,7 +26,7 @@ in
   config = lib.mkMerge [
     generated.config
     (lib.mkIf cfg.enable {
-      myConfig.system.impermanence.persistDirectories = [
+      environment.persistence."/persist".directories = [
         "/var/lib/bluetooth"
         "/var/lib/systemd/rfkill"
       ];

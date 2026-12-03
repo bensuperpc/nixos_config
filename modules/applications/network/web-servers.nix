@@ -50,7 +50,7 @@ in
         haproxy.enable = lib.mkIf cfg.services.haproxy true;
       };
 
-      myConfig.system.impermanence.persistDirectories = lib.mkIf cfg.services.caddy [ "/var/lib/caddy" ];
+      environment.persistence."/persist".directories = lib.mkIf cfg.services.caddy [ "/var/lib/caddy" ];
     }
   ];
 }

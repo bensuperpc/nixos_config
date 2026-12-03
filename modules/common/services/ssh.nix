@@ -51,7 +51,7 @@ in
         };
       };
 
-      myConfig.system.impermanence.persistDirectories = lib.mkIf cfg.fail2ban.enable [
+      environment.persistence."/persist".directories = lib.mkIf cfg.fail2ban.enable [
         "/var/lib/fail2ban"
       ];
 

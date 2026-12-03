@@ -33,7 +33,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    myConfig.system.impermanence.persistDirectories = [ "/var/lib/cups" ];
+    environment.persistence."/persist".directories = [ "/var/lib/cups" ];
 
     # services.avahi = {
     #   enable = true;

@@ -20,10 +20,6 @@
       url = "github:nix-community/lanzaboote/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # lanzaboote-stable = {
-    #   url = "github:nix-community/lanzaboote/latest";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/main";
@@ -54,10 +50,6 @@
       url = "github:nix-community/disko/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # disko-stable = {
-    #   url = "github:nix-community/disko/latest";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     sops-nix = {
       url = "github:Mic92/sops-nix/master";

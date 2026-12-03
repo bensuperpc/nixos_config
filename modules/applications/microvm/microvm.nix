@@ -25,7 +25,7 @@ in
       microvm.host.enable = cfg.host;
     }
     (lib.mkIf cfg.host {
-      myConfig.system.impermanence.persistDirectories = [ "/var/lib/microvms" ];
+      environment.persistence."/persist".directories = [ "/var/lib/microvms" ];
     })
   ];
 }

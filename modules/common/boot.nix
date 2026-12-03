@@ -34,6 +34,8 @@ in
       zramSettings.zram-size = "ram * 0.20";
     };
 
+    plymouth.enable = true;
+
     kernelParams = bootKernelParams;
   };
   environment.systemPackages = bootPackages;

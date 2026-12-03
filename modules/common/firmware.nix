@@ -13,7 +13,7 @@ in
     moduleHelpers.mkEnabledOption "Enable firmware management";
 
   config = lib.mkIf cfg.enable {
-    myConfig.system.impermanence.persistDirectories = [ "/var/lib/fwupd" ];
+    environment.persistence."/persist".directories = [ "/var/lib/fwupd" ];
 
     hardware.enableAllFirmware = true;
 

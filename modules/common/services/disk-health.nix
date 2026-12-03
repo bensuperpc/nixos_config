@@ -24,7 +24,7 @@ in
         systemd.services.smartd.unitConfig.ConditionVirtualization = "no";
       }
       (lib.mkIf rootIsBtrfs {
-        myConfig.system.impermanence.persistDirectories = [ "/var/lib/btrfs" ];
+        environment.persistence."/persist".directories = [ "/var/lib/btrfs" ];
 
         services.btrfs.autoScrub = {
           enable = true;

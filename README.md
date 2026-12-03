@@ -188,7 +188,7 @@ Roles are defined in `lib/role-presets.nix` and provide a default list of profil
 | `full`        | `platform/kde-plasma`                                                       | `workstation` + `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files`, `apps/docker`, `apps/games`, `apps/ai`                                                                                                                                                           | `policy/kernel-latest`  |
 | `family`      | `platform/kde-plasma`                                                       | `desktop` + `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files`                                                                                                                                                                                                       | `policy/kernel-latest`  |
 
-With impermanence, each module adds the directories it needs to `myConfig.system.impermanence.persistDirectories`
+With impermanence, each module adds the directories it needs to `environment.persistence."/persist".directories`
 when it is enabled; add host-specific ones to the same option.
 
 ## Profile Reference
