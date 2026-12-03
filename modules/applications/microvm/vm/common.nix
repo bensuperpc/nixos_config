@@ -1,4 +1,4 @@
-{ vmName, ... }:
+{ config, ... }:
 {
   system.stateVersion = "26.05";
 
@@ -6,7 +6,7 @@
     hypervisor = "qemu";
     shares = [
       {
-        source = "/var/lib/microvms/${vmName}/shared";
+        source = "/var/lib/microvms/${config.networking.hostName}/shared";
         mountPoint = "/mnt/shared";
         tag = "shared";
         proto = "virtiofs";
@@ -43,8 +43,6 @@
   };
 
   boot.initrd.availableKernelModules = [ "qemu_fw_cfg" ];
-
-  networking.hostName = vmName;
 
   users.users.root.hashedPasswordFile = "/run/credentials/@system/root-password-hash";
 }

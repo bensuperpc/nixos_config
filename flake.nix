@@ -69,8 +69,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixpkgs-esp-dev.url = "github:mirrexagon/nixpkgs-esp-dev";
-
     colmena = {
       url = "github:zhaofengli/colmena/main";
       inputs.nixpkgs.follows = "nixpkgs";

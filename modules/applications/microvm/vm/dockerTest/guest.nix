@@ -1,10 +1,11 @@
-{ pkgs, ... }:
-{
+_: {
+  imports = [ ./containers.nix ];
+
+  networking.hostName = "dockerTest";
+
   microvm = {
     vcpu = 2;
     mem = 1024;
-    shares = [
-    ];
     interfaces = [
       {
         type = "user";
@@ -49,9 +50,6 @@
         dates = "weekly";
       };
     };
-    oci-containers = {
-      backend = "docker";
-      containers = import ./containers.nix { inherit pkgs; };
-    };
+    oci-containers.backend = "docker";
   };
 }

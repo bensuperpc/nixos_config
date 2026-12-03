@@ -1,9 +1,9 @@
-{ pkgs }:
+{ pkgs, ... }:
 let
   indexHtml = pkgs.writeText "index.html" "microvm-net is up";
 in
 {
-  caddy = {
+  virtualisation.oci-containers.containers.caddy = {
     autoStart = true;
     # readOnly = true;
     image = "caddy:alpine";

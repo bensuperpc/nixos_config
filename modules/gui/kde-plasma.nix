@@ -18,7 +18,12 @@ let
         packages = with pkgs; [
           kdePackages.breeze-plymouth
           kdePackages.oxygen
-          kdePackages.oxygen-icons
+          # https://github.com/NixOS/nixpkgs/issues/594966, remove with KF 6.33
+          (kdePackages.oxygen-icons.overrideAttrs (old: {
+            postInstall = (old.postInstall or "") + ''
+              find $out/share/icons -name '* *' -delete
+            '';
+          }))
           kdePackages.oxygen-sounds
 
           kdePackages.kholidays
