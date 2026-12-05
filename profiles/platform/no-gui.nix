@@ -4,6 +4,8 @@ let
 in
 {
   myConfig.apps.desktop.fonts.enable = lib.mkDefault false;
+  myConfig.system.audio.enable = lib.mkDefault false;
+  boot.plymouth.enable = false;
 
   # Headless platform: fail if another profile or module pulls in a graphical stack or GUI apps.
   assertions = [

@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   bootKernelParams = [
@@ -34,7 +39,7 @@ in
       zramSettings.zram-size = "ram * 0.20";
     };
 
-    plymouth.enable = true;
+    plymouth.enable = lib.mkDefault true;
 
     kernelParams = bootKernelParams;
   };

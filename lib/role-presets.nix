@@ -2,13 +2,15 @@ let
   kdePlasma = [ "platform/kde-plasma" ];
   latestKernel = [ "policy/kernel-latest" ];
 
-  desktopApps = [
+  baseDesktopApps = [
     "apps/desktop-runtime"
     "apps/desktop"
     "apps/multimedia"
     "apps/utilities"
     "apps/office"
   ];
+
+  desktopApps = baseDesktopApps ++ [ "apps/utilities-advanced" ];
 
   workstationApps = desktopApps ++ [
     "apps/dev-all"
@@ -23,7 +25,7 @@ let
     "apps/files"
   ];
 
-  familyApps = desktopApps ++ everydayApps;
+  familyApps = baseDesktopApps ++ everydayApps;
 
   fullApps =
     workstationApps
@@ -42,6 +44,7 @@ in
   server = [
     "platform/no-gui"
     "apps/docker"
+    "policy/kernel-lts"
   ];
 
   desktop = mkGraphicalRole desktopApps;

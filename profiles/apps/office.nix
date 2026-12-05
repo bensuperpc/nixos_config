@@ -8,7 +8,6 @@
     };
 
     printing.enable = true;
-    printing3d.enable = true;
 
     fonts.nerdFonts = true;
   };

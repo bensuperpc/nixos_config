@@ -1,7 +1,7 @@
-{ moduleHelpers, ... }:
+{ lib, moduleHelpers, ... }:
 {
   myConfig.gui = {
-    desktop = "plasma";
+    desktop = lib.mkDefault "plasma";
     plasma = moduleHelpers.mkDefaults {
       integration = true;
       utilities = true;
