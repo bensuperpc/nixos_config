@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   ...
 }:
 
@@ -10,7 +9,11 @@ let
 in
 {
   options.myConfig.system.secureDns = {
-    enable = moduleHelpers.mkEnabledOption "local DNS resolver (unbound) forwarding to DoH through dnscrypt-proxy";
+    enable =
+      lib.mkEnableOption "local DNS resolver (unbound) forwarding to DoH through dnscrypt-proxy"
+      // {
+        default = true;
+      };
 
     localData = lib.mkOption {
       type = lib.types.listOf lib.types.str;

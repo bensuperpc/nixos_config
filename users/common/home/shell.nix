@@ -44,7 +44,7 @@
           # "ssh-agent"
           # "gpg-agent"
         ]
-        ++ lib.optionals osConfig.myConfig.apps.docker.enable [
+        ++ lib.optionals osConfig.virtualisation.docker.enable [
           "docker"
           "docker-compose"
         ];

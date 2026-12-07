@@ -1,14 +1,6 @@
-{
-  config,
-  osConfig,
-  lib,
-  moduleHelpers,
-  ...
-}:
+_:
 
 let
-  cfg = config.myConfig.apps.chromium;
-
   chromiumExtensions = [
     "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
     "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
@@ -20,11 +12,7 @@ let
   ];
 in
 {
-  options.myConfig.apps.chromium.enable =
-    moduleHelpers.mkBoolOption osConfig.myConfig.apps.network.browser.core "Chromium with its extensions (follows the system `apps.network.browser.core` toggle by default)";
-
-  config.programs.chromium = lib.mkIf cfg.enable {
-    enable = true;
+  programs.chromium = {
     extensions = chromiumExtensions;
   };
 }

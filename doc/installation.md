@@ -1,6 +1,42 @@
 # Installation
 
-To install on a new machine, you need a live USB with the NixOS installer, the example below uses the `server-1-m710q` target, but you can copy `server-1-m710q` and update ip, name, the `definition.nix` and `disko.nix` files for a new host, then add it to `systems/systems.nix`.
+To install on a new machine, you need a live USB with the NixOS installer, the commands below use `server-1-m710q`, replace it with the name of your host.
+
+A new host is a `systems/<name>/` folder with three files: `hardware-configuration.nix` (generated below), `disko.nix`:
+
+```nix
+import ../../lib/disko-presets.nix {
+  device = "/dev/disk/by-id/...";
+}
+```
+
+and `configuration.nix`:
+
+```nix
+_: {
+  imports = [
+    ./hardware-configuration.nix
+    ./disko.nix
+    ../../roles/family.nix
+    ../../users/bensuperpc/system.nix
+  ];
+
+  myConfig = {
+    drivers.gpu.intel = {
+      enable = true;
+      generation = "skylake";
+    };
+    system = {
+      tpm.enable = true;
+      impermanence.enable = true;
+    };
+  };
+
+  system.stateVersion = "26.11";
+}
+```
+
+The host is added to `systems/hosts.nix` once enrolled in sops (below).
 
 A host is enrolled in sops-nix **before** it is installed: its SSH host key is generated from the live USB (below), so the system is installed once, directly with its real role.
 
@@ -26,7 +62,7 @@ sudo nix run --extra-experimental-features "nix-command flakes" --inputs-from . 
 
 ## Enroll the host in sops-nix
 
-Generate the SSH host key of the new system, sops-nix decrypts the host secrets with it (`/mnt/persist/etc/ssh` with `platform/impermanence`, `/mnt/etc/ssh` without):
+Generate the SSH host key of the new system, sops-nix decrypts the host secrets with it (`/mnt/persist/etc/ssh` with `myConfig.system.impermanence.enable = true`, `/mnt/etc/ssh` without):
 
 ```bash
 sudo mkdir -p /mnt/persist/etc/ssh
@@ -43,7 +79,7 @@ nix shell --extra-experimental-features "nix-command flakes" nixpkgs#ssh-to-age 
 The next steps run on the admin PC, from the repository root:
 
 ```bash
-nix shell nixpkgs#sops nixpkgs#ssh-to-age nixpkgs#mkpasswd nixpkgs#jq
+nix shell nixpkgs#sops nixpkgs#ssh-to-age nixpkgs#mkpasswd
 export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
 HOST=server-1-m710q
 IP=192.168.1.26
@@ -76,10 +112,11 @@ creation_rules:
 file, readable by the admin key and that host only:
 
 ```bash
-# New file: `sops edit` creates it encrypted for the rule of step 3 (write any placeholder key,
-# e.g. `bensuperpc: {}`, save and quit), then set the password hash
+# New file: print the password hash, then paste it in the editor as
+#   bensuperpc:
+#     password: "<hash>"
+mkpasswd -m yescrypt
 sops edit systems/$HOST/secrets.yaml
-mkpasswd -m yescrypt | jq -R . | sops set --value-stdin systems/$HOST/secrets.yaml '["bensuperpc"]["password"]'
 
 # Existing file (reinstall, host key change): re-encrypt it for the new recipient instead
 sops updatekeys -y systems/$HOST/secrets.yaml
@@ -92,8 +129,8 @@ grep 'recipient:' systems/$HOST/secrets.yaml
 sops decrypt systems/$HOST/secrets.yaml > /dev/null && echo OK
 ```
 
-**5. Declare the recipient in `systems/<host>/definition.nix`** (`ageRecipient = "age1...";`, the output of step 1)
-and set `enabled = true`
+**5. Declare the recipient in `systems/<host>/configuration.nix`** (`myConfig.system.ageRecipient = "age1...";`, the output of step 1)
+and add the host to `systems/hosts.nix`.
 
 **Reinstalling an enrolled host** formats its disk, hence a new host key: generate it the same way,
 then redo steps 1 and 3 with it (replace the old key in `.sops.yaml` and `ageRecipient`, `sops updatekeys`).
@@ -103,22 +140,21 @@ then redo steps 1 and 3 with it (replace the old key in `.sops.yaml` and `ageRec
 Secrets live in `systems/<host>/secrets.yaml`, Run these from the repository root on the admin PC:
 
 ```bash
-nix --extra-experimental-features "nix-command flakes" shell nixpkgs#sops nixpkgs#jq nixpkgs#mkpasswd
+nix --extra-experimental-features "nix-command flakes" shell nixpkgs#sops nixpkgs#mkpasswd
 export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
 File=systems/server-1-m710q/secrets.yaml
 ```
 
 | Task | Command |
 | --- | --- |
-| Edit the whole file (opens `$EDITOR`, re-encrypts on save) | `sops edit $File` |
-| Add or change a value (from stdin, not visible in `ps`) | `printf '%s' 'the value' \| jq -R . \| sops set --value-stdin $File '["api"]["token"]'` |
-| Change the `bensuperpc` password | `mkpasswd -m yescrypt \| jq -R . \| sops set --value-stdin $File '["bensuperpc"]["password"]'` |
-| Remove a value (or a whole branch: `'["api"]'`) | `sops unset $File '["api"]["token"]'` |
+| Add, change or remove a value (opens `$EDITOR`, re-encrypts on save) | `sops edit $File` |
+| Change the `bensuperpc` password | `mkpasswd -m yescrypt`, then paste the hash with `sops edit $File` |
 | Read one value | `sops decrypt --extract '["api"]["token"]' $File` |
 | List the keys without values | `sops decrypt $File \| grep -v '^ '` or read the plaintext key names in `$File` |
 | After editing `.sops.yaml` recipients (key added, removed or replaced) | `sops updatekeys -y $File` |
 
-`sops set --value-stdin` expects a JSON value, hence `jq -R .` to turn a raw line into a JSON string.
+Do not use `sops set`: it once left this repository's secrets file with a wrong MAC and a missing key.
+After any change, check that the **whole** file decrypts before deploying: `sops decrypt $File > /dev/null && echo OK`.
 
 A new secret must also be declared in Nix, in the module that uses it, then referenced by path:
 
@@ -154,11 +190,11 @@ Then reboot into the installed system, the next sections run on it.
 
 ## Secure Boot (Lanzaboote)
 
-Skip this section if this host won't use `platform/secureboot`, go straight to [Enroll TPM2 for LUKS auto-unlock](#enroll-tpm2-for-luks-auto-unlock) below.
+Skip this section if this host won't use `myConfig.system.secureboot.enable = true`, go straight to [Enroll TPM2 for LUKS auto-unlock](#enroll-tpm2-for-luks-auto-unlock) below.
 
 **Do this before enrolling TPM2**
 
-`platform/secureboot` swaps `systemd-boot` for [Lanzaboote](https://github.com/nix-community/lanzaboote), which signs the boot stub and kernel so the firmware can verify them.
+`myConfig.system.secureboot.enable = true` swaps `systemd-boot` for [Lanzaboote](https://github.com/nix-community/lanzaboote), which signs the boot stub and kernel so the firmware can verify them.
 
 The keys are enrolled in the firmware last, once everything on the ESP is signed:
 
@@ -169,7 +205,7 @@ findmnt /var/lib/sbctl   # impermanence only: must list a mount
 sudo sbctl create-keys
 ```
 
-2. Add `"platform/secureboot"` to the host's `profiles` in `systems/<host>/definition.nix`.
+2. Enable `myConfig.system.secureboot.enable = true;` in `systems/<host>/configuration.nix`.
 3. Rebuild and switch, this is the step that signs the Lanzaboote stub and kernels with the keys of step 1, then check the result (the kernel images under `/boot/EFI/nixos/` are expected to stay unsigned):
 
 ```bash

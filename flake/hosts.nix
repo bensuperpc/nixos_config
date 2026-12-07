@@ -9,6 +9,10 @@ let
       nixpkgs = inputs.nixpkgs-2605;
       homeManager = inputs.home-manager-2605;
     };
+    stable-2611 = {
+      nixpkgs = inputs.nixpkgs-2611;
+      homeManager = inputs.home-manager-2611;
+    };
     unstable = {
       nixpkgs = inputs.nixpkgs-unstable;
       homeManager = inputs.home-manager;
@@ -26,25 +30,52 @@ let
     ) channels
   );
 
-  moduleHelpers = import ../lib/module-helpers.nix { inherit lib; };
+  hosts = lib.mapAttrs (
+    name: host:
+    let
+      unknown = removeAttrs host [
+        "ip"
+        "port"
+        "deployUser"
+        "channel"
+      ];
+    in
+    lib.throwIfNot (
+      unknown == { }
+    ) "systems/hosts.nix: unknown field(s) for ${name}: ${toString (lib.attrNames unknown)}" host
+  ) (import ../systems/hosts.nix);
+  deployableHosts = lib.filterAttrs (_: host: host ? ip) hosts;
 
-  specialArgs = { inherit inputs moduleHelpers; };
+  channelName = host: host.channel or "unstable";
 
-  mkHostConfig = import ../lib/mksystem.nix {
-    inherit
-      inputs
-      moduleHelpers
-      pkgsCache
-      channels
-      ;
-  };
-  hosts = import ../systems/systems.nix {
-    inherit lib;
-    channels = lib.attrNames channels;
-  };
+  specialArgs = { inherit inputs; };
 
-  hostConfigs = lib.mapAttrs mkHostConfig hosts;
-  deployableHostConfigs = lib.filterAttrs (_: cfg: cfg.host.ip != null) hostConfigs;
+  hostModules = name: host: [
+    ../systems/${name}/configuration.nix
+    ../modules
+    channels.${channelName host}.homeManager.nixosModules.home-manager
+    inputs.impermanence.nixosModules.impermanence
+    inputs.disko.nixosModules.disko
+    inputs.sops-nix.nixosModules.sops
+    inputs.lanzaboote.nixosModules.lanzaboote
+    inputs.microvm.nixosModules.host
+    inputs.nix-flatpak.nixosModules.nix-flatpak
+    inputs.nix-index-database.nixosModules.nix-index
+    {
+      networking.hostName = name;
+      services.openssh.ports = [ (host.port or 22) ];
+      _module.args.pkgsSets = pkgsCache.x86_64-linux;
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        sharedModules = [
+          inputs.plasma-manager.homeModules.plasma-manager
+          inputs.nix-flatpak.homeManagerModules.nix-flatpak
+          inputs.sops-nix.homeManagerModules.sops
+        ];
+      };
+    }
+  ];
 
   nixosSystemParity = nixpkgs: {
     nixpkgs.flake.source = nixpkgs.outPath;
@@ -57,31 +88,33 @@ in
 {
   flake = {
     nixosConfigurations = lib.mapAttrs (
-      _: cfg:
-      channels.${cfg.channel}.nixpkgs.lib.nixosSystem {
-        inherit (cfg) system modules;
+      name: host:
+      channels.${channelName host}.nixpkgs.lib.nixosSystem {
+        modules = hostModules name host;
         inherit specialArgs;
       }
-    ) hostConfigs;
+    ) hosts;
 
     colmenaHive = inputs.colmena.lib.makeHive (
       {
         meta = {
           nixpkgs = pkgsCache.x86_64-linux.unstable;
-          nodeNixpkgs = lib.mapAttrs (_: cfg: pkgsCache.${cfg.system}.${cfg.channel}) deployableHostConfigs;
+          nodeNixpkgs = lib.mapAttrs (_: host: pkgsCache.x86_64-linux.${channelName host}) deployableHosts;
           inherit specialArgs;
         };
       }
-      // lib.mapAttrs (_: cfg: {
+      // lib.mapAttrs (name: host: {
         deployment = {
-          targetHost = cfg.host.ip;
-          targetUser = cfg.host.deployUser;
-          targetPort = cfg.host.port;
+          targetHost = host.ip;
+          targetUser = host.deployUser or "bensuperpc";
+          targetPort = host.port or 22;
           buildOnTarget = true;
           allowLocalDeployment = true;
         };
-        imports = cfg.modules ++ [ (nixosSystemParity channels.${cfg.channel}.nixpkgs) ];
-      }) deployableHostConfigs
+        imports = hostModules name host ++ [
+          (nixosSystemParity channels.${channelName host}.nixpkgs)
+        ];
+      }) deployableHosts
     );
   };
   perSystem =

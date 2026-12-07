@@ -12,8 +12,8 @@ This repository contains my personal NixOS flake used to manage my desktops, ser
 - Flake-based configuration deployed with Colmena (checked to build exactly `nixosConfigurations`)
 - Home Manager and KDE Plasma 6 desktop environment
 - Declarative disk partitioning with **disko** and impermanence
-- Role-based composition (`minimal`, `server`, `desktop`, `workstation`, `full`, `family`)
-- Profile-driven capabilities via a single `profiles` list (`platform/*`, `apps/*`, `policy/*`)
+- Composition by imports: a host picks a role (`roles/`), app bundles (`apps/`) and users
+- Typed `myConfig.*` options for hardware and system settings
 - Shared user configuration across hosts via `users/<name>/`
 - Deterministic package versions + individual packages pinned to the stable channel via `pkgsSets`
 - Per-host nixpkgs channel (`unstable` by default, `stable-2605`)
@@ -37,49 +37,39 @@ This repository contains my personal NixOS flake used to manage my desktops, ser
 │   └── hosts.nix        # Package sets, hosts, Colmena hive
 ├── flake.lock           # Flake lock file
 ├── flake.nix            # Flake inputs
+├── apps                 # App bundles: plain package and service files, `<theme>-all` imports `<theme>-*`
 ├── lib
-│   ├── disko-presets.nix   # Shared GPT + ESP + LUKS + btrfs layout
-│   ├── host-schema.nix  # Host options (typed), validation and role wiring
-│   ├── mksystem.nix     # Per-host NixOS configuration builder
-│   ├── module-helpers.nix  # Shared helpers (mkEnabledOption, mkPackageGroupModule, mkDefaults)
-│   └── role-presets.nix    # Default profile sets for each role
+│   └── disko-presets.nix   # Shared GPT + ESP + LUKS + btrfs layout
 ├── Makefile
-├── modules
+├── modules             # Imported by every host, configured through `myConfig.*`
 │   ├── common      # Boot, network, audio, filesystem, SSH, …
-│   ├── drivers     # CPU (Intel/AMD), GPU (Intel/AMD/software), Bluetooth
-│   ├── gui         # Desktop environment options (gui.nix) and implementations (kde-plasma.nix, …)
-│   └── applications # User-facing software
-│       ├── ai           # AI tools
-│       ├── development  # IDEs, compilers, languages, tools
-│       ├── multimedia   # Video, audio, image
-│       ├── games        # Steam, emulators, Minecraft
-│       ├── desktop      # Desktop integration, fonts, printing
-│       ├── microvm      # Lightweight VMs (QEMU, Docker, OCI containers)
-│       ├── network      # Browsers, communication, torrent
-│       ├── files        # Backup, sync, crypto
-│       ├── utilities    # Misc tools, KVM, math, antivirus
-│       └── docker       # Docker and Compose services
+│   ├── drivers     # GPU (Intel/AMD/software), Bluetooth
+│   ├── gui         # Desktop environment, fonts, Flatpak, desktop services
+│   └── microvm     # Lightweight VMs (QEMU, Docker, OCI containers)
 ├── pkgs                # Custom packages (flake `packages` output)
-├── profiles            # Composable presets for platform, apps and policy
-├── systems             # Per-host definition, configuration, hardware, disko and sops files
+├── roles               # Lists of app bundles for a kind of PC
+├── systems             # `hosts.nix` inventory, then one folder per host: configuration, hardware, disko, sops
 ├── tests               # Sample projects for the devshells (invariants live in modules as assertions)
 └── users               # Per-user system and Home Manager configuration
 ```
 
 ## Host Inventory
 
-Every `systems/<host>/definition.nix` is a host (listed in `systems/systems.nix`, checked against the options of `lib/host-schema.nix`).
+`systems/hosts.nix` lists the hosts; each one has a `systems/<host>/` folder.
 
-- `enabled = true` (default): host is included in global eval/build outputs.
-- `enabled = false`: host stays in inventory but is excluded from global eval/build outputs.
+```nix
+{
+  server-1-m710q.ip = "192.168.1.26"; # optional: port, deployUser, channel
+}
+```
 
-Hosts without an IP address are excluded from remote deployment targets.
-
-Every host needs an `ageRecipient` in its `definition.nix` ([sops-nix enrollment](doc/installation.md#enroll-the-host-in-sops-nix)): a host without one fails evaluation, so keep `enabled = false` until its host key exists.
+- A commented-out entry keeps the folder in the repository but out of the flake outputs.
+- Hosts without an IP address are excluded from remote deployment targets.
+- Every listed host needs `myConfig.system.ageRecipient` in its `configuration.nix` ([sops-nix enrollment](doc/installation.md#enroll-the-host-in-sops-nix)), or it fails evaluation.
 
 | Host             | Role    | Status                            |
 | ---------------- | ------- | --------------------------------- |
-| `server-1-m710q` | full    | in preparation (enrolled in sops) |
+| `server-1-m710q` | full    | installed (enrolled in sops)      |
 | `rainbow-dash`   | full    | not installed (disabled)          |
 | `fluttershy`     | server  | not installed (disabled)          |
 | `celestia`       | family  | WIP (disabled)                    |
@@ -177,21 +167,39 @@ make <host>.boot   # deploy with Colmena (boot, then reboot), hosts with an `ip`
 
 ## Host Roles
 
-Roles are defined in `lib/role-presets.nix` and provide a default list of profiles. Hosts extend it with `profiles` in their `definition.nix`.
+A host imports one role from `roles/`, plus any extra app bundle and its users:
 
-| Role          | Platform profiles     | App profiles                                                                                                                                                   | Policy / extra profiles |
-| ------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `minimal`     | _(none)_              | _(none)_                                                                                                                                                       | _(none)_                |
-| `server`      | `platform/no-gui`     | `apps/docker`                                                                                                                                                  | `policy/kernel-lts`     |
-| `desktop`     | `platform/kde-plasma` | `apps/desktop-runtime`, `apps/desktop`, `apps/multimedia`, `apps/utilities`, `apps/utilities-advanced`, `apps/office`                                          | `policy/kernel-latest`  |
-| `workstation` | `platform/kde-plasma` | `desktop` + `apps/dev-all`, `apps/virtualization`, `apps/network-servers`                                                                                      | `policy/kernel-latest`  |
-| `full`        | `platform/kde-plasma` | `workstation` + `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files`, `apps/docker`, `apps/games`, `apps/ai`                                     | `policy/kernel-latest`  |
-| `family`      | `platform/kde-plasma` | `apps/desktop-runtime`, `apps/desktop`, `apps/multimedia`, `apps/utilities`, `apps/office`, `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files` | `policy/kernel-latest`  |
+```nix
+imports = [
+  ./hardware-configuration.nix
+  ./disko.nix
+  ../../roles/family.nix
+  ../../apps/games-minecraft.nix
+  ../../users/bensuperpc/system.nix
+];
+```
 
-With impermanence, each module adds the directories it needs to `environment.persistence."/persist".directories`
-when it is enabled; add host-specific ones to the same option.
+Exceptions on a host:
 
-## Profile Reference
+```nix
+services.printing.enable = false;                 # one service set by a bundle
+disabledModules = [ ../../apps/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
+```
+
+Bundles named `<theme>-all` only import the `<theme>-*` ones.
+
+| Role          | GUI / kernel      | App bundles |
+| ------------- | ----------------- | ----------- |
+| `server`      | headless, `lts`   | `docker` |
+| `family`      | Plasma, `latest`  | `desktop`, `browser`, `multimedia-all`, `utilities`, `office`, `communication`, `torrent`, `files` |
+| `desktop`     | Plasma, `latest`  | `desktop`, `terminals`, `network-tools`, `browser`, `multimedia-all`, `utilities`, `utilities-cli`, `utilities-science`, `office` |
+| `workstation` | Plasma, `latest`  | `desktop` role + `utilities-advanced`, `dev-all`, `virtualization`, `network-servers` |
+| `full`        | Plasma, `latest`  | `workstation` role + `browser-extra`, `communication`, `torrent`, `torrent-ports`, `files`, `syncthing`, `docker`, `games-all`, `ai` |
+
+With impermanence, modules and app bundles add the directories they need to
+`environment.persistence."/persist".directories`; add host-specific ones to the same option.
+
+## App Reference
 
 Go to [profile-reference.md](doc/profile-reference.md)
 

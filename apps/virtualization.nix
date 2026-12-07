@@ -1,0 +1,33 @@
+{ lib, pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    dnsmasq
+    virt-manager
+    virt-viewer
+    qemu
+    spice-gtk
+  ];
+
+  environment.persistence."/persist".directories = [ "/var/lib/libvirt" ];
+
+  virtualisation.libvirtd = {
+    enable = lib.mkDefault true;
+    allowedBridges = [ "virbr0" ];
+    qemu.package = pkgs.qemu_kvm;
+    qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+  };
+
+  systemd.services.libvirtd.serviceConfig = {
+    StateDirectory = "libvirt";
+    RuntimeDirectory = "libvirt";
+    LoadCredentialEncrypted = lib.mkForce [ "" ];
+  };
+
+  # Run and build aarch64 binaries through qemu-user.
+  boot.binfmt = {
+    emulatedSystems = [ "aarch64-linux" ];
+    preferStaticEmulators = true;
+  };
+
+  microvm.host.enable = lib.mkDefault true;
+}

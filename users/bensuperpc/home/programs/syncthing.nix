@@ -1,19 +1,14 @@
 {
-  config,
   osConfig,
   lib,
-  moduleHelpers,
+  pkgs,
   ...
 }:
-
-let
-  cfg = config.myConfig.apps.syncthing;
-in
 {
-  options.myConfig.apps.syncthing.enable =
-    moduleHelpers.mkBoolOption osConfig.myConfig.apps.files.sync.peerToPeer "Syncthing user service (follows the system `apps.files.sync.peerToPeer` toggle by default)";
-
-  config.services.syncthing = lib.mkIf cfg.enable {
-    enable = true;
-  };
+  services.syncthing =
+    lib.mkIf
+      (lib.elem pkgs.syncthing osConfig.environment.systemPackages && !osConfig.services.syncthing.enable)
+      {
+        enable = true;
+      };
 }

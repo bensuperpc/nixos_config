@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   inputs,
   ...
 }:
@@ -23,7 +22,7 @@ let
 in
 {
   options.myConfig.system.nixos.communitySubstituters.enable =
-    moduleHelpers.mkDisabledOption "Enable community substituters for Nix";
+    lib.mkEnableOption "community substituters for Nix";
 
   config = {
     warnings = lib.optionals cfg.communitySubstituters.enable [

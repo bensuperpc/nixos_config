@@ -51,7 +51,7 @@ in
         config.boot.loader.systemd-boot.enable
         || config.boot.lanzaboote.enable
         || config.boot.loader.grub.enable;
-      message = "No bootloader enabled: enable systemd-boot (or Lanzaboote via platform/secureboot).";
+      message = "No bootloader enabled: enable systemd-boot (or Lanzaboote via myConfig.system.secureboot.enable).";
     }
   ];
 }

@@ -6,10 +6,12 @@
     ./common
     ./drivers
     ./gui
-    ./applications
+    ./microvm
   ];
 
   config = {
+    nixpkgs.hostPlatform = "x86_64-linux";
+
     # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
   };

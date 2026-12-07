@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   ...
 }:
 
@@ -11,7 +10,9 @@ let
 in
 {
   options.myConfig.system.diskHealth = {
-    enable = moduleHelpers.mkEnabledOption "SMART monitoring (smartd) and monthly btrfs scrub";
+    enable = lib.mkEnableOption "SMART monitoring (smartd) and monthly btrfs scrub" // {
+      default = true;
+    };
   };
 
   config = lib.mkIf cfg.enable (

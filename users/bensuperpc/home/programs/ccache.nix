@@ -1,20 +1,11 @@
 {
-  config,
   osConfig,
   lib,
   pkgs,
-  moduleHelpers,
   ...
 }:
-
-let
-  cfg = config.myConfig.apps.ccache;
-in
 {
-  options.myConfig.apps.ccache.enable =
-    moduleHelpers.mkBoolOption osConfig.myConfig.apps.development.cppTools.caching "ccache with a per-user cache directory (follows the system `apps.development.cppTools.caching` toggle by default)";
-
-  config.home = lib.mkIf cfg.enable {
+  home = lib.mkIf (lib.elem pkgs.ccache osConfig.environment.systemPackages) {
     packages = [
       pkgs.ccache
     ];

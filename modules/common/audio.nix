@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   pkgs,
   ...
 }:
@@ -11,7 +10,9 @@ let
 in
 {
   options.myConfig.system.audio = {
-    enable = moduleHelpers.mkEnabledOption "PipeWire audio stack (ALSA, PulseAudio, JACK)";
+    enable = lib.mkEnableOption "PipeWire audio stack (ALSA, PulseAudio, JACK)" // {
+      default = true;
+    };
   };
 
   config = lib.mkIf cfg.enable {

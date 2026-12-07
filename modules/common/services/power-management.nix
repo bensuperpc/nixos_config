@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   ...
 }:
 
@@ -10,7 +9,7 @@ let
 in
 {
   options.myConfig.system.power.management = {
-    enable = moduleHelpers.mkDisabledOption "power management services for desktop/laptop machines";
+    enable = lib.mkEnableOption "power management services for desktop/laptop machines";
 
     backend = lib.mkOption {
       type = lib.types.enum [

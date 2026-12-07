@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
-  varsHost,
   ...
 }:
 
@@ -10,8 +8,7 @@ let
   cfg = config.myConfig.system.snapper;
 in
 {
-  options.myConfig.system.snapper.enable =
-    moduleHelpers.mkDisabledOption "Snapper for managing snapshots";
+  options.myConfig.system.snapper.enable = lib.mkEnableOption "Snapper for managing snapshots";
 
   config = lib.mkIf cfg.enable {
     services.snapper = {
@@ -36,7 +33,6 @@ in
           NUMBER_LIMIT_IMPORTANT = "10";
           NUMBER_MIN_AGE = "60";
 
-          ALLOW_USERS = [ varsHost.deployUser ];
           SYNC_ACL = true;
           ALLOW_GROUPS = [
             "wheel"

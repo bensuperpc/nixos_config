@@ -3,7 +3,6 @@
   config,
   lib,
   pkgs,
-  moduleHelpers,
   ...
 }:
 
@@ -12,7 +11,7 @@ let
 in
 {
   options.myConfig.drivers.gpu.intel = {
-    enable = moduleHelpers.mkDisabledOption "Enable Intel GPU driver stack.";
+    enable = lib.mkEnableOption "Intel GPU driver stack";
 
     generation = lib.mkOption {
       type = lib.types.enum [
@@ -36,19 +35,18 @@ in
       extraPackages =
         with pkgs;
         [ libvdpau-va-gl ]
-        ++ {
-          old = [ intel-vaapi-driver ];
-          skylake = [
-            intel-media-driver
-            intel-compute-runtime-legacy1
-          ];
-          xe = [
-            intel-media-driver
-            vpl-gpu-rt
-            intel-compute-runtime
-          ];
-        }
-        .${cfg.generation};
+        ++ lib.optionals (cfg.generation == "old") [
+          intel-vaapi-driver
+        ]
+        ++ lib.optionals (cfg.generation == "skylake") [
+          intel-media-driver
+          intel-compute-runtime-legacy1
+        ]
+        ++ lib.optionals (cfg.generation == "xe") [
+          intel-media-driver
+          vpl-gpu-rt
+          intel-compute-runtime
+        ];
     };
     environment.systemPackages = [ pkgs.intel-gpu-tools ];
   };

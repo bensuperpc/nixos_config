@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   ...
 }:
 
@@ -11,8 +10,10 @@ let
 in
 {
   options.myConfig.system.nixos = {
-    garbageCollector.enable = moduleHelpers.mkEnabledOption "Enable automatic garbage collection for Nix";
-    autoUpgrade.enable = moduleHelpers.mkDisabledOption "Enable automatic system upgrades";
+    garbageCollector.enable = lib.mkEnableOption "automatic garbage collection for Nix" // {
+      default = true;
+    };
+    autoUpgrade.enable = lib.mkEnableOption "automatic system upgrades";
   };
 
   config = lib.mkMerge [

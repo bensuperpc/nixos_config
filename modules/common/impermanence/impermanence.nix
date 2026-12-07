@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   ...
 }:
 
@@ -11,10 +10,12 @@ let
 in
 {
   options.myConfig.system.impermanence = {
-    enable = moduleHelpers.mkDisabledOption "opt-in persistence via /persist";
+    enable = lib.mkEnableOption "opt-in persistence via /persist";
 
     rollback = {
-      enable = moduleHelpers.mkEnabledOption "Wipe the root subvolume back to its blank snapshot on every boot";
+      enable = lib.mkEnableOption "Wipe the root subvolume back to its blank snapshot on every boot" // {
+        default = true;
+      };
 
       device = lib.mkOption {
         type = lib.types.str;
@@ -53,7 +54,8 @@ in
         ++ lib.optional config.services.upower.enable "/var/lib/upower"
         ++ lib.optional config.services.accounts-daemon.enable "/var/lib/AccountsService"
         ++ lib.optional config.services.hardware.bolt.enable "/var/lib/boltd"
-        ++ lib.optional (config.security.acme.certs != { }) "/var/lib/acme";
+        ++ lib.optional (config.security.acme.certs != { }) "/var/lib/acme"
+        ++ lib.optional config.services.caddy.enable "/var/lib/caddy";
 
         files = [
           "/etc/machine-id"
