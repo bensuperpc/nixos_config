@@ -2,16 +2,35 @@
 
 _: {
   imports = [
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./disko.nix
+    ../../roles/full.nix
+    ../../users/bensuperpc/system.nix
   ];
 
-  myConfig.apps.microvm = {
-    vms.dockerTest = true;
-    authorizedKeys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFyA0hju3CFIBjcjtlcNpuTKN+owszgOS8HZ747PDVO6 bensuperpc@server-1-m710q"
-    ];
+  myConfig = {
+    drivers = {
+      gpu.intel = {
+        enable = true;
+        generation = "skylake";
+      };
+      bluetooth.enable = true;
+    };
+
+    system = {
+      # ssh-to-age of the host key, must be a recipient of secrets.yaml (checked at evaluation time).
+      ageRecipient = "age17ht0wefecdy2ef04e6gjr3zkakj8uzffx47q9dss2mnssurqn9pq02kjcf";
+      tpm.enable = true;
+      snapper.enable = true;
+      impermanence.enable = true;
+    };
+
+    microvm = {
+      vms.dockerTest = true;
+      authorizedKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFyA0hju3CFIBjcjtlcNpuTKN+owszgOS8HZ747PDVO6 bensuperpc@server-1-m710q"
+      ];
+    };
   };
 
   # Don't touch that unless you know what you're doing!

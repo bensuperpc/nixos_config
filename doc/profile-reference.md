@@ -1,73 +1,76 @@
-# Profile Reference
+# Options & App Reference
 
-## Driver & Platform Profiles
+## Options
 
-Hardware drivers and platform flags are activated via `profiles`:
+Main typed `myConfig.*` options, set in `systems/<host>/configuration.nix` (the others are defined in `modules/`):
 
-| Profile                      | NixOS option set                                                          | Description                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `platform/gpu-intel-old`     | `myConfig.drivers.gpu.intel = { enable = true; generation = "old"; }`     | Intel iGPU (Haswell and older)                                                        |
-| `platform/gpu-intel-skylake` | `myConfig.drivers.gpu.intel = { enable = true; generation = "skylake"; }` | Intel iGPU (Broadwell to Comet Lake)                                                  |
-| `platform/gpu-intel-xe`      | `myConfig.drivers.gpu.intel = { enable = true; generation = "xe"; }`      | Intel GPU (Xe / Arc, Alder Lake and newer)                                            |
-| `platform/gpu-software`      | `myConfig.drivers.gpu.software.enable = true`                             | Software GPU driver stack, no hardware GPU (e.g. virtual machines)                    |
-| `platform/cpu-intel`         | `myConfig.drivers.cpu.intel.enable = true`                                | Intel CPU (KVM)                                                                       |
-| `platform/cpu-amd`           | `myConfig.drivers.cpu.amd.enable = true`                                  | AMD CPU (KVM)                                                                         |
-| `platform/gpu-amd`           | `myConfig.drivers.gpu.amd.enable = true`                                  | AMD GPU (GCN and RDNA)                                                                |
-| `platform/bluetooth`         | `myConfig.drivers.bluetooth.enable = true`                                | Bluetooth stack                                                                       |
-| `platform/tpm`               | `myConfig.system.tpm.enable = true`                                       | TPM 2.0 support and systemd-cryptenroll integration                                   |
-| `platform/secureboot`        | `myConfig.system.secureboot.enable = true`                                | Secure Boot via Lanzaboote; replaces `systemd-boot`                                   |
-| `platform/no-gui`            | fonts, audio and Plymouth off + assertions                                | Headless: asserts no desktop/display manager and no GUI apps (browsers, chat, office) |
-| `platform/impermanence`      | `myConfig.system.impermanence.enable = true`                              | `/persist` bind mounts and root rollback to `@root-blank` at each boot                |
-| `platform/snapper`           | `myConfig.system.snapper.enable = true`                                   | Snapper btrfs snapshots                                                               |
+| Option                                  | Values (default first)         | Description                                                                         |
+| --------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------- |
+| `myConfig.system.ageRecipient`          | `null`                         | age public key of the host (required, see [installation](installation.md))          |
+| `myConfig.drivers.gpu.intel.enable`     | `false`                        | Intel GPU stack                                                                     |
+| `myConfig.drivers.gpu.intel.generation` | `"skylake"`, `"old"`, `"xe"`   | `old`: Haswell and older, `skylake`: Broadwell–Comet Lake, `xe`: Alder Lake+, Arc   |
+| `myConfig.drivers.gpu.amd.enable`       | `false`                        | AMD GPU stack (GCN and RDNA), LACT daemon                                           |
+| `myConfig.drivers.gpu.software.enable`  | `false`                        | Software rendering, no hardware GPU (e.g. VMs)                                      |
+| `myConfig.drivers.bluetooth.enable`     | `false`                        | Bluetooth stack (`bluez`)                                                           |
+| `myConfig.system.kernel`                | `"latest"`, `"zen"`, `"lts"`   | `server` role sets `"lts"`                                                          |
+| `myConfig.system.tpm.enable`            | `false`                        | TPM 2.0 and `systemd-cryptenroll`                                                   |
+| `myConfig.system.secureboot.enable`     | `false`                        | Secure Boot with Lanzaboote, replaces `systemd-boot`                                |
+| `myConfig.system.impermanence.enable`   | `false`                        | `/persist` bind mounts, root rolled back to `@root-blank` at each boot              |
+| `myConfig.system.snapper.enable`        | `false`                        | Snapper btrfs snapshots                                                             |
+| `myConfig.gui.desktop`                  | `"none"`, `"plasma"`, `"lxqt"` | Desktop environment, graphical roles set `"plasma"`                                 |
+| `myConfig.gui.headless`                 | `false`                        | `server` role sets it: no fonts, audio or Plymouth, asserts no GUI stack is enabled |
 
-> `myConfig.drivers.gpu.intel.{enable,generation}` and `myConfig.drivers.gpu.amd.enable` can be set directly in `systems/<host>/configuration.nix` without a profile.
+## App Bundles
 
-## GUI Profiles
+Each file of `apps/` is a plain list of packages and services. A host gets it through its role (`roles/`) or by importing it; `<theme>-all` imports every `<theme>-*`.
+Services use `lib.mkDefault`, so a host can override them (`services.printing.enable = false;`), and `disabledModules = [ ../../apps/<file>.nix ];` drops a whole bundle.
+Home Manager programs and services are not in `apps/`: each user imports the files of `users/apps/` it needs (see `users/<name>/home/default.nix`).
 
-Desktop environment is activated via `profiles`:
+Only open source packages by default: `lib/unfree-predicate.nix` is the allow-list of the few unfree ones, new proprietary package fails evaluation and names itself, add that name to the list if you accept it.
 
-| Profile               | `myConfig.gui.desktop` value | Description                                                                                                                                                                      |
-| --------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `platform/kde-plasma` | `"plasma"`                   | KDE Plasma 6: sets `myConfig.gui.desktop = "plasma"` (with `mkDefault`: `platform/lxqt` on the host wins) and `myConfig.gui.plasma.{integration,utilities,multimedia,education}` |
-| `platform/lxqt`       | `"lxqt"`                     | LXQt (SDDM + Xorg): sets `myConfig.gui.desktop = "lxqt"`                                                                                                                         |
-
-> `myConfig.gui.desktop` can also be set directly in `systems/<host>/configuration.nix` without a profile.
-> `myConfig.gui.plasma.games` and `myConfig.gui.plasma.development` are enabled by `apps/games` and `apps/dev-all`.
-
-## Policy Profiles
-
-Policy profiles are activated via role defaults or `profiles`:
-
-| Profile                | `myConfig.system.kernel` value | Description                                                                                                       |
-| ---------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `policy/kernel-latest` | `"latest"`                     | Latest upstream kernel (role default, set with `mkDefault`: any other `policy/kernel-*` profile on the host wins) |
-| `policy/kernel-zen`    | `"zen"`                        | Zen kernel: desktop/gaming optimised                                                                              |
-| `policy/kernel-lts`    | `"lts"`                        | Default NixOS LTS kernel (`linuxPackages`), role default of `server`                                              |
-
-> `myConfig.system.kernel` can also be set directly in `systems/<host>/configuration.nix` without a profile.
-
-## App Profiles
-
-Activated via role defaults or `profiles`. Every toggle is set with `lib.mkDefault`, so a host can
-turn a single group off in its `configuration.nix`.
-
-| Profile                   | Options set                                                                                                | Description                                                                                                                                                                           |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/ai`                 | `myConfig.apps.ai.enable`                                                                                  | AI tools                                                                                                                                                                              |
-| `apps/browser`            | `myConfig.apps.network.browser.{core,privacy,extra,cli}`                                                   | Firefox and Chromium, Tor Browser and LibreWolf, extra and CLI browsers                                                                                                               |
-| `apps/communication`      | `myConfig.apps.network.communication.*`                                                                    | Chat, voice, mail and terminal clients                                                                                                                                                |
-| `apps/desktop`            | `myConfig.system.power.management`, `myConfig.apps.utilities.hardware`                                     | Power profiles daemon, hardware info tools (GUI + CLI)                                                                                                                                |
-| `apps/desktop-runtime`    | `myConfig.apps.network.cli.enable`, `myConfig.apps.desktop.terminal.enable`                                | Network CLI tools and extra GPU-accelerated terminals                                                                                                                                 |
-| `apps/dev-all`            | `myConfig.apps.development.*`, `myConfig.gui.plasma.development`                                           | Full development stack: GCC base tools, Qt Creator, Python, Rust, Go, IDEs, databases… (Clang, WebAssembly, embedded compilers, Protocol Buffers and libraries live in the devshells) |
-| `apps/dev-base`           | `myConfig.apps.development.dev.base`                                                                       | Base development tools only                                                                                                                                                           |
-| `apps/dev-cpp`            | `myConfig.apps.development.cppTools.*`                                                                     | C/C++ build systems, caching, quality and debugging tools                                                                                                                             |
-| `apps/docker`             | `myConfig.apps.docker.enable`                                                                              | Docker and Compose                                                                                                                                                                    |
-| `apps/files`              | `myConfig.apps.files.*`                                                                                    | Backup, sync, VeraCrypt, file search/navigation; opens the Syncthing and LocalSend ports                                                                                              |
-| `apps/games`              | `myConfig.apps.games.*`, `myConfig.gui.plasma.games`                                                       | Steam, emulators, Minecraft, games                                                                                                                                                    |
-| `apps/multimedia`         | `myConfig.apps.multimedia.*`                                                                               | Video, audio, image and document tools                                                                                                                                                |
-| `apps/network-servers`    | `myConfig.apps.network.servers.{core,reverseProxy}`                                                        | Nginx, Caddy, Traefik, HAProxy packages (services stay off)                                                                                                                           |
-| `apps/office`             | `myConfig.apps.desktop.{office,printing,fonts}`                                                            | Office suite, notes, printing, a selection of Nerd Fonts                                                                                                                              |
-| `apps/torrent`            | `myConfig.apps.network.torrent.*`                                                                          | qBittorrent, Transmission, helpers; opens their peer ports                                                                                                                            |
-| `apps/utilities`          | `myConfig.apps.utilities.*`                                                                                | Math, maps, system/security tools, antivirus                                                                                                                                          |
-| `apps/utilities-advanced` | `myConfig.apps.utilities.{electronic,flashing,tools.crackingPassword}`, `myConfig.apps.desktop.printing3d` | Electronics, flashing, password cracking (hashcat), 3D printing; in every graphical role except `family`                                                                              |
-| `apps/virtualization`     | `myConfig.apps.utilities.{kvm.host,binfmt.enable}`, `myConfig.apps.microvm.host`                           | KVM/libvirt host, MicroVM host, aarch64-linux binfmt emulation via static qemu-user                                                                                                   |
+| File                                             | Content                                                                                      |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `desktop.nix`                                    | Power management (power-profiles-daemon), hardware info tools                                |
+| `terminals.nix`                                  | Extra terminals                                                                              |
+| `network-tools.nix`                              | Wireshark, nmap, OpenVPN, diagnostics, sshx, weechat                                         |
+| `browser.nix`                                    | Chromium policies (Firefox and Chromium themselves are in Home Manager)                      |
+| `browser-extra.nix`                              | Tor Browser, LibreWolf, Brave, Servo, CLI browsers                                           |
+| `communication.nix`                              | Chat, voice and mail                                                                         |
+| `office.nix`                                     | LibreOffice, dictionaries, LanguageTool, CUPS printing and drivers, scanners, Nerd Fonts     |
+| `multimedia-all.nix`                             | The four `multimedia-*` bundles                                                              |
+| `multimedia-video.nix`                           | Video editing, players, codecs, downloaders, OBS Studio                                      |
+| `multimedia-audio.nix`                           | Audio editing, DAW, notation, DJ, routing and effects, conversion, playback control          |
+| `multimedia-image.nix`                           | Image editing, DTP, tile maps, photo management, diagrams                                    |
+| `multimedia-documents.nix`                       | Calibre, PDF tools, OCR, handwritten notes                                                   |
+| `utilities.nix`                                  | Monitoring, compression, ClamAV, offline reader                                              |
+| `utilities-cli.nix`                              | ripgrep, fd, jq, openssl and other command line and security tools                           |
+| `utilities-science.nix`                          | Plotting, QGIS                                                                               |
+| `maker.nix`                                      | Electronics, flashing, 3D printing, Flipper Zero                                             |
+| `security.nix`                                   | Password cracking, reverse engineering (Ghidra, ImHex, Cutter), kernel hardening checker     |
+| `backup.nix`                                     | Backup tools (restic, rustic, resticprofile)                                                 |
+| `files.nix`                                      | Transfer, encryption, file search; LocalSend (opens its port)                                |
+| `syncthing.nix`                                  | Syncthing tray, opens ports 22000 and 21027 (the service itself is in Home Manager)          |
+| `torrent.nix`                                    | qBittorrent, Transmission (clients only)                                                     |
+| `torrent-ports.nix`                              | Opens the peer ports 6881 and 51413 (TCP and UDP)                                            |
+| `games-all.nix`                                  | The four `games-*` bundles                                                                   |
+| `games-launchers.nix`                            | Steam (opens Remote Play and transfer ports), Heroic, Lutris, GameMode, ntsync               |
+| `games-emulators.nix`                            | Standalone console, arcade and computer emulators (no RetroArch)                             |
+| `games-minecraft.nix`                            | Prism Launcher and map tools                                                                 |
+| `games-native.nix`                               | Free games (Doom ports, strategy), KDE games (Plasma only)                                   |
+| `dev-all.nix`                                    | The `dev-*` bundles below (Clang, WebAssembly and embedded toolchains live in the devshells) |
+| `dev-base.nix`                                   | GCC and base build tools                                                                     |
+| `dev-cpp.nix`                                    | C/C++ build systems, caching, quality, debugging                                             |
+| `dev-python.nix`                                 | Python 3.13 interpreter (libraries live in the `python313` devshell)                         |
+| `dev-rust.nix` / `dev-go.nix` / `dev-dotnet.nix` | Language toolchains                                                                          |
+| `dev-qt.nix`                                     | Qt Creator, KDE development tools (Plasma only)                                              |
+| `dev-ide.nix`                                    | Pragtical (VS Code is in Home Manager)                                                       |
+| `dev-tools.nix`                                  | Lint and Git tools, Bruno, benchmarks                                                        |
+| `dev-databases.nix`                              | SQLite, PostgreSQL, MariaDB, Valkey (packages only)                                          |
+| `dev-modeling.nix`                               | Godot, Ogre, Blender, FreeCAD, MeshLab                                                       |
+| `dev-graphics.nix`                               | Vulkan and OpenGL diagnostics, Mesa OpenCL                                                   |
+| `dev-docs.nix`                                   | Man pages, Doxygen, Zola, NixOS manuals                                                      |
+| `dev-nix.nix`                                    | Nix cache, pinning and inspection tools                                                      |
+| `docker.nix`                                     | Docker and Compose, ports of the default bridge on 127.0.0.1                                 |
+| `virtualization.nix`                             | KVM/libvirt host, MicroVM host, Waydroid, quickemu, aarch64-linux emulation                  |
+| `network-servers.nix`                            | Nginx, Caddy, Traefik, HAProxy, sslh packages (services stay off)                            |
+| `ai.nix`                                         | Ollama service (127.0.0.1:11434), llama.cpp, vLLM                                            |

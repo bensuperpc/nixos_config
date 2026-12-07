@@ -1,4 +1,4 @@
-{ config, varsHost, ... }:
+{ config, ... }:
 
 {
   environment.persistence."/persist".directories = [
@@ -7,7 +7,6 @@
   ];
 
   networking = {
-    hostName = varsHost.name;
     networkmanager = {
       enable = true;
     };

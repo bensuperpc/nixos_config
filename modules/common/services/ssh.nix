@@ -2,8 +2,6 @@
   config,
   lib,
   pkgs,
-  moduleHelpers,
-  varsHost,
   ...
 }:
 
@@ -14,9 +12,15 @@ let
 in
 {
   options.myConfig.system.ssh = {
-    enable = moduleHelpers.mkEnabledOption "OpenSSH server (client tools are always installed)";
-    openFirewall = moduleHelpers.mkEnabledOption "Open the SSH port in the firewall";
-    fail2ban.enable = moduleHelpers.mkEnabledOption "Fail2ban protection for SSH";
+    enable = lib.mkEnableOption "OpenSSH server (client tools are always installed)" // {
+      default = true;
+    };
+    openFirewall = lib.mkEnableOption "Open the SSH port in the firewall" // {
+      default = true;
+    };
+    fail2ban.enable = lib.mkEnableOption "Fail2ban protection for SSH" // {
+      default = true;
+    };
   };
 
   config = lib.mkMerge [
@@ -42,7 +46,6 @@ in
     (lib.mkIf cfg.enable {
       services.openssh = {
         enable = true;
-        ports = [ varsHost.port ];
         inherit (cfg) openFirewall;
         settings = {
           PasswordAuthentication = false;

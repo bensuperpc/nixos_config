@@ -4,7 +4,7 @@
   ...
 }:
 let
-  stable = pkgsSets.stable-2605;
+  stable = pkgsSets.stable-2611;
   inherit (pkgsSets) unstable;
 in
 {
@@ -27,7 +27,8 @@ in
   embedded = import ./embedded.nix { pkgs = stable; };
   esp32-riscv = import ./esp32-riscv.nix { pkgs = stable; };
   python313 = import ./python313.nix { pkgs = stable; };
-  python2 = import ./python2.nix { pkgs = stable; };
+  # Python 2 was removed from 26.11
+  python2 = import ./python2.nix { pkgs = pkgsSets.stable-2605; };
   rust = import ./rust.nix { pkgs = stable; };
   java = import ./java.nix { pkgs = stable; };
   raylib = import ./raylib.nix { pkgs = unstable; };

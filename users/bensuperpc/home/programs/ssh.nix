@@ -1,13 +1,10 @@
 {
-  config,
   lib,
-  moduleHelpers,
   userVars,
   ...
 }:
 
 let
-  cfg = config.myConfig.apps.ssh;
   hosts = {
     "github.com".key = userVars.githubSSHKeyName;
     "gitlab.com".key = userVars.gitlabSSHKeyName;
@@ -34,10 +31,7 @@ let
     };
 in
 {
-  options.myConfig.apps.ssh.enable =
-    moduleHelpers.mkEnabledOption "SSH client configuration (one key per forge)";
-
-  config.programs.ssh = lib.mkIf cfg.enable {
+  programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
 

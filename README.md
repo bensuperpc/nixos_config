@@ -2,99 +2,122 @@
 
 [![CI](https://github.com/bensuperpc/nixos_config/actions/workflows/ci.yml/badge.svg)](https://github.com/bensuperpc/nixos_config/actions/workflows/ci.yml)
 
-This repository contains my personal NixOS flake used to manage my desktops, servers, and a few family machines.
+Personal NixOS flake for my desktops, servers and a few family machines.
 
-> **⚠️ Warning:** This repository is under active development, expect changes and occasional breakage.
+> **⚠️ Warning:** under active development, expect changes and occasional breakage.
+
+![my desktop environment](assets/image.webp)
 
 ## Highlights
 
-- Multi-host setup for personal, family, server, and workstation systems
-- Flake-based configuration deployed with Colmena (checked to build exactly `nixosConfigurations`)
-- Home Manager and KDE Plasma 6 desktop environment
-- Declarative disk partitioning with **disko** and impermanence
-- Role-based composition (`minimal`, `server`, `desktop`, `workstation`, `full`, `family`)
-- Profile-driven capabilities via a single `profiles` list (`platform/*`, `apps/*`, `policy/*`)
-- Shared user configuration across hosts via `users/<name>/`
-- Deterministic package versions + individual packages pinned to the stable channel via `pkgsSets`
-- Per-host nixpkgs channel (`unstable` by default, `stable-2605`)
-- Devshells for C/C++ (GCC, Clang), WebAssembly, embedded compilers, Qt6, raylib, Python 3.13 and 2, Rust, Java 21
-- Makefile helpers for common maintenance, validation, and deployment tasks
-- `microvm.nix` host support (WIP) for running lightweight VMs
-
-![my desktop environment](assets/image.webp)
+- Flake deployed with Colmena (checked to build exactly `nixosConfigurations`)
+- Open source only, unfree packages need an explicit entry in `lib/unfree-predicate.nix`
+- NixOS VM tests in `flake/vm-tests.nix`, run by `nix flake check` (need KVM)
+- A host is a role (`roles/`) + app bundles (`apps/`) + users (`users/`), composed by imports
+- Typed `myConfig.*` options for hardware and system settings
+- Home Manager and KDE Plasma 6
+- Declarative partitioning (disko), impermanence, sops-nix secrets
+- One nixpkgs channel per host (`unstable` by default, `stable-2611`, `stable-2605`), single packages pinned to a channel with `pkgsSets`
+- Devshells for C/C++, WebAssembly, embedded, Qt6, raylib, Python, Rust, Java
+- `microvm.nix` host support (WIP)
 
 ## Repository Layout
 
 ```bash
 .
-├── .github/workflows    # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs
-├── .sops.yaml           # sops-nix recipients and one creation rule per host file
-├── assets               # Images and media
-├── devshells            # Development shells
-├── flake
-│   ├── checks.nix       # Flake checks (= CI)
-│   ├── dev.nix          # Formatter, packages and devshells
-│   └── hosts.nix        # Package sets, hosts, Colmena hive
-├── flake.lock           # Flake lock file
-├── flake.nix            # Flake inputs
-├── lib
-│   ├── disko-presets.nix   # Shared GPT + ESP + LUKS + btrfs layout
-│   ├── host-schema.nix  # Host options (typed), validation and role wiring
-│   ├── mksystem.nix     # Per-host NixOS configuration builder
-│   ├── module-helpers.nix  # Shared helpers (mkEnabledOption, mkPackageGroupModule, mkDefaults)
-│   └── role-presets.nix    # Default profile sets for each role
-├── Makefile
-├── modules
-│   ├── common      # Boot, network, audio, filesystem, SSH, …
-│   ├── drivers     # CPU (Intel/AMD), GPU (Intel/AMD/software), Bluetooth
-│   ├── gui         # Desktop environment options (gui.nix) and implementations (kde-plasma.nix, …)
-│   └── applications # User-facing software
-│       ├── ai           # AI tools
-│       ├── development  # IDEs, compilers, languages, tools
-│       ├── multimedia   # Video, audio, image
-│       ├── games        # Steam, emulators, Minecraft
-│       ├── desktop      # Desktop integration, fonts, printing
-│       ├── microvm      # Lightweight VMs (QEMU, Docker, OCI containers)
-│       ├── network      # Browsers, communication, torrent
-│       ├── files        # Backup, sync, crypto
-│       ├── utilities    # Misc tools, KVM, math, antivirus
-│       └── docker       # Docker and Compose services
-├── pkgs                # Custom packages (flake `packages` output)
-├── profiles            # Composable presets for platform, apps and policy
-├── systems             # Per-host definition, configuration, hardware, disko and sops files
-├── tests               # Sample projects for the devshells (invariants live in modules as assertions)
-└── users               # Per-user system and Home Manager configuration
+├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs
+├── apps                # App bundles: plain package and service files, `<theme>-all` imports `<theme>-*`
+├── assets              # Images
+├── devshells           # Development shells
+├── doc                 # Installation, options and app reference, devshells
+├── flake               # checks.nix (= CI), vm-tests.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive)
+├── lib                 # Shared disko layout (GPT + ESP + LUKS + btrfs), unfree package allow-list
+├── modules             # Imported by every host, configured through `myConfig.*`
+├── pkgs                # Custom packages
+├── roles               # Lists of app bundles for a kind of PC
+├── systems             # `hosts.nix` inventory, then one folder per host
+├── tests               # Sample projects for the devshells
+├── users               # Per-user system and Home Manager configuration, `users/apps/` = Home Manager apps
+├── .sops.yaml          # sops-nix recipients, one creation rule per host file
+└── Makefile
 ```
 
-## Host Inventory
+## Hosts
 
-Every `systems/<host>/definition.nix` is a host (listed in `systems/systems.nix`, checked against the options of `lib/host-schema.nix`).
+`systems/hosts.nix` is the inventory, each host has a `systems/<host>/` folder:
 
-- `enabled = true` (default): host is included in global eval/build outputs.
-- `enabled = false`: host stays in inventory but is excluded from global eval/build outputs.
+```nix
+{
+  server-1-m710q.ip = "192.168.1.26"; # optional: port, deployUser, channel
+}
+```
 
-Hosts without an IP address are excluded from remote deployment targets.
+- A commented-out entry keeps the folder but removes the host from the flake outputs.
+- Without `ip`, a host is not a Colmena deployment target.
+- Every listed host needs `myConfig.system.ageRecipient` ([sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix)), or evaluation fails.
 
-Every host needs an `ageRecipient` in its `definition.nix` ([sops-nix enrollment](doc/installation.md#enroll-the-host-in-sops-nix)): a host without one fails evaluation, so keep `enabled = false` until its host key exists.
+| Host             | Role    | Status                       |
+| ---------------- | ------- | ---------------------------- |
+| `server-1-m710q` | full    | installed (enrolled in sops) |
+| `rainbow-dash`   | full    | not installed (disabled)     |
+| `fluttershy`     | server  | not installed (disabled)     |
+| `celestia`       | family  | WIP (disabled)               |
+| `luna`           | family  | WIP (disabled)               |
+| `pinkie-pie`     | desktop | WIP (disabled)               |
 
-| Host             | Role    | Status                            |
-| ---------------- | ------- | --------------------------------- |
-| `server-1-m710q` | full    | in preparation (enrolled in sops) |
-| `rainbow-dash`   | full    | not installed (disabled)          |
-| `fluttershy`     | server  | not installed (disabled)          |
-| `celestia`       | family  | WIP (disabled)                    |
-| `luna`           | family  | WIP (disabled)                    |
-| `pinkie-pie`     | desktop | WIP (disabled)                    |
+New host: [doc/installation.md](doc/installation.md).
+
+## Composing a host
+
+```mermaid
+flowchart LR
+  inventory["systems/hosts.nix"] --> flake["flake/hosts.nix"]
+  flake --> modules["modules/<br/>every host"]
+  flake --> host["systems/NAME/configuration.nix"]
+  host --> role["roles/*.nix"]
+  host --> users["users/NAME/system.nix"]
+  role --> apps["apps/*.nix"]
+  host -. extras .-> apps
+  users --> home["users/NAME/home"]
+  home -. imports .-> homeapps["users/apps/*.nix"]
+  flake --> out["nixosConfigurations<br/>colmenaHive (hosts with an ip)"]
+```
+
+A host imports one role, plus any extra bundle and its users:
+
+```nix
+imports = [
+  ./hardware-configuration.nix
+  ./disko.nix
+  ../../roles/family.nix
+  ../../apps/games-minecraft.nix
+  ../../users/bensuperpc/system.nix
+];
+```
+
+Exceptions on a host:
+
+```nix
+services.printing.enable = false;                 # one service set by a bundle
+disabledModules = [ ../../apps/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
+```
+
+| Role          | Content                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| `server`      | Headless, `lts` kernel, Docker                                                              |
+| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files               |
+| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office     |
+| `workstation` | `desktop` role + advanced utilities, development, virtualization, network servers           |
+| `full`        | `workstation` + extra browsers, communication, torrent, files, Syncthing, Docker, games, AI |
+
+Graphical roles all include the `desktop` bundle. Exact lists are in `roles/*.nix`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
+With impermanence, modules and bundles add their directories to `environment.persistence."/persist".directories`, hosts add theirs to the same option.
 
 ## Prerequisites
 
-- Linux machine with Nix installed
-- Flakes enabled (`nix-command` + `flakes`)
-- Optional dependency for remote deployment: `colmena` (provided by `nix develop`, with `sops`, `ssh-to-age` and the linters)
-- LiveUSB with NixOS installer for new machine installations
-- An admin age key to manage the sops secrets
-
-If you don't have an admin age key yet, generate one **outside the repository**, in the default sops location:
+- Nix with flakes (`nix-command` + `flakes`)
+- `nix develop` provides `colmena`, `sops`, `ssh-to-age` and the linters ([doc/devshell.md](doc/devshell.md))
+- An admin age key for the sops secrets, generated **outside the repository**:
 
 ```bash
 nix shell nixpkgs#age
@@ -102,48 +125,40 @@ mkdir -p ~/.config/sops/age
 age-keygen -o ~/.config/sops/age/keys.txt
 ```
 
-## Quick Start
-
-### Validate the flake
+## Commands
 
 ```bash
-nix flake show
-nix flake check -L
+make update        # flake update
+make check         # nix flake check -L (= CI)
+make fmt           # format Nix files
+make gc            # garbage collect, deleting generations older than 7 days
+make all-systems   # show all system outputs
+make build-all     # build every host with nix-fast-build (skips cached ones)
 ```
 
-Evaluate a host build locally (dry-run):
+Per host of `nixosConfigurations` (`SERVERS` is read from the flake, override it with `make SERVERS="..."`):
 
 ```bash
-nix build --extra-experimental-features "nix-command flakes" .#nixosConfigurations.server-1-m710q.config.system.build.toplevel --dry-run --show-trace --verbose
+make <host>.test   # dry-run build
+make <host>.build  # build the top-level system
+make <host>.vm     # build a VM
+make <host>.sbom   # build, then write sbom-<host>.{csv,cdx.json,spdx.json}
+make <host>.push   # deploy with Colmena (switch), hosts with an `ip` only
+make <host>.boot   # deploy with Colmena (boot, then reboot), hosts with an `ip` only
 ```
 
-## Deployment
+## Deploying
 
-### Apply a host configuration locally
+From the admin PC: `make <host>.push`.
+
+From the host itself, in a clone of the repository:
 
 ```bash
-sudo nixos-rebuild switch --flake .#server-1-m710q
+sudo nixos-rebuild switch --flake .#<host>
+nix run --inputs-from . nixpkgs#colmena -- apply-local --sudo   # same with Colmena
 ```
 
-### Colmena
-
-```bash
-colmena apply --on server-1-m710q --show-trace --verbose
-```
-
-To deploy a host from itself instead (no SSH), from a temporary clone of the repository on it:
-
-```bash
-nix run --inputs-from . nixpkgs#colmena -- apply-local --sudo
-```
-
-## Installation
-
-Go to [installation.md](doc/installation.md) for instructions on installing a new host.
-
-## Rebuilding a host
-
-To rebuild a host from itself, use the GitHub mirror (public, no auth), which only has what was pushed to it:
+Without a clone, from the public GitHub mirror (only has what was pushed to it):
 
 ```bash
 nh os switch                     # NH_FLAKE = github:bensuperpc/nixos_config, host = hostname
@@ -151,74 +166,15 @@ nrs                              # alias: nixos-rebuild switch --sudo --flake gi
 nixos-rebuild switch --sudo --flake github:bensuperpc/nixos_config/dev#$(hostname)   # another branch
 ```
 
-## Make Targets
+## Documentation
 
-Common targets (they run the host's `nix`):
-
-```bash
-make update        # flake update
-make check         # flake check
-make fmt           # format Nix files
-make gc            # garbage collect the store, deleting generations older than 7 days
-make all-systems   # show all system outputs
-make build-all     # build every host's top-level with nix-fast-build (skips cached ones)
-```
-
-Per-host targets, for every host of `nixosConfigurations` (`SERVERS` is read from the flake, override it with `make SERVERS="..."`):
-
-```bash
-make <host>.test   # dry-run build
-make <host>.build  # build top-level system closure
-make <host>.vm     # build VM
-make <host>.sbom   # build, then write an SBOM (sbom-<host>.{csv,cdx.json,spdx.json}) with sbomnix
-make <host>.push   # deploy with Colmena (switch), hosts with an `ip` only
-make <host>.boot   # deploy with Colmena (boot, then reboot), hosts with an `ip` only
-```
-
-## Host Roles
-
-Roles are defined in `lib/role-presets.nix` and provide a default list of profiles. Hosts extend it with `profiles` in their `definition.nix`.
-
-| Role          | Platform profiles     | App profiles                                                                                                                                                   | Policy / extra profiles |
-| ------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `minimal`     | _(none)_              | _(none)_                                                                                                                                                       | _(none)_                |
-| `server`      | `platform/no-gui`     | `apps/docker`                                                                                                                                                  | `policy/kernel-lts`     |
-| `desktop`     | `platform/kde-plasma` | `apps/desktop-runtime`, `apps/desktop`, `apps/multimedia`, `apps/utilities`, `apps/utilities-advanced`, `apps/office`                                          | `policy/kernel-latest`  |
-| `workstation` | `platform/kde-plasma` | `desktop` + `apps/dev-all`, `apps/virtualization`, `apps/network-servers`                                                                                      | `policy/kernel-latest`  |
-| `full`        | `platform/kde-plasma` | `workstation` + `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files`, `apps/docker`, `apps/games`, `apps/ai`                                     | `policy/kernel-latest`  |
-| `family`      | `platform/kde-plasma` | `apps/desktop-runtime`, `apps/desktop`, `apps/multimedia`, `apps/utilities`, `apps/office`, `apps/browser`, `apps/communication`, `apps/torrent`, `apps/files` | `policy/kernel-latest`  |
-
-With impermanence, each module adds the directories it needs to `environment.persistence."/persist".directories`
-when it is enabled; add host-specific ones to the same option.
-
-## Profile Reference
-
-Go to [profile-reference.md](doc/profile-reference.md)
-
-## Development Shells
-
-Go to [devshell.md](doc/devshell.md)
+- [doc/installation.md](doc/installation.md): new host, sops, Secure Boot, TPM2
+- [doc/profile-reference.md](doc/profile-reference.md): `myConfig.*` options and app bundles
+- [doc/devshell.md](doc/devshell.md): development shells
 
 ## Useful Resources
 
-### Nix & NixOS
-
-- [NixOS](https://nixos.org/)
-- [NixOS Wiki](https://wiki.nixos.org/)
-- [NixOS Search (Packages)](https://search.nixos.org/packages)
-- [NixOS Search (Options)](https://search.nixos.org/options)
-- [MyNixOS](https://mynixos.com/)
-- [Awesome Nix](https://github.com/nix-community/awesome-nix)
-- [Nix Gaming](https://github.com/fufexan/nix-gaming/)
-
-### Other NixOS Configurations
-
-- [CageKiosk](https://github.com/stefansebekow/CageKiosk)
-- [Midna](https://git.midna.dev/mjm/nix-config)
-- [Natto1784](https://github.com/natto1784/dotfiles)
-- [Fufexan](https://github.com/fufexan/dotfiles)
-- [Tejing1](https://github.com/tejing1/nixos-config)
-- [Ryan4yin](https://github.com/ryan4yin/nix-config)
-- [Phip1611](https://github.com/phip1611/nixos-configs)
-- [Nixicle](https://gitlab.com/hmajid2301/nixicle.git)
-- [Haseeb Majid](https://haseebmajid.dev/posts/2024-07-30-how-i-setup-btrfs-and-luks-on-nixos-using-disko/)
+- [NixOS](https://nixos.org/), [NixOS Wiki](https://wiki.nixos.org/), [Packages](https://search.nixos.org/packages), [Options](https://search.nixos.org/options), [MyNixOS](https://mynixos.com/)
+- [Awesome Nix](https://github.com/nix-community/awesome-nix), [Nix Gaming](https://github.com/fufexan/nix-gaming/)
+- Other configurations: [CageKiosk](https://github.com/stefansebekow/CageKiosk), [Midna](https://git.midna.dev/mjm/nix-config), [Natto1784](https://github.com/natto1784/dotfiles), [Fufexan](https://github.com/fufexan/dotfiles), [Tejing1](https://github.com/tejing1/nixos-config), [Ryan4yin](https://github.com/ryan4yin/nix-config), [Phip1611](https://github.com/phip1611/nixos-configs), [Nixicle](https://gitlab.com/hmajid2301/nixicle.git)
+- [Btrfs and LUKS with disko](https://haseebmajid.dev/posts/2024-07-30-how-i-setup-btrfs-and-luks-on-nixos-using-disko/)

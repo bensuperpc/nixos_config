@@ -67,13 +67,13 @@
           {
             iconTasks = {
               launchers =
-                lib.optional osConfig.myConfig.apps.network.browser.privacy "applications:torbrowser.desktop"
-                ++ lib.optional (config.myConfig.apps.firefox.enable or false) "applications:firefox.desktop"
+                lib.optional (lib.elem pkgs.tor-browser osConfig.environment.systemPackages) "applications:torbrowser.desktop"
+                ++ lib.optional config.programs.firefox.enable "applications:firefox.desktop"
                 ++ [
                   "applications:org.kde.konsole.desktop"
                   "applications:org.kde.dolphin.desktop"
                 ]
-                ++ lib.optionals osConfig.myConfig.apps.games.steam.client [
+                ++ lib.optionals osConfig.programs.steam.enable [
                   "applications:steam.desktop"
                 ];
             };

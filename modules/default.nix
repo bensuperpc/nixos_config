@@ -1,4 +1,5 @@
 {
+  lib,
   ...
 }:
 {
@@ -6,11 +7,12 @@
     ./common
     ./drivers
     ./gui
-    ./applications
+    ./microvm
   ];
 
   config = {
-    # Allow unfree packages
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.hostPlatform = "x86_64-linux";
+
+    nixpkgs.config.allowUnfreePredicate = import ../lib/unfree-predicate.nix lib;
   };
 }

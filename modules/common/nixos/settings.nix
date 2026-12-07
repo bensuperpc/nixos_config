@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  moduleHelpers,
   inputs,
   ...
 }:
@@ -23,7 +22,7 @@ let
 in
 {
   options.myConfig.system.nixos.communitySubstituters.enable =
-    moduleHelpers.mkDisabledOption "Enable community substituters for Nix";
+    lib.mkEnableOption "community substituters for Nix";
 
   config = {
     warnings = lib.optionals cfg.communitySubstituters.enable [
@@ -62,7 +61,7 @@ in
         # Disable building local packages
         # fallback = false;
 
-        allowed-users = trustedUsers;
+        # allowed-users = trustedUsers;
         trusted-users = trustedUsers;
 
         substituters = lib.mkIf cfg.communitySubstituters.enable communitySubstituters;

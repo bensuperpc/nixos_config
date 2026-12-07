@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-2605.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-2611.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs.follows = "nixpkgs-unstable";
 
     flake-parts = {
@@ -32,6 +33,10 @@
     home-manager-2605 = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs-2605";
+    };
+    home-manager-2611 = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-2611";
     };
 
     plasma-manager = {
@@ -64,7 +69,7 @@
     colmena = {
       url = "github:zhaofengli/colmena/main";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.stable.follows = "nixpkgs-2605";
+      inputs.stable.follows = "nixpkgs-2611";
     };
   };
 
@@ -75,6 +80,7 @@
         ./flake/hosts.nix # package sets, hosts (nixosConfigurations, colmenaHive)
         ./flake/dev.nix # formatter, packages, devShells
         ./flake/checks.nix # checks (= CI)
+        ./flake/vm-tests.nix # NixOS VM tests (checks, need KVM)
       ];
       systems = [
         "x86_64-linux"
