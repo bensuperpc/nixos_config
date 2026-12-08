@@ -1,4 +1,5 @@
 {
+  lib,
   ...
 }:
 {
@@ -12,7 +13,6 @@
   config = {
     nixpkgs.hostPlatform = "x86_64-linux";
 
-    # Allow unfree packages
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.config.allowUnfreePredicate = import ../lib/unfree-predicate.nix lib;
   };
 }

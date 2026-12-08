@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # Electronics
@@ -6,7 +6,6 @@
     openboardview
 
     # Flashing and embedded buses
-    qFlipper
     rpi-imager
     arduino
     avrdude
@@ -27,4 +26,6 @@
     # cura
     # curaengine
   ];
+
+  hardware.flipperzero.enable = lib.mkDefault true;
 }

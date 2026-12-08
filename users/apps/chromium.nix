@@ -1,4 +1,4 @@
-_:
+{ lib, ... }:
 
 let
   chromiumExtensions = [
@@ -13,6 +13,7 @@ let
 in
 {
   programs.chromium = {
+    enable = lib.mkDefault true;
     extensions = chromiumExtensions;
   };
 }

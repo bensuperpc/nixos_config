@@ -1,11 +1,14 @@
-{
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    ollama-vulkan
     llama-cpp
     vllm
   ];
+
+  services.ollama = {
+    enable = lib.mkDefault true;
+    package = pkgs.ollama-vulkan;
+  };
+
+  environment.persistence."/persist".directories = [ "/var/lib/private/ollama" ];
 }

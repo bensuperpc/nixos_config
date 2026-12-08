@@ -20,7 +20,8 @@ in
     extraGroups =
       userVars.extraGroups
       ++ lib.optional config.virtualisation.docker.enable "docker"
-      ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd";
+      ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
+      ++ lib.optional config.programs.wireshark.enable "wireshark";
     openssh.authorizedKeys.keys = userVars.sshPubKeyAccess;
     hashedPasswordFile = config.sops.secrets.${passwordSecret}.path;
   };

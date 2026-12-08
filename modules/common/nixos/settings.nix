@@ -61,7 +61,7 @@ in
         # Disable building local packages
         # fallback = false;
 
-        allowed-users = trustedUsers;
+        # allowed-users = trustedUsers;
         trusted-users = trustedUsers;
 
         substituters = lib.mkIf cfg.communitySubstituters.enable communitySubstituters;

@@ -7,5 +7,6 @@
     pkgs.nix-tree
     pkgs.nix-diff
     pkgs.sbomnix
+    pkgs.nixd
   ];
 }

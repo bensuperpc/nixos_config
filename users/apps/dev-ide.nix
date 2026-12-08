@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -18,6 +19,7 @@ let
 in
 {
   programs.vscode = {
+    enable = lib.mkDefault true;
     profiles.default.extensions = vscodeExtensions;
   };
 }

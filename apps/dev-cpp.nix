@@ -2,7 +2,6 @@
 {
   environment.systemPackages = with pkgs; [
     # Cache and distributed builds
-    ccache
     sccache
     distcc
     icecream
@@ -24,5 +23,7 @@
     lldb
     ltrace
     valgrind
+    heaptrack
+    hotspot
   ];
 }

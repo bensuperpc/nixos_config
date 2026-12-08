@@ -1,7 +1,6 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    wireshark
     openvpn
     inetutils
     ethtool
@@ -12,4 +11,9 @@
     sshx
     weechat
   ];
+
+  programs.wireshark = {
+    enable = lib.mkDefault true;
+    package = pkgs.wireshark;
+  };
 }

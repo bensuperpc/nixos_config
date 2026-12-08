@@ -69,7 +69,7 @@
     colmena = {
       url = "github:zhaofengli/colmena/main";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.stable.follows = "nixpkgs-2605";
+      inputs.stable.follows = "nixpkgs-2611";
     };
   };
 
@@ -80,6 +80,7 @@
         ./flake/hosts.nix # package sets, hosts (nixosConfigurations, colmenaHive)
         ./flake/dev.nix # formatter, packages, devShells
         ./flake/checks.nix # checks (= CI)
+        ./flake/vm-tests.nix # NixOS VM tests (checks, need KVM)
       ];
       systems = [
         "x86_64-linux"

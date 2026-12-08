@@ -5,10 +5,16 @@
     virt-manager
     virt-viewer
     qemu
+    quickemu
     spice-gtk
   ];
 
-  environment.persistence."/persist".directories = [ "/var/lib/libvirt" ];
+  environment.persistence."/persist".directories = [
+    "/var/lib/libvirt"
+    "/var/lib/waydroid"
+  ];
+
+  virtualisation.waydroid.enable = lib.mkDefault true;
 
   virtualisation.libvirtd = {
     enable = lib.mkDefault true;

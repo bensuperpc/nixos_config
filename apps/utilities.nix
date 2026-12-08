@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # System
@@ -12,7 +12,7 @@
 
     # Compression
     zip
-    unrar
+    unar
     unzip
     lz4
     minizip-ng
@@ -29,4 +29,6 @@
   # };
 
   environment.persistence."/persist".directories = [ "/var/lib/clamav" ];
+
+  services.clamav.updater.enable = lib.mkDefault true;
 }

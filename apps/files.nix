@@ -26,7 +26,6 @@
     fsearch
     catfish
     recoll
-    fzf
     ranger
     nnn
     mc

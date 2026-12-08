@@ -10,7 +10,7 @@ let
     cryptsetup
     btop
     xdelta
-    tmux
+    ncdu
     fastfetch # System information tool
     fio # Benchmarking tool for storage devices
     fff

@@ -1,9 +1,7 @@
-{
-  userVars,
-  ...
-}:
+{ lib, userVars, ... }:
 {
   programs.git = {
+    enable = lib.mkDefault true;
     # dysk.enable = true;
     settings = {
       user = {
@@ -22,5 +20,10 @@
         defaultBranch = "main";
       };
     };
+  };
+
+  programs.delta = {
+    enable = lib.mkDefault true;
+    enableGitIntegration = lib.mkDefault true;
   };
 }

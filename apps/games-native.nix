@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgsSets,
   ...
 }:
 {
@@ -12,6 +11,8 @@
       vkquake
       doomretro
       chocolate-doom
+      gzdoom
+      dsda-doom
       openarena
       #    xonotic
       #    redeclipse
@@ -25,11 +26,16 @@
       # Sandbox, strategy and others
       classicube
       luanti
+      mindustry-wayland
+      openttd
+      openra
+      wesnoth
+      freeciv
+      widelands
       stockfish
       nanosaur
       nanosaur2
     ])
-    ++ [ pkgsSets.stable-2605.mindustry-wayland ]
     ++ lib.optionals (config.myConfig.gui.desktop == "plasma") (
       with pkgs.kdePackages;
       [

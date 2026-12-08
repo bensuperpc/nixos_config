@@ -6,7 +6,7 @@
 
 let
   cfg = config.myConfig.system.nixos;
-  autoUpgradeDates = "03:00";
+  # autoUpgradeDates = "03:00";
 in
 {
   options.myConfig.system.nixos = {
@@ -25,21 +25,21 @@ in
       };
     })
     (lib.mkIf cfg.autoUpgrade.enable {
-      system = {
-        autoUpgrade = {
-          enable = true;
-          dates = autoUpgradeDates;
-          allowReboot = true;
-          # rebootWindow = {
-          #   lower = "01:00";
-          #   upper = "06:00";
-          # };
-          runGarbageCollection = true;
-          persistent = true;
-          inherit (config.programs.nh) flake;
-          randomizedDelaySec = "45min";
-        };
-      };
+      # system = {
+      #   autoUpgrade = {
+      #     enable = true;
+      #     dates = autoUpgradeDates;
+      #     allowReboot = true;
+      #     rebootWindow = {
+      #       lower = "01:00";
+      #       upper = "06:00";
+      #     };
+      #     runGarbageCollection = true;
+      #     persistent = true;
+      #     inherit (config.programs.nh) flake;
+      #     randomizedDelaySec = "45min";
+      #   };
+      # };
     })
   ];
 }

@@ -5,5 +5,7 @@
     pkgs.pdftk
     pkgs.qpdf
     pkgs.calibre
+    pkgs.ocrmypdf
+    pkgs.xournalpp
   ];
 }

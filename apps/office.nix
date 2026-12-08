@@ -28,8 +28,10 @@
   #   openFirewall = true;
   # };
 
-  # Scanners
-  #hardware.sane.enable = true;
+  hardware.sane = {
+    enable = lib.mkDefault true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
 
   # Enable CUPS to print documents.
   services.printing = {
@@ -45,7 +47,6 @@
       gutenprint
       # Brother
       brlaser
-      brgenml1lpr
       # Samsung
       splix
       # samsung-unified-linux-driver # Non-free

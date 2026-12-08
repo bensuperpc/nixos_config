@@ -6,7 +6,12 @@
     gource
     lazygit
     commitizen
-    postman
+    bruno
+
+    # Reverse engineering
+    ghidra
+    imhex
+    cutter
 
     # Benchmark
     stress-ng

@@ -12,6 +12,8 @@
       upscayl
       pencil2d
       synfigstudio
+      scribus
+      tiled
 
       # Management and formats
       digikam
@@ -30,5 +32,6 @@
       graphviz
       drawio
     ])
+    # Fails to build against phonon 4.12 on 26.11 and unstable
     ++ [ pkgsSets.stable-2605.kphotoalbum ];
 }

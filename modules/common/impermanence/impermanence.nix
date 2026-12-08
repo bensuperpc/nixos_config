@@ -84,6 +84,14 @@ in
 
       sops.age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
 
+      system.activationScripts = {
+        persistVarLibPrivate = ''
+          mkdir -p /persist/var/lib/private
+          chmod 0700 /persist/var/lib/private
+        '';
+        createPersistentStorageDirs.deps = [ "persistVarLibPrivate" ];
+      };
+
       assertions = [
         {
           assertion = lib.any (d: d.directory == "/var/lib/nixos") persistence.directories;

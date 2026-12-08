@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  pkgsSets,
   ...
 }:
 {
@@ -15,7 +14,7 @@
     # Other launchers
     pkgs.heroic
     pkgs.lgogdownloader
-    pkgsSets.stable-2605.lutris
+    pkgs.lutris
   ];
 
   programs.steam = {

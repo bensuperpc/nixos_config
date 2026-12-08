@@ -20,6 +20,6 @@
     "render"
     "audio"
     "video"
-    "input"
+    "dialout"
   ];
 }

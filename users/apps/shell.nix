@@ -1,25 +1,26 @@
 # Personal CLI tools; the shared zsh/starship/direnv setup lives in users/common/home/shell.nix.
-_: {
+{ lib, ... }:
+{
   programs = {
     fzf = {
-      enable = true;
+      enable = lib.mkDefault true;
       enableZshIntegration = true;
     };
 
     zoxide = {
-      enable = true;
+      enable = lib.mkDefault true;
       enableZshIntegration = true;
     };
 
     eza = {
-      enable = true;
+      enable = lib.mkDefault true;
       enableZshIntegration = true;
       icons = "auto";
       git = true;
     };
 
     bat = {
-      enable = true;
+      enable = lib.mkDefault true;
     };
   };
 }

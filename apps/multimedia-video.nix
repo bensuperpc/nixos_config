@@ -1,17 +1,21 @@
-{ pkgs, pkgsSets, ... }:
+{
+  lib,
+  pkgs,
+  pkgsSets,
+  ...
+}:
 {
   environment.systemPackages =
     (with pkgs; [
       # Editing
-      obs-studio
       video-compare
       kdePackages.kdenlive
+      # openshot-qt
       shotcut
       # natron # Broken
 
       # Playback
       qmplay2
-      mpv
       mpvc
       haruna
       vlc
@@ -37,6 +41,10 @@
       libheif
       libde265
 
+      # Conversion
+      handbrake
+      video2x
+
       # Optical media and downloaders
       mkvtoolnix
       libaacs
@@ -46,18 +54,9 @@
       media-downloader
     ])
     ++ (with pkgsSets.stable-2605; [
-      subtitleedit
-      video2x # Broken with GCC 16 on unstable
-      handbrake
+      subtitleedit # Removed from nixpkgs after 26.05 (GTK 2)
       # losslesscut
     ]);
 
-  home-manager.sharedModules = [
-    (
-      { lib, ... }:
-      {
-        programs.mpv.enable = lib.mkDefault true;
-      }
-    )
-  ];
+  programs.obs-studio.enable = lib.mkDefault true;
 }

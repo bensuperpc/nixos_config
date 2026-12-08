@@ -1,9 +1,6 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    syncthing
-    syncthingtray
-  ];
+  environment.systemPackages = [ pkgs.syncthingtray ];
 
   networking.firewall = {
     allowedTCPPorts = [ 22000 ];

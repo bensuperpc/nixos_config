@@ -21,7 +21,7 @@ in
     microvm.vms.dockerTest = {
       autostart = true;
       restartIfChanged = true;
-      pkgs = pkgsSets.stable-2605;
+      pkgs = pkgsSets.stable-2611;
       config = {
         imports = [
           ../common.nix

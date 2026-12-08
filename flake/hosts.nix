@@ -25,7 +25,7 @@ let
       _: channel:
       import channel.nixpkgs {
         inherit system;
-        config.allowUnfree = true;
+        config.allowUnfreePredicate = import ../lib/unfree-predicate.nix lib;
       }
     ) channels
   );

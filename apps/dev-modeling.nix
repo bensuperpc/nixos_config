@@ -5,5 +5,6 @@
     pkgs.ogre
     pkgs.blender
     pkgs.freecad
+    pkgs.meshlab
   ];
 }

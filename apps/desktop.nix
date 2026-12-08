@@ -7,7 +7,6 @@
     hardinfo2
     hwinfo
     lshw-gui
-    # lact # AMD GPU info tool
     cpuid
     smartmontools
     inxi
