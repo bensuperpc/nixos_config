@@ -7,14 +7,12 @@
     lazygit
     commitizen
     bruno
-
-    # Reverse engineering
-    ghidra
-    imhex
-    cutter
+    just
+    scc
 
     # Benchmark
     stress-ng
+    hyperfine
     phoronix-test-suite
     perf
   ];

@@ -5,11 +5,6 @@
 }:
 {
   environment.systemPackages = with pkgs; [
-    # Backup
-    restic
-    rustic
-    restic-browser
-
     # Transfer and network shares
     rclone
     croc
@@ -29,7 +24,6 @@
     ranger
     nnn
     mc
-    resticprofile
   ];
 
   programs.localsend = {

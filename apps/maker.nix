@@ -15,10 +15,6 @@
     can-utils
     pioasm
 
-    # Password cracking (security auditing and recovery only)
-    cracklib
-    hashcat
-
     # 3D printing
     prusa-slicer
     klipper

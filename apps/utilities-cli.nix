@@ -5,6 +5,8 @@
     ripgrep-all
     # pwgen # Abandoned
     fd
+    dust
+    procs
     jq
     yq
     dos2unix
@@ -18,7 +20,6 @@
     jhead
     parsync
     internetarchive
-    kernel-hardening-checker
 
     # Security
     # bitwarden-desktop

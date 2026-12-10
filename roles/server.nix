@@ -4,6 +4,6 @@
 
   myConfig = {
     gui.headless = lib.mkDefault true;
-    system.kernel = lib.mkDefault "lts";
+    system.kernel = lib.mkDefault "latest";
   };
 }

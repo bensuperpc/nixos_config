@@ -8,6 +8,7 @@
     man-pages-posix
     doxygen
     zola
+    mermaid-cli
   ];
 
   documentation = {

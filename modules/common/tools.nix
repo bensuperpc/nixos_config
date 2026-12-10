@@ -19,6 +19,7 @@ let
   nixToolsPackages = with pkgs; [
     nix-du
     nix-fast-build
+    nvd
   ];
 in
 {

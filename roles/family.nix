@@ -9,6 +9,7 @@
     ../apps/communication.nix
     ../apps/torrent.nix
     ../apps/files.nix
+    ../apps/backup.nix
   ];
 
   myConfig.gui.desktop = lib.mkDefault "plasma";

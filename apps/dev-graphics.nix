@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     vulkan-tools
     vulkan-cts
+    renderdoc
     mesa-demos
     virtualgl
   ];

@@ -3,7 +3,8 @@
 _: {
   imports = [
     ../../roles/desktop.nix
-    ../../apps/utilities-advanced.nix
+    ../../apps/maker.nix
+    ../../apps/security.nix
     ../../apps/dev-all.nix
     ../../apps/games-all.nix
     ../../apps/docker.nix
@@ -12,6 +13,7 @@ _: {
     ../../apps/torrent.nix
     ../../apps/torrent-ports.nix
     ../../apps/files.nix
+    ../../apps/backup.nix
     ../../apps/syncthing.nix
     ../../users/bensuperpc/system.nix
   ];

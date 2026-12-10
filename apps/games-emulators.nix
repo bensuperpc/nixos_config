@@ -35,6 +35,7 @@
     mame # Arcade
     dosbox-staging # DOS
     scummvm # Point-and-click adventures
+    ruffle # Flash
     vice # Commodore 64
     openmsx # MSX
     atari800 # Atari 5200

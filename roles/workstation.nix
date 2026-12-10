@@ -9,7 +9,8 @@
     ../apps/utilities.nix
     ../apps/utilities-cli.nix
     ../apps/utilities-science.nix
-    ../apps/utilities-advanced.nix
+    ../apps/maker.nix
+    ../apps/security.nix
     ../apps/office.nix
     ../apps/dev-all.nix
     ../apps/virtualization.nix

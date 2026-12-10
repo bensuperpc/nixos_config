@@ -45,8 +45,10 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `utilities.nix`                                  | Monitoring, compression, ClamAV, offline reader                                              |
 | `utilities-cli.nix`                              | ripgrep, fd, jq, openssl and other command line and security tools                           |
 | `utilities-science.nix`                          | Plotting, QGIS                                                                               |
-| `utilities-advanced.nix`                         | Electronics, flashing, password cracking, 3D printing, Flipper Zero                          |
-| `files.nix`                                      | Backup, transfer, encryption, file search; LocalSend (opens its port)                        |
+| `maker.nix`                                      | Electronics, flashing, 3D printing, Flipper Zero                                             |
+| `security.nix`                                   | Password cracking, reverse engineering (Ghidra, ImHex, Cutter), kernel hardening checker     |
+| `backup.nix`                                     | Backup tools (restic, rustic, resticprofile)                                                 |
+| `files.nix`                                      | Transfer, encryption, file search; LocalSend (opens its port)                                |
 | `syncthing.nix`                                  | Syncthing tray, opens ports 22000 and 21027 (the service itself is in Home Manager)          |
 | `torrent.nix`                                    | qBittorrent, Transmission (clients only)                                                     |
 | `torrent-ports.nix`                              | Opens the peer ports 6881 and 51413 (TCP and UDP)                                            |
@@ -62,7 +64,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `dev-rust.nix` / `dev-go.nix` / `dev-dotnet.nix` | Language toolchains                                                                          |
 | `dev-qt.nix`                                     | Qt Creator, KDE development tools (Plasma only)                                              |
 | `dev-ide.nix`                                    | Pragtical (VS Code is in Home Manager)                                                       |
-| `dev-tools.nix`                                  | Lint and Git tools, Bruno, reverse engineering (Ghidra, ImHex, Cutter), benchmarks           |
+| `dev-tools.nix`                                  | Lint and Git tools, Bruno, benchmarks                                                        |
 | `dev-databases.nix`                              | SQLite, PostgreSQL, MariaDB, Valkey (packages only)                                          |
 | `dev-modeling.nix`                               | Godot, Ogre, Blender, FreeCAD, MeshLab                                                       |
 | `dev-graphics.nix`                               | Vulkan and OpenGL diagnostics, Mesa OpenCL                                                   |

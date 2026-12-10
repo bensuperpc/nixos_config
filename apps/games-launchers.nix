@@ -30,6 +30,11 @@
 
   programs.gamemode.enable = lib.mkDefault true;
 
+  services.scx-loader = {
+    enable = lib.mkDefault true;
+    config.default_sched = lib.mkDefault "scx_lavd";
+  };
+
   # Improved input latency in games.
   boot.kernelModules = [ "ntsync" ];
 }

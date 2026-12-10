@@ -14,6 +14,8 @@
       shotcut
       # natron # Broken
 
+      obs-studio-plugins.obs-vkcapture
+
       # Playback
       qmplay2
       mpvc
@@ -58,5 +60,12 @@
       # losslesscut
     ]);
 
-  programs.obs-studio.enable = lib.mkDefault true;
+  programs.obs-studio = {
+    enable = lib.mkDefault true;
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-vkcapture
+      obs-pipewire-audio-capture
+      obs-backgroundremoval
+    ];
+  };
 }

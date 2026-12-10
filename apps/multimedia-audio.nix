@@ -19,6 +19,9 @@
     musescore
     mixxx
     strawberry
+    lmms
+    furnace
+    fluidsynth
   ];
 
   services.playerctld.enable = lib.mkDefault true;
