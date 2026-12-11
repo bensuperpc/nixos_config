@@ -24,7 +24,9 @@
       libwebp
       libjxl
       librsvg
+      oxipng
       mediainfo
+      exiftool
       tesseract
 
       # Plotting and diagrams

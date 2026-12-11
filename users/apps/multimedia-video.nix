@@ -4,6 +4,16 @@
     enable = lib.mkDefault true;
     # high-quality, fast, low-latency
     defaultProfiles = lib.mkDefault [ "fast" ];
-    scripts = [ pkgs.mpvScripts.mpris ];
+    config = {
+      osd-bar = false;
+      border = false;
+    };
+    scripts = with pkgs.mpvScripts; [
+      mpris
+      uosc
+      thumbfast
+      sponsorblock-minimal
+      autoload
+    ];
   };
 }

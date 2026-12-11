@@ -12,6 +12,9 @@ builtins.elem (lib.getName pkg) [
   "n64recomp"
   "veracrypt"
 
+  # Source-available license, not OSI
+  "open-webui"
+
   # Pulled by vgmtrans
   "libbass"
   "libbassmidi"

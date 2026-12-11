@@ -36,6 +36,7 @@
       xeve
       xevd
       av1an
+      ab-av1
       libcamera
       openjph
       x264

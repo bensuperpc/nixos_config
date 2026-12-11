@@ -2,7 +2,9 @@
 {
   environment.systemPackages = with pkgs; [
     llama-cpp
-    vllm
+    whisper-cpp-vulkan
+    # vllm
+    # open-webui
   ];
 
   services.ollama = {

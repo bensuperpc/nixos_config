@@ -9,6 +9,7 @@
     bruno
     just
     scc
+    osv-scanner
 
     # Benchmark
     stress-ng

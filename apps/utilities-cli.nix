@@ -7,6 +7,7 @@
     fd
     dust
     procs
+    lnav
     jq
     yq
     dos2unix

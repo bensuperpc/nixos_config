@@ -14,6 +14,9 @@
     platformio
     can-utils
     pioasm
+    tio
+    picocom
+    srecord
 
     # 3D printing
     prusa-slicer

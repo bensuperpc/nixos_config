@@ -5,5 +5,7 @@
     postgresql
     mariadb
     valkey
+    pgcli
+    usql
   ];
 }
