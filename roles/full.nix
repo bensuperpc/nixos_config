@@ -25,6 +25,7 @@
     ../apps/docker.nix
     ../apps/games-all.nix
     ../apps/ai.nix
+    ../apps/vnc.nix
   ];
 
   myConfig.gui.desktop = lib.mkDefault "plasma";

@@ -4,16 +4,7 @@
   ...
 }:
 
-let
-  cfg = config.myConfig.gui.integration;
-in
 {
-  options.myConfig.gui.integration.enable =
-    lib.mkEnableOption "desktop-oriented services (udisks2, gvfs, devmon)"
-    // {
-      default = config.myConfig.gui.desktop != "none";
-    };
-
   config = lib.mkMerge [
     {
       programs.gnupg.agent = {
@@ -21,7 +12,7 @@ in
         enableSSHSupport = true;
       };
     }
-    (lib.mkIf cfg.enable {
+    (lib.mkIf (config.myConfig.gui.desktop != "none") {
       services = {
         # Enable udisks2 for automounting and managing disks.
         devmon.enable = true;

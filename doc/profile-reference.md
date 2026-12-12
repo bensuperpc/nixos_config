@@ -12,7 +12,7 @@ Main typed `myConfig.*` options, set in `systems/<host>/configuration.nix` (the 
 | `myConfig.drivers.gpu.amd.enable`       | `false`                        | AMD GPU stack (GCN and RDNA), LACT daemon                                           |
 | `myConfig.drivers.gpu.software.enable`  | `false`                        | Software rendering, no hardware GPU (e.g. VMs)                                      |
 | `myConfig.drivers.bluetooth.enable`     | `false`                        | Bluetooth stack (`bluez`)                                                           |
-| `myConfig.system.kernel`                | `"latest"`, `"zen"`, `"lts"`   | `server` role sets `"lts"`                                                          |
+| `myConfig.system.kernel`                | `"latest"`, `"zen"`, `"lts"`   | `server` role sets `"latest"`                                                       |
 | `myConfig.system.tpm.enable`            | `false`                        | TPM 2.0 and `systemd-cryptenroll`                                                   |
 | `myConfig.system.secureboot.enable`     | `false`                        | Secure Boot with Lanzaboote, replaces `systemd-boot`                                |
 | `myConfig.system.impermanence.enable`   | `false`                        | `/persist` bind mounts, root rolled back to `@root-blank` at each boot              |

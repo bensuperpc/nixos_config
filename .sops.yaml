@@ -1,6 +1,8 @@
 keys:
-  - &admin_bensuperpc age1q7p4rpf5wyqzu8jh4x524nssyl8ydzvc846jgnmxmyzufxlkauaq6cknn5
+  # ssh-to-age of id_ed25519_bensuperpc_2027
+  - &admin_bensuperpc age1t8f9l4suagmacx5ulf406g3kvap4vqkhnny900yqrq82lp6h9ujsn3d4ec
   - &server_1_m710q age17ht0wefecdy2ef04e6gjr3zkakj8uzffx47q9dss2mnssurqn9pq02kjcf
+  - &celestia age1w5h3c970j7zvczjnpjze6ucdzefj9kaxvkk0qc3u864s4y257ghqrk6z77
 
 creation_rules:
   - path_regex: systems/server-1-m710q/secrets\.yaml$
@@ -8,3 +10,8 @@ creation_rules:
       - age:
           - *admin_bensuperpc
           - *server_1_m710q
+  - path_regex: systems/celestia/secrets\.yaml$
+    key_groups:
+      - age:
+          - *admin_bensuperpc
+          - *celestia

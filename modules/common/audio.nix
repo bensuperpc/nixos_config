@@ -5,18 +5,8 @@
   ...
 }:
 
-let
-  cfg = config.myConfig.system.audio;
-in
 {
-  options.myConfig.system.audio = {
-    enable = lib.mkEnableOption "PipeWire audio stack (ALSA, PulseAudio, JACK)" // {
-      default = true;
-    };
-  };
-
-  config = lib.mkIf cfg.enable {
-
+  config = lib.mkIf (!config.myConfig.gui.headless) {
     environment.systemPackages = with pkgs; [
       pipewire.jack
     ];

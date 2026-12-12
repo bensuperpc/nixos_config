@@ -61,7 +61,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | `server-1-m710q` | full    | installed (enrolled in sops) |
 | `rainbow-dash`   | full    | not installed (disabled)     |
 | `fluttershy`     | server  | not installed (disabled)     |
-| `celestia`       | family  | WIP (disabled)               |
+| `celestia`       | full    | installed (enrolled in sops) |
 | `luna`           | family  | WIP (disabled)               |
 | `pinkie-pie`     | desktop | WIP (disabled)               |
 
@@ -117,12 +117,12 @@ With impermanence, modules and bundles add their directories to `environment.per
 
 - Nix with flakes (`nix-command` + `flakes`)
 - `nix develop` provides `colmena`, `sops`, `ssh-to-age` and the linters ([doc/devshell.md](doc/devshell.md))
-- An admin age key for the sops secrets, generated **outside the repository**:
+- The admin age key for the sops secrets, derived from the SSH key `id_ed25519_bensuperpc_2027` and kept **outside the repository** (set `SSH_TO_AGE_PASSPHRASE` if the SSH key has a passphrase):
 
 ```bash
-nix shell nixpkgs#age
+nix shell nixpkgs#ssh-to-age
 mkdir -p ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt
+(umask 077; ssh-to-age -private-key -i ~/.ssh/id_ed25519_bensuperpc_2027 >> ~/.config/sops/age/keys.txt)
 ```
 
 ## Commands
@@ -168,7 +168,7 @@ nixos-rebuild switch --sudo --flake github:bensuperpc/nixos_config/dev#$(hostnam
 
 ## Documentation
 
-- [doc/installation.md](doc/installation.md): new host, sops, Secure Boot, TPM2
+- [doc/installation.md](doc/installation.md): new host (nixos-anywhere), sops, Secure Boot, TPM2
 - [doc/profile-reference.md](doc/profile-reference.md): `myConfig.*` options and app bundles
 - [doc/devshell.md](doc/devshell.md): development shells
 

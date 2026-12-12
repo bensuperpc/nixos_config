@@ -1,16 +1,37 @@
-# Intel Skylake family PC (WIP).
+# Lenovo 12E3004FGE (i5-13400T, UHD 730), full role, copy of server-1-m710q.
 
 _: {
   imports = [
-    ../../roles/family.nix
+    ./hardware-configuration.nix
+    ./disko.nix
+    ../../roles/full.nix
     ../../users/bensuperpc/system.nix
   ];
 
-  myConfig.drivers.gpu.intel = {
-    enable = true;
-    generation = "skylake";
+  myConfig = {
+    drivers = {
+      gpu.intel = {
+        enable = true;
+        generation = "xe";
+      };
+      bluetooth.enable = true;
+    };
+
+    system = {
+      ageRecipient = "age1w5h3c970j7zvczjnpjze6ucdzefj9kaxvkk0qc3u864s4y257ghqrk6z77";
+      tpm.enable = true;
+      snapper.enable = true;
+      impermanence.enable = true;
+    };
+
+    microvm = {
+      vms.dockerTest = true;
+      authorizedKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOa8mBcHUUSKkmZH+aLZjGFMGzYXYEAILTys6WuEzVow bensuperpc@gmail.com"
+      ];
+    };
   };
 
   # Don't touch that unless you know what you're doing!
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }
