@@ -10,7 +10,6 @@
     croc
     filezilla
     samba
-    better-adb-sync
 
     # Encryption
     veracrypt

@@ -8,19 +8,11 @@ let
   cfg = config.myConfig.system.secureDns;
 in
 {
-  options.myConfig.system.secureDns = {
-    enable =
-      lib.mkEnableOption "local DNS resolver (unbound) forwarding to DoH through dnscrypt-proxy"
-      // {
-        default = true;
-      };
-
-    localData = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ''"mabox. IN A 192.168.1.1"'' ];
-      description = "Static unbound `local-data` records (already quoted, unbound syntax).";
+  options.myConfig.system.secureDns.enable =
+    lib.mkEnableOption "local DNS resolver (unbound) forwarding to DoH through dnscrypt-proxy"
+    // {
+      default = true;
     };
-  };
 
   config = lib.mkIf cfg.enable {
     environment.persistence."/persist".directories = [ config.services.unbound.stateDir ];
@@ -64,7 +56,7 @@ in
             cache-min-ttl = 900;
             cache-max-ttl = 86400;
             serve-expired = "yes";
-            local-data = cfg.localData;
+            local-data = [ ''"mabox. IN A 192.168.1.1"'' ];
           };
 
           forward-zone = [

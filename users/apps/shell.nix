@@ -22,5 +22,7 @@
     bat = {
       enable = lib.mkDefault true;
     };
+
+    tealdeer.enable = lib.mkDefault true;
   };
 }

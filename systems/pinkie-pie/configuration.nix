@@ -5,16 +5,16 @@ _: {
     ../../roles/desktop.nix
     ../../apps/maker.nix
     ../../apps/security.nix
-    ../../apps/dev-all.nix
-    ../../apps/games-all.nix
-    ../../apps/docker.nix
-    ../../apps/browser-extra.nix
-    ../../apps/communication.nix
-    ../../apps/torrent.nix
-    ../../apps/torrent-ports.nix
-    ../../apps/files.nix
-    ../../apps/backup.nix
-    ../../apps/syncthing.nix
+    ../../apps/dev
+    ../../apps/games
+    ../../apps/virtualization/docker.nix
+    ../../apps/internet/browser-extra.nix
+    ../../apps/internet/communication.nix
+    ../../apps/internet/torrent.nix
+    ../../apps/internet/torrent-ports.nix
+    ../../apps/utilities/files.nix
+    ../../apps/utilities/backup.nix
+    ../../apps/network/syncthing.nix
     ../../users/bensuperpc/system.nix
   ];
 

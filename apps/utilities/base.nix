@@ -6,9 +6,11 @@
     htop
     bottom
     lm_sensors
-    onboard
-    clamtk
     kiwix
+
+    # Data recovery
+    testdisk
+    ddrescue
 
     # Compression
     zip
@@ -16,7 +18,7 @@
     unzip
     lz4
     minizip-ng
-    p7zip
+    _7zz
   ];
 
   # btop to add CPU/GPU monitoring

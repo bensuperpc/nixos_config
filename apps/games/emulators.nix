@@ -29,7 +29,6 @@
     # Sega
     blastem # Sega Genesis/Mega Drive, Master System
     flycast # Sega Dreamcast, Naomi, Atomiswave
-    yabause # Sega Saturn
 
     # Retro and Xbox
     mame # Arcade

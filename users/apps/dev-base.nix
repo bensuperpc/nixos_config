@@ -24,6 +24,11 @@
       };
     };
 
+    gh = {
+      enable = lib.mkDefault true;
+      settings.git_protocol = "ssh";
+    };
+
     delta = {
       enable = lib.mkDefault true;
       enableGitIntegration = lib.mkDefault true;

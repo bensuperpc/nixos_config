@@ -12,5 +12,10 @@
     pkgs.nix-init
     pkgs.nixos-anywhere
     pkgs.nixd
+    pkgs.nixfmt
+    pkgs.statix
+    pkgs.deadnix
+    pkgs.nix-output-monitor
+    pkgs.nixpkgs-review
   ];
 }

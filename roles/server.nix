@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  imports = [ ../apps/docker.nix ];
+  imports = [ ../apps/virtualization/docker.nix ];
 
   myConfig = {
     gui.headless = lib.mkDefault true;

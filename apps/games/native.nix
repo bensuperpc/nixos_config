@@ -11,7 +11,7 @@
       vkquake
       doomretro
       chocolate-doom
-      gzdoom
+      uzdoom
       dsda-doom
       openarena
       #    xonotic

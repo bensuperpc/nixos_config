@@ -26,7 +26,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 ```bash
 .
 ├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs
-├── apps                # App bundles: plain package and service files, `<theme>-all` imports `<theme>-*`
+├── apps                # App bundles: plain package and service files, sorted in one folder per theme
 ├── assets              # Images
 ├── devshells           # Development shells
 ├── doc                 # Installation, options and app reference, devshells
@@ -61,7 +61,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | `server-1-m710q` | full    | installed (enrolled in sops) |
 | `rainbow-dash`   | full    | not installed (disabled)     |
 | `fluttershy`     | server  | not installed (disabled)     |
-| `celestia`       | family  | WIP (disabled)               |
+| `celestia`       | full    | installed (enrolled in sops) |
 | `luna`           | family  | WIP (disabled)               |
 | `pinkie-pie`     | desktop | WIP (disabled)               |
 
@@ -76,7 +76,7 @@ flowchart LR
   flake --> host["systems/NAME/configuration.nix"]
   host --> role["roles/*.nix"]
   host --> users["users/NAME/system.nix"]
-  role --> apps["apps/*.nix"]
+  role --> apps["apps/**/*.nix"]
   host -. extras .-> apps
   users --> home["users/NAME/home"]
   home -. imports .-> homeapps["users/apps/*.nix"]
@@ -90,7 +90,7 @@ imports = [
   ./hardware-configuration.nix
   ./disko.nix
   ../../roles/family.nix
-  ../../apps/games-minecraft.nix
+  ../../apps/games/minecraft.nix
   ../../users/bensuperpc/system.nix
 ];
 ```
@@ -99,30 +99,30 @@ Exceptions on a host:
 
 ```nix
 services.printing.enable = false;                 # one service set by a bundle
-disabledModules = [ ../../apps/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
+disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
 | Role          | Content                                                                                     |
 | ------------- | ------------------------------------------------------------------------------------------- |
-| `server`      | Headless, `lts` kernel, Docker                                                              |
-| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files               |
+| `server`      | Headless, `latest` kernel, Docker                                                           |
+| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files, backup       |
 | `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office     |
 | `workstation` | `desktop` role + advanced utilities, development, virtualization, network servers           |
 | `full`        | `workstation` + extra browsers, communication, torrent, files, Syncthing, Docker, games, AI |
 
-Graphical roles all include the `desktop` bundle. Exact lists are in `roles/*.nix`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
+Graphical roles all include the `desktop/base` bundle. Exact lists are in `roles/*.nix`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
 With impermanence, modules and bundles add their directories to `environment.persistence."/persist".directories`, hosts add theirs to the same option.
 
 ## Prerequisites
 
 - Nix with flakes (`nix-command` + `flakes`)
 - `nix develop` provides `colmena`, `sops`, `ssh-to-age` and the linters ([doc/devshell.md](doc/devshell.md))
-- An admin age key for the sops secrets, generated **outside the repository**:
+- The admin age key for the sops secrets, derived from the SSH key `id_ed25519_bensuperpc_2027` and kept **outside the repository** (set `SSH_TO_AGE_PASSPHRASE` if the SSH key has a passphrase):
 
 ```bash
-nix shell nixpkgs#age
+nix shell nixpkgs#ssh-to-age
 mkdir -p ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt
+(umask 077; ssh-to-age -private-key -i ~/.ssh/id_ed25519_bensuperpc_2027 >> ~/.config/sops/age/keys.txt)
 ```
 
 ## Commands
@@ -168,7 +168,7 @@ nixos-rebuild switch --sudo --flake github:bensuperpc/nixos_config/dev#$(hostnam
 
 ## Documentation
 
-- [doc/installation.md](doc/installation.md): new host, sops, Secure Boot, TPM2
+- [doc/installation.md](doc/installation.md): new host (nixos-anywhere), sops, Secure Boot, TPM2
 - [doc/profile-reference.md](doc/profile-reference.md): `myConfig.*` options and app bundles
 - [doc/devshell.md](doc/devshell.md): development shells
 

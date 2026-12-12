@@ -6,8 +6,6 @@
 }:
 
 let
-  cfg = config.myConfig.gui.fonts;
-
   defaultFonts = with pkgs; [
     noto-fonts
     noto-fonts-cjk-serif
@@ -17,13 +15,7 @@ let
   ];
 in
 {
-  options.myConfig.gui.fonts = {
-    enable = lib.mkEnableOption "Noto fonts and fontconfig" // {
-      default = true;
-    };
-  };
-
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (!config.myConfig.gui.headless) {
     fonts = {
       fontconfig.enable = true;
       enableDefaultPackages = true;

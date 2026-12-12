@@ -22,8 +22,6 @@ in
   };
 
   config = lib.mkIf cfg.headless {
-    myConfig.gui.fonts.enable = lib.mkDefault false;
-    myConfig.system.audio.enable = lib.mkDefault false;
     boot.plymouth.enable = false;
 
     # Headless platform: fail if a role or module pulls in a graphical stack.

@@ -4,10 +4,11 @@
     # Electronics
     kicad
     openboardview
+    ngspice
 
     # Flashing and embedded buses
     rpi-imager
-    arduino
+    arduino-ide
     avrdude
     openocd
     esptool
@@ -18,7 +19,8 @@
     picocom
     srecord
 
-    # 3D printing
+    # 3D design and printing
+    openscad
     prusa-slicer
     klipper
     orca-slicer
@@ -27,4 +29,7 @@
   ];
 
   hardware.flipperzero.enable = lib.mkDefault true;
+
+  # Logic analyzers (sigrok udev rules).
+  programs.pulseview.enable = lib.mkDefault true;
 }

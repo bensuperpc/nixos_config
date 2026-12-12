@@ -8,27 +8,14 @@ let
   cfg = config.myConfig.system.power.management;
 in
 {
-  options.myConfig.system.power.management = {
-    enable = lib.mkEnableOption "power management services for desktop/laptop machines";
-
-    backend = lib.mkOption {
-      type = lib.types.enum [
-        "power-profiles-daemon"
-        "tuned"
-        "tlp"
-      ];
-      default = "power-profiles-daemon";
-      description = "Power management backend to use when enabled.";
-    };
-  };
+  options.myConfig.system.power.management.enable =
+    lib.mkEnableOption "power management services for desktop/laptop machines";
 
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
-      services = {
-        power-profiles-daemon.enable = cfg.backend == "power-profiles-daemon";
-        tuned.enable = cfg.backend == "tuned";
-        tlp.enable = cfg.backend == "tlp";
-      };
+      services.power-profiles-daemon.enable = true;
+      # tuned.enable = true;
+      # tlp.enable = true;
     })
     (lib.mkIf config.services.power-profiles-daemon.enable {
       environment.persistence."/persist".directories = [ "/var/lib/power-profiles-daemon" ];

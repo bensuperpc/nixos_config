@@ -17,10 +17,13 @@
     cppcheck
     clang-analyzer
     clang-tools
+    include-what-you-use
+    bear
 
     # Debugging
     gdb
     lldb
+    rr
     ltrace
     valgrind
     heaptrack

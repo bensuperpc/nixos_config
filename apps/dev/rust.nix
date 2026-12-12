@@ -5,6 +5,9 @@
     cargo
     rustfmt
     clippy
+    rust-analyzer
+    cargo-nextest
+    cargo-audit
     bugstalker
     uutils-coreutils
   ];

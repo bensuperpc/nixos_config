@@ -1,7 +1,6 @@
 { lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    stdmanpages
     llvm-manpages
     clang-manpages
     man-pages

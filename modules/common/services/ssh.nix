@@ -11,17 +11,11 @@ let
   sshPackages = [ pkgs.sshfs ];
 in
 {
-  options.myConfig.system.ssh = {
-    enable = lib.mkEnableOption "OpenSSH server (client tools are always installed)" // {
+  options.myConfig.system.ssh.enable =
+    lib.mkEnableOption "OpenSSH server, with its firewall port and fail2ban"
+    // {
       default = true;
     };
-    openFirewall = lib.mkEnableOption "Open the SSH port in the firewall" // {
-      default = true;
-    };
-    fail2ban.enable = lib.mkEnableOption "Fail2ban protection for SSH" // {
-      default = true;
-    };
-  };
 
   config = lib.mkMerge [
     {
@@ -46,7 +40,7 @@ in
     (lib.mkIf cfg.enable {
       services.openssh = {
         enable = true;
-        inherit (cfg) openFirewall;
+        openFirewall = true;
         settings = {
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
@@ -54,11 +48,9 @@ in
         };
       };
 
-      environment.persistence."/persist".directories = lib.mkIf cfg.fail2ban.enable [
-        "/var/lib/fail2ban"
-      ];
+      environment.persistence."/persist".directories = [ "/var/lib/fail2ban" ];
 
-      services.fail2ban = lib.mkIf cfg.fail2ban.enable {
+      services.fail2ban = {
         enable = true;
         maxretry = 5;
         ignoreIP = [

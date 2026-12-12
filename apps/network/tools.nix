@@ -9,6 +9,10 @@
     iperf3
     nmap
     traceroute
+    whois
+    socat
+    tcpdump
+    mosh
     sshx
     weechat
   ];

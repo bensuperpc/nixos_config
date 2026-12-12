@@ -2,11 +2,11 @@
 # Optional fields: ip (Colmena deployment), port, deployUser, channel ("unstable", "stable-2611" or "stable-2605").
 {
   server-1-m710q.ip = "192.168.1.26";
+  celestia.ip = "192.168.1.179";
 
   # Not installed yet.
   # rainbow-dash.ip = "192.168.1.112";
   # fluttershy.ip = "192.168.1.32";
-  # celestia = { };
   # luna = { };
   # pinkie-pie = { };
 }

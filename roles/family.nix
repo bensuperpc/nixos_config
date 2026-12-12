@@ -1,15 +1,15 @@
 { lib, ... }:
 {
   imports = [
-    ../apps/desktop.nix
-    ../apps/browser.nix
-    ../apps/multimedia-all.nix
-    ../apps/utilities.nix
-    ../apps/office.nix
-    ../apps/communication.nix
-    ../apps/torrent.nix
-    ../apps/files.nix
-    ../apps/backup.nix
+    ../apps/desktop/base.nix
+    ../apps/internet/browser.nix
+    ../apps/multimedia
+    ../apps/utilities/base.nix
+    ../apps/desktop/office.nix
+    ../apps/internet/communication.nix
+    ../apps/internet/torrent.nix
+    ../apps/utilities/files.nix
+    ../apps/utilities/backup.nix
   ];
 
   myConfig.gui.desktop = lib.mkDefault "plasma";

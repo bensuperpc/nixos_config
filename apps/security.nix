@@ -9,8 +9,10 @@
     ghidra
     imhex
     cutter
+    binwalk
 
     # Hardening
     kernel-hardening-checker
+    lynis
   ];
 }

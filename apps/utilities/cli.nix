@@ -10,6 +10,12 @@
     lnav
     jq
     yq
+    miller
+    sd
+    duf
+    hexyl
+    pv
+    glow
     dos2unix
     fdupes
     help2man
