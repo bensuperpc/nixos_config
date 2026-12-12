@@ -80,7 +80,9 @@
         ./flake/hosts.nix # package sets, hosts (nixosConfigurations, colmenaHive)
         ./flake/dev.nix # formatter, packages, devShells
         ./flake/checks.nix # checks (= CI)
-        ./flake/vm-tests.nix # NixOS VM tests (checks, need KVM)
+        # (needs KVM)
+        ./flake/vm-ssh.nix # NixOS VM tests
+        ./flake/vm-dns.nix # DNS resolver VM test
       ];
       systems = [
         "x86_64-linux"

@@ -1,8 +1,8 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   perSystem =
-    { pkgs, ... }:
-    {
+    { pkgs, system, ... }:
+    lib.mkIf (system == "x86_64-linux") {
       checks.vm-ssh = pkgs.testers.runNixOSTest {
         name = "vm-ssh";
 

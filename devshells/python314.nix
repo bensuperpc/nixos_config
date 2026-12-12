@@ -1,7 +1,7 @@
 { pkgs }:
 
 let
-  my-python = pkgs.python313.withPackages (
+  my-python = pkgs.python314.withPackages (
     ps:
     with ps;
     [

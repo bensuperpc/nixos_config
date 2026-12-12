@@ -39,7 +39,7 @@ in
       zramSettings.zram-size = "ram * 0.20";
     };
 
-    plymouth.enable = lib.mkDefault true;
+    plymouth.enable = lib.mkDefault (config.myConfig.gui.desktop != "none");
 
     kernelParams = bootKernelParams;
   };

@@ -11,6 +11,7 @@
       rawtherapee
       upscayl
       pencil2d
+      pixelorama
       synfigstudio
       scribus
       tiled

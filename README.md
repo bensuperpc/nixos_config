@@ -1,4 +1,4 @@
-# NixOS Configuration
+# NixOS configuration
 
 [![CI](https://github.com/bensuperpc/nixos_config/actions/workflows/ci.yml/badge.svg)](https://github.com/bensuperpc/nixos_config/actions/workflows/ci.yml)
 
@@ -12,7 +12,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 
 - Flake deployed with Colmena (checked to build exactly `nixosConfigurations`)
 - Open source only, unfree packages need an explicit entry in `lib/unfree-predicate.nix`
-- NixOS VM tests in `flake/vm-tests.nix`, run by `nix flake check` (need KVM)
+- NixOS VM tests in `flake/vm-ssh.nix` and `flake/vm-dns.nix`, run by `nix flake check` (need KVM)
 - A host is a role (`roles/`) + app bundles (`apps/`) + users (`users/`), composed by imports
 - Typed `myConfig.*` options for hardware and system settings
 - Home Manager and KDE Plasma 6
@@ -21,16 +21,16 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 - Devshells for C/C++, WebAssembly, embedded, Qt6, raylib, Python, Rust, Java
 - `microvm.nix` host support (WIP)
 
-## Repository Layout
+## Repository layout
 
-```bash
+```text
 .
 ├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs
 ├── apps                # App bundles: plain package and service files, sorted in one folder per theme
 ├── assets              # Images
 ├── devshells           # Development shells
 ├── doc                 # Installation, options and app reference, devshells
-├── flake               # checks.nix (= CI), vm-tests.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive)
+├── flake               # checks.nix (= CI), vm-*.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive)
 ├── lib                 # Shared disko layout (GPT + ESP + LUKS + btrfs), unfree package allow-list
 ├── modules             # Imported by every host, configured through `myConfig.*`
 ├── pkgs                # Custom packages
@@ -59,9 +59,9 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | Host             | Role    | Status                       |
 | ---------------- | ------- | ---------------------------- |
 | `server-1-m710q` | full    | installed (enrolled in sops) |
+| `celestia`       | full    | installed (enrolled in sops) |
 | `rainbow-dash`   | full    | not installed (disabled)     |
 | `fluttershy`     | server  | not installed (disabled)     |
-| `celestia`       | full    | installed (enrolled in sops) |
 | `luna`           | family  | WIP (disabled)               |
 | `pinkie-pie`     | desktop | WIP (disabled)               |
 
@@ -98,17 +98,17 @@ imports = [
 Exceptions on a host:
 
 ```nix
-services.printing.enable = false;                 # one service set by a bundle
+services.printing.enable = false;                          # one service set by a bundle
 disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
-| Role          | Content                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| `server`      | Headless, `latest` kernel, Docker                                                           |
-| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files, backup       |
-| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office     |
-| `workstation` | `desktop` role + advanced utilities, development, virtualization, network servers           |
-| `full`        | `workstation` + extra browsers, communication, torrent, files, Syncthing, Docker, games, AI |
+| Role          | Content                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| `server`      | Headless, `latest` kernel, Docker                                                                        |
+| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files, backup                    |
+| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office                  |
+| `workstation` | `desktop` role + maker, security, development, virtualization, network servers                           |
+| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, VNC, Docker, games, AI |
 
 Graphical roles all include the `desktop/base` bundle. Exact lists are in `roles/*.nix`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
 With impermanence, modules and bundles add their directories to `environment.persistence."/persist".directories`, hosts add theirs to the same option.
@@ -172,7 +172,7 @@ nixos-rebuild switch --sudo --flake github:bensuperpc/nixos_config/dev#$(hostnam
 - [doc/profile-reference.md](doc/profile-reference.md): `myConfig.*` options and app bundles
 - [doc/devshell.md](doc/devshell.md): development shells
 
-## Useful Resources
+## Useful resources
 
 - [NixOS](https://nixos.org/), [NixOS Wiki](https://wiki.nixos.org/), [Packages](https://search.nixos.org/packages), [Options](https://search.nixos.org/options), [MyNixOS](https://mynixos.com/)
 - [Awesome Nix](https://github.com/nix-community/awesome-nix), [Nix Gaming](https://github.com/fufexan/nix-gaming/)

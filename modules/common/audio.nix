@@ -6,7 +6,7 @@
 }:
 
 {
-  config = lib.mkIf (!config.myConfig.gui.headless) {
+  config = lib.mkIf (config.myConfig.gui.desktop != "none") {
     environment.systemPackages = with pkgs; [
       pipewire.jack
     ];

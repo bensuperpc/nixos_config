@@ -13,6 +13,8 @@
     ./modeling.nix
     ./graphics.nix
     ./docs.nix
+    # ./docs-zim.nix
     ./nix.nix
+    ./devshells.nix
   ];
 }

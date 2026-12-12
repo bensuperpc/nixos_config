@@ -15,7 +15,7 @@ let
   ];
 in
 {
-  config = lib.mkIf (!config.myConfig.gui.headless) {
+  config = lib.mkIf (config.myConfig.gui.desktop != "none") {
     fonts = {
       fontconfig.enable = true;
       enableDefaultPackages = true;

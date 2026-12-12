@@ -9,6 +9,6 @@
     plugins = with pkgs; [
       tmuxPlugins.sensible
     ];
-    extraConfig = builtins.readFile ./tmux.cfg;
+    terminal = "tmux-256color";
   };
 }

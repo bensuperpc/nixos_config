@@ -30,7 +30,11 @@
         dates = "weekly";
       };
       # Publish container ports on 127.0.0.1 only (Docker's default is every interface).
-      daemon.settings.ip = lib.mkDefault "127.0.0.1";
+      daemon.settings = {
+        ip = lib.mkDefault "127.0.0.1";
+        default-network-opts.bridge."com.docker.network.bridge.host_binding_ipv4" =
+          lib.mkDefault "127.0.0.1";
+      };
     };
   };
 }

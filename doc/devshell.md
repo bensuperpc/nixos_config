@@ -1,4 +1,4 @@
-# Development Shells
+# Development shells
 
 Defined in `devshells/`, one isolated environment per stack.
 
@@ -19,9 +19,26 @@ nix develop .#gcc        # GCC 16 + CMake/GDB/Ninja toolchain
 | `.#wasm`        | WebAssembly: Emscripten, wasmi, wasmer                                       |
 | `.#embedded`    | Low-level and embedded: tinycc, sdcc, nasm, byacc, dtc                       |
 | `.#esp32-riscv` | ESP-IDF environment (FHS) for ESP32-C5/C6, first run `esp-idf/install.sh`    |
-| `.#python313`   | Python 3.13 with data, ML, CAN, testing and web libraries, ruff, pyright     |
+| `.#python314`   | Python 3.13 with data, ML, CAN, testing and web libraries, ruff, pyright     |
 | `.#python2`     | Python 2 toolchain (from NixOS 26.05, removed in 26.11)                      |
 | `.#rust`        | cargo, rustc, clippy, rust-analyzer                                          |
 | `.#java`        | jdk21, maven, gradle                                                         |
 
 With `direnv`, put `use flake .#qt6` in a `.envrc` and run `direnv allow` to enter the shell automatically.
+
+## Offline use
+
+Hosts with `apps/dev` have `gcc` and `rust` preinstalled, to add a shell, edit [devshells.nix](../apps/dev/devshells.nix).
+
+```bash
+nix develop --offline nixos-config#gcc
+```
+
+For any other shell, save it to a profile first:
+
+```bash
+nix develop .#qt6 --profile ~/.local/state/nix/profiles/dev-qt6   # online
+nix develop --offline ~/.local/state/nix/profiles/dev-qt6          # offline
+```
+
+Project dependencies (crates, Maven, pip...) are not included.

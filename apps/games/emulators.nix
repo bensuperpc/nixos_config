@@ -36,6 +36,7 @@
     scummvm # Point-and-click adventures
     ruffle # Flash
     vice # Commodore 64
+    amiberry # Amiga
     openmsx # MSX
     atari800 # Atari 5200
     hatari # Atari ST/STE/TT/Falcon

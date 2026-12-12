@@ -1,5 +1,6 @@
 {
   lib,
+  options,
   pkgs,
   ...
 }:
@@ -31,13 +32,14 @@
     };
 
     gamemode.enable = lib.mkDefault true;
-    # No mkDefault: the Steam module already sets it to mkDefault false.
     gamescope.enable = true;
   };
 
-  services.scx-loader = {
-    enable = lib.mkDefault true;
-    config.default_sched = lib.mkDefault "scx_lavd";
+  services = lib.optionalAttrs (options.services ? scx-loader) {
+    scx-loader = {
+      enable = lib.mkDefault true;
+      config.default_sched = lib.mkDefault "scx_lavd";
+    };
   };
 
   # Improved input latency in games.

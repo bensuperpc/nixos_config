@@ -61,10 +61,15 @@ let
     inputs.microvm.nixosModules.host
     inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.nix-index-database.nixosModules.nix-index
+    (
+      { config, ... }:
+      {
+        _module.args.pkgsSets = pkgsCache.${config.nixpkgs.hostPlatform.system};
+      }
+    )
     {
       networking.hostName = name;
       services.openssh.ports = [ (host.port or 22) ];
-      _module.args.pkgsSets = pkgsCache.x86_64-linux;
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
@@ -99,7 +104,12 @@ in
       {
         meta = {
           nixpkgs = pkgsCache.x86_64-linux.unstable;
-          nodeNixpkgs = lib.mapAttrs (_: host: pkgsCache.x86_64-linux.${channelName host}) deployableHosts;
+          nodeNixpkgs = lib.mapAttrs (
+            name: host:
+            pkgsCache.${
+              inputs.self.nixosConfigurations.${name}.config.nixpkgs.hostPlatform.system
+            }.${channelName host}
+          ) deployableHosts;
           inherit specialArgs;
         };
       }

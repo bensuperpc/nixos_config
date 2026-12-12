@@ -26,6 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-86JqDMXbeK7Q0PgeFhKa7h2Jpl7Sa5tZNfyInhXF8tU=";
   };
 
+  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86) ''
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail "target_compile_options(FastSIMD_FastNoise PRIVATE -mno-vzeroupper)" ""
+  '';
+
+  env = lib.optionalAttrs stdenv.hostPlatform.isAarch64 {
+    NIX_CFLAGS_COMPILE = "-flax-vector-conversions";
+  };
+
   nativeBuildInputs = [
     cmake
     ninja

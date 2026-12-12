@@ -2,7 +2,7 @@
 
 Hosts are installed from the admin PC with [nixos-anywhere](https://github.com/nix-community/nixos-anywhere), the target only boots the NixOS live USB. The commands use `server-1-m710q`, replace it with your host name.
 
-A host is a `systems/<name>/` folder with three files. `hardware-configuration.nix` is generated during the install, you write the other two.
+A host is a `systems/<host>/` folder with three `.nix` files, plus `secrets.yaml`. `hardware-configuration.nix` is generated during the install, you write the other two.
 
 `disko.nix`:
 
@@ -150,8 +150,8 @@ ssh-keygen -lf $EXTRA/persist/etc/ssh/ssh_host_ed25519_key.pub   # must match wh
 
 ssh and Colmena need the private key matching `sshPubKeyAccess` ([variables.nix](../users/bensuperpc/variables.nix)), set it in `~/.ssh/config`:
 
-```
-Host 192.168.1.26
+```text
+Host <ip>
   User bensuperpc
   IdentityFile ~/.ssh/id_ed25519_bensuperpc_2027
 ```
@@ -194,7 +194,7 @@ Declare a new secret in Nix too. `nix flake check` fails if a declared secret is
 
 ```nix
 sops.secrets."api/token" = { };                        # key ["api"]["token"] of the host file
-# ... = config.sops.secrets."api/token".path;         # /run/secrets/api/token at runtime
+# ... = config.sops.secrets."api/token".path;          # /run/secrets/api/token at runtime
 ```
 
 **Rotating the admin key**: put the new public key in place of `&admin_bensuperpc` in `.sops.yaml`, then:
@@ -258,7 +258,7 @@ sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --tpm2-device=auto --tpm2-w
 Without PIN (unattended boot, only if physical theft is not a concern), and with Secure Boot:
 
 ```bash
-sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --tpm2-device=auto --tpm2-pcrs=0+2+7
+sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --tpm2-device=auto --tpm2-pcrs=0+1+2+7
 ```
 
 With `--tpm2-pcrs=0+1+2+7`, a firmware update (`fwupdmgr` included), a BIOS setting or a Secure Boot change breaks the auto-unlock: the boot asks for the passphrase, and a headless host waits there. Re-enroll:
@@ -280,4 +280,51 @@ Restore **if needed**:
 
 ```bash
 sudo cryptsetup luksHeaderRestore /dev/disk/by-partlabel/luks --header-backup-file luks-header-server-1-m710q.img
+```
+
+## Change password
+
+### Change the LUKS passphrase for the encrypted disk
+
+On the host:
+
+```bash
+sudo cryptsetup luksChangeKey --pbkdf argon2id --iter-time 15000 /dev/disk/by-partlabel/luks
+sudo cryptsetup open --test-passphrase --disable-external-tokens -v /dev/disk/by-partlabel/luks # test the new passphrase
+```
+
+### Edit secrets with SOPS
+
+Load the key, on the admin PC:
+
+```bash
+export SOPS_AGE_KEY=$(nix run nixpkgs#ssh-to-age -- -private-key -i ~/.ssh/id_ed25519_bensuperpc_2027)
+```
+
+Or on the host:
+
+```bash
+export SOPS_AGE_KEY=$(sudo cat /persist/etc/ssh/ssh_host_ed25519_key | nix run nixpkgs#ssh-to-age -- -private-key)
+```
+
+Then paste the new hash:
+
+```bash
+nix run nixpkgs#mkpasswd -- -m yescrypt
+nix run nixpkgs#sops -- edit systems/server-1-m710q/secrets.yaml
+nix run nixpkgs#sops -- decrypt systems/server-1-m710q/secrets.yaml > /dev/null && echo OK
+unset SOPS_AGE_KEY
+```
+
+### Push configuration and reboot
+
+From the admin PC:
+
+```bash
+make server-1-m710q.push
+```
+
+```bash
+sudo nixos-rebuild switch --flake .#server-1-m710q
+sudo reboot now
 ```

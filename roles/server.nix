@@ -3,7 +3,7 @@
   imports = [ ../apps/virtualization/docker.nix ];
 
   myConfig = {
-    gui.headless = lib.mkDefault true;
+    gui.desktop = lib.mkDefault "none";
     system.kernel = lib.mkDefault "latest";
   };
 }
