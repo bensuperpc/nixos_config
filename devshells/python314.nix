@@ -2,9 +2,7 @@
 
 let
   my-python = pkgs.python314.withPackages (
-    ps:
-    with ps;
-    [
+    ps: with ps; [
       # Automation and CAN
       celery
       cantools
@@ -59,7 +57,7 @@ let
       boto3
       internetarchive
     ]
-    ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ ps.unsloth ]
+    # ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ ps.unsloth ]
   );
 in
 pkgs.mkShell {

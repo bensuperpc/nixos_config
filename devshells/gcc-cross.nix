@@ -29,6 +29,8 @@ cross.mkShell {
     openssl
     protobuf
     protobufc
+    (callPackage ../pkgs/bs-thread-pool.nix { })
+    (callPackage ../pkgs/fake-function-framework.nix { })
   ];
 
   CMAKE_TOOLCHAIN_FILE = toolchain;

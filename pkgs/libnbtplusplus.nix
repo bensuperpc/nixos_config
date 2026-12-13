@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
   postInstall = ''
     mkdir -p $out/include
     cp -r $src/include/. $out/include/
+    cp nbt_export.h $out/include/
   '';
 
   meta = {

@@ -18,7 +18,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 - Home Manager and KDE Plasma 6
 - Declarative partitioning (disko), impermanence, sops-nix secrets
 - One nixpkgs channel per host (`unstable` by default, `stable-2611`, `stable-2605`), single packages pinned to a channel with `pkgsSets`
-- Devshells for C/C++, WebAssembly, embedded, Qt6, raylib, Python, Rust, Java
+- Devshells for C/C++ (native and cross), WebAssembly, embedded (ARM, AVR, ESP32), Qt6, raylib, Vulkan, Python, Rust, Go, Node.js, Java
 - `microvm.nix` host support (WIP)
 
 ## Repository layout

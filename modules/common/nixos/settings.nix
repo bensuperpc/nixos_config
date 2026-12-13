@@ -6,10 +6,7 @@
 }:
 
 let
-  trustedUsers = [
-    "root"
-    "@wheel"
-  ];
+  trustedUsers = [ "root" ];
 
   communitySubstituters = [
     "https://nix-community.cachix.org"

@@ -5,6 +5,7 @@
     ./services.nix
     ./maintenance.nix
     ./secrets.nix
+    ./deploy.nix
   ];
 
   # services.nix-serve = {

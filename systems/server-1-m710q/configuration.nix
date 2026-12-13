@@ -18,7 +18,6 @@ _: {
     };
 
     system = {
-      # ssh-to-age of the host key, must be a recipient of secrets.yaml (checked at evaluation time).
       ageRecipient = "age17ht0wefecdy2ef04e6gjr3zkakj8uzffx47q9dss2mnssurqn9pq02kjcf";
       tpm.enable = true;
       snapper.enable = true;

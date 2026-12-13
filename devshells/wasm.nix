@@ -10,6 +10,7 @@ pkgs.mkShell {
   ];
 
   shellHook = ''
+    export EM_CACHE="''${XDG_CACHE_HOME:-$HOME/.cache}/emscripten/${pkgs.emscripten.version}"
     echo "Welcome to your Nix-managed WebAssembly environment!"
     emcc --version | head -n 1
   '';

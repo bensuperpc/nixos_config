@@ -1,5 +1,8 @@
 { pkgs }:
 
+let
+  local = import ../pkgs pkgs;
+in
 (pkgs.mkShell.override { stdenv = pkgs.clangStdenv; }) {
   nativeBuildInputs = with pkgs; [
     makeWrapper
@@ -23,6 +26,8 @@
     gbenchmark
     boost
     openssl
+    local.bs-thread-pool
+    local.fake-function-framework
   ];
 
   shellHook = ''

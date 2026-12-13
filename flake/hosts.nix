@@ -116,7 +116,7 @@ in
       // lib.mapAttrs (name: host: {
         deployment = {
           targetHost = host.ip;
-          targetUser = host.deployUser or "bensuperpc";
+          targetUser = host.deployUser or "deploy";
           targetPort = host.port or 22;
           buildOnTarget = true;
           allowLocalDeployment = true;

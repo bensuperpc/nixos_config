@@ -1,7 +1,12 @@
 { lib, self, ... }:
 {
   perSystem =
-    { pkgs, system, ... }:
+    {
+      pkgs,
+      system,
+      self',
+      ...
+    }:
     let
       hosts = lib.filterAttrs (
         _: host: host.pkgs.stdenv.hostPlatform.system == system
@@ -22,6 +27,35 @@
         format =
           lintCheck "format-check" pkgs.nixfmt
             "find . -name '*.nix' -print0 | xargs -0 nixfmt --check";
+      };
+
+      # Build the sample projects of tests/ with the tools of their devshell
+      devshellTest =
+        name: src: script:
+        let
+          shell = self'.devShells.${name};
+        in
+        shell.stdenv.mkDerivation {
+          name = "devshell-${name}-test";
+          inherit src;
+          inherit (shell) nativeBuildInputs buildInputs;
+          dontConfigure = true;
+          buildPhase = script;
+          installPhase = "touch $out";
+        };
+
+      devshellChecks = {
+        devshell-gcc = devshellTest "gcc" ../tests/gcc ''
+          cmake -S . -B build -G Ninja
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+        '';
+        devshell-rust = devshellTest "rust" ../tests/rust ''
+          export CARGO_HOME=$TMPDIR/cargo
+          pkg-config --exists openssl
+          cargo clippy --offline --all-targets -- --deny warnings
+          cargo test --offline
+        '';
       };
 
       # Force full instantiation of each host without building
@@ -64,6 +98,7 @@
           colmena-parity = colmenaParity;
         }
         // evalChecks
-        // sopsChecks;
+        // sopsChecks
+        // devshellChecks;
     };
 }

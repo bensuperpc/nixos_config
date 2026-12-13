@@ -13,5 +13,8 @@ pkgs.mkShellNoCC {
     nixfmt-tree
     deadnix
     statix
+    gitleaks
+    actionlint
+    nixos-anywhere
   ]);
 }

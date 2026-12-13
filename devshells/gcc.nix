@@ -1,5 +1,8 @@
 { pkgs }:
 
+let
+  local = import ../pkgs pkgs;
+in
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
     makeWrapper
@@ -7,8 +10,6 @@ pkgs.mkShell {
   packages = with pkgs; [
     cmake
     ninja
-    gcc
-    gbenchmark
     valgrind
     gdb
     protobuf
@@ -22,6 +23,8 @@ pkgs.mkShell {
     gbenchmark
     boost
     openssl
+    local.bs-thread-pool
+    local.fake-function-framework
   ];
 
   shellHook = ''

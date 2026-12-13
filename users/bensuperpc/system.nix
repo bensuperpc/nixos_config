@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -31,20 +30,18 @@ in
       users = [ userVars.user ];
       commands = [
         {
-          command = "ALL";
+          command = "/run/current-system/sw/bin/poweroff";
           options = [ "NOPASSWD" ];
         }
         {
-          command = "${pkgs.systemd}/bin/poweroff";
-          options = [ "NOPASSWD" ];
-        }
-        {
-          command = "${pkgs.systemd}/bin/reboot";
+          command = "/run/current-system/sw/bin/reboot";
           options = [ "NOPASSWD" ];
         }
       ];
     }
   ];
+
+  myConfig.system.deploy.authorizedKeys = userVars.sshPubKeyDeploy;
 
   home-manager.users.${userVars.user} = {
     imports = [

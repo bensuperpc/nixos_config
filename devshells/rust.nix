@@ -7,7 +7,13 @@ pkgs.mkShell {
     rustfmt
     clippy
     rust-analyzer
+    cargo-nextest
+    cargo-audit
     pkg-config
+  ];
+
+  buildInputs = with pkgs; [
+    openssl
   ];
 
   shellHook = ''
