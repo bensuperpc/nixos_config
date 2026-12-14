@@ -16,5 +16,6 @@
     # ./docs-zim.nix
     ./nix.nix
     ./devshells.nix
+    ./text.nix
   ];
 }

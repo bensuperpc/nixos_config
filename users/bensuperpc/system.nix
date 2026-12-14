@@ -6,6 +6,7 @@
 let
   userVars = import ./variables.nix;
   passwordSecret = "${userVars.user}/password";
+  hasGui = config.myConfig.gui.desktop != "none";
 in
 {
   users.groups.${userVars.user} = { };
@@ -47,7 +48,8 @@ in
     imports = [
       ./home
       ./../common/home
-    ];
+    ]
+    ++ lib.optional hasGui ./home/gui.nix;
     _module.args.userVars = userVars;
     home.stateVersion = config.system.stateVersion;
   };

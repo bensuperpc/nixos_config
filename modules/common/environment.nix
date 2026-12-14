@@ -9,9 +9,7 @@ let
   hasGui = config.myConfig.gui.desktop != "none";
 
   shellPackages = with pkgs; [
-    vim-full
-    neovim
-    helix
+    nano
   ];
 
   flake = config.programs.nh.flake;
