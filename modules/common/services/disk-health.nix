@@ -11,7 +11,7 @@ in
   config = lib.mkMerge [
     {
       services.smartd = {
-        enable = true;
+        enable = lib.mkDefault true;
         notifications.systembus-notify.enable = config.services.earlyoom.enableNotifications;
       };
       systemd.services.smartd.unitConfig.ConditionVirtualization = "no";

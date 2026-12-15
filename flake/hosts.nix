@@ -38,6 +38,7 @@ let
         "port"
         "deployUser"
         "channel"
+        "buildOnTarget"
       ];
     in
     lib.throwIfNot (
@@ -118,7 +119,7 @@ in
           targetHost = host.ip;
           targetUser = host.deployUser or "deploy";
           targetPort = host.port or 22;
-          buildOnTarget = true;
+          buildOnTarget = host.buildOnTarget or true;
           allowLocalDeployment = true;
         };
         imports = hostModules name host ++ [

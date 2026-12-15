@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -32,8 +33,6 @@ in
       enable = true;
       flake = "github:bensuperpc/nixos_config";
     };
-
-    yazi.enable = true;
-    nix-index-database.comma.enable = true;
+    nix-index-database.comma.enable = lib.mkDefault true;
   };
 }

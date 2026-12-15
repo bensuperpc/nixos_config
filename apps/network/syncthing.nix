@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.syncthingtray ];
+  environment.systemPackages = [
+    (pkgs.syncthingtray.overrideAttrs { doCheck = false; })
+  ];
 
   networking.firewall = {
     allowedTCPPorts = [ 22000 ];

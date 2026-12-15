@@ -10,7 +10,7 @@ let
     "quiet"
     "splash"
   ];
-  bootPackages = with pkgs; [
+  efiPackages = with pkgs; [
     sbctl
     efibootmgr
     efitools
@@ -20,16 +20,15 @@ in
 {
   boot = {
     loader = {
-      efi.canTouchEfiVariables = true;
+      efi.canTouchEfiVariables = lib.mkDefault true;
       systemd-boot = {
-        enable = true;
+        enable = lib.mkDefault true;
         configurationLimit = 5;
         editor = false;
       };
     };
     initrd = {
       systemd = {
-        # Disable for security reasons
         emergencyAccess = false;
       };
     };
@@ -43,15 +42,16 @@ in
 
     kernelParams = bootKernelParams;
   };
-  environment.systemPackages = bootPackages;
+  environment.systemPackages = lib.optionals config.boot.loader.efi.canTouchEfiVariables efiPackages;
 
   assertions = [
     {
       assertion =
         config.boot.loader.systemd-boot.enable
         || config.boot.lanzaboote.enable
-        || config.boot.loader.grub.enable;
-      message = "No bootloader enabled: enable systemd-boot (or Lanzaboote via myConfig.system.secureboot.enable).";
+        || config.boot.loader.grub.enable
+        || config.boot.loader.generic-extlinux-compatible.enable;
+      message = "No bootloader enabled: enable systemd-boot (or Lanzaboote via myConfig.system.secureboot.enable, or extlinux without UEFI).";
     }
   ];
 }

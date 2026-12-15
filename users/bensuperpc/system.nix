@@ -7,6 +7,7 @@ let
   userVars = import ./variables.nix;
   passwordSecret = "${userVars.user}/password";
   hasGui = config.myConfig.gui.desktop != "none";
+  isPi = config.myConfig.drivers.raspberryPi.enable;
 in
 {
   users.groups.${userVars.user} = { };
@@ -49,6 +50,7 @@ in
       ./home
       ./../common/home
     ]
+    ++ lib.optional (!isPi) ./home/full.nix
     ++ lib.optional hasGui ./home/gui.nix;
     _module.args.userVars = userVars;
     home.stateVersion = config.system.stateVersion;

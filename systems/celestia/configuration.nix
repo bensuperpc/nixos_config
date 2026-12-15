@@ -1,4 +1,4 @@
-# Lenovo 12E3004FGE (i5-13400T, UHD 730), full role, copy of server-1-m710q.
+# Lenovo 12E3004FGE (i5-13400T, UHD 730), full role
 
 _: {
   imports = [

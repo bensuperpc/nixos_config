@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   environment.systemPackages = with pkgs; [
     shellcheck
@@ -27,4 +27,7 @@
     phoronix-test-suite
     perf
   ];
+  programs = {
+    yazi.enable = lib.mkDefault true;
+  };
 }

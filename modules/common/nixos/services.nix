@@ -1,7 +1,8 @@
-_: {
+{ lib, ... }:
+{
   zramSwap = {
     enable = true;
     algorithm = "zstd";
-    memoryPercent = 20;
+    memoryPercent = lib.mkDefault 50;
   };
 }
