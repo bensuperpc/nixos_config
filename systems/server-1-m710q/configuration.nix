@@ -4,8 +4,13 @@ _: {
   imports = [
     ./hardware-configuration.nix
     ./disko.nix
-    ../../roles/full.nix
-    ../../users/bensuperpc/system.nix
+    ../../roles/system/full.nix
+    ../../users/bensuperpc
+  ];
+
+  home-manager.users.bensuperpc.imports = [
+    ../../users/bensuperpc/home.nix
+    ../../roles/home/workstation.nix
   ];
 
   myConfig = {

@@ -1,6 +1,5 @@
 {
   lib,
-  options,
   pkgs,
   ...
 }:
@@ -35,11 +34,9 @@
     gamescope.enable = true;
   };
 
-  services = lib.optionalAttrs (options.services ? scx-loader) {
-    scx-loader = {
-      enable = lib.mkDefault true;
-      config.default_sched = lib.mkDefault "scx_lavd";
-    };
+  services.scx-loader = {
+    enable = lib.mkDefault true;
+    config.default_sched = lib.mkDefault "scx_lavd";
   };
 
   # Improved input latency in games.

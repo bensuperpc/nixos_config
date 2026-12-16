@@ -10,5 +10,13 @@
     cpuid
     smartmontools
     inxi
+    dmidecode
+    efitools
+    efivar
   ];
+
+  programs.gnupg.agent = {
+    enable = lib.mkDefault true;
+    enableSSHSupport = lib.mkDefault true;
+  };
 }

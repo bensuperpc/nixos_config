@@ -13,12 +13,12 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 - Flake deployed with Colmena (checked to build exactly `nixosConfigurations`)
 - Open source only, unfree packages need an explicit entry in `lib/unfree-predicate.nix`
 - NixOS VM tests in `flake/vm-ssh.nix` and `flake/vm-dns.nix`, run by `nix flake check` (need KVM)
-- A host is a role (`roles/`) + app bundles (`apps/`) + users (`users/`), composed by imports
+- A host is a system role (`roles/system/`) + users (`users/`), and picks one home role (`roles/home/`) per user
 - Typed `myConfig.*` options for hardware and system settings
 - Home Manager and KDE Plasma 6
 - Declarative partitioning (disko), impermanence, sops-nix secrets
-- One nixpkgs channel per host (`unstable` by default, `stable-2611`, `stable-2605`), single packages pinned to a channel with `pkgsSets`
-- Devshells for C/C++ (native and cross), WebAssembly, embedded (ARM, AVR, ESP32), Qt6, raylib, Vulkan, Python, Rust, Go, Node.js, Java
+- One nixpkgs channel per host (`unstable` by default, or `stable-2611`), single packages pinned to a channel (including 26.05) with `pkgsSets`
+- Devshells for C/C++, WebAssembly, embedded, Qt6, Rust etc...
 - `microvm.nix` host support (WIP)
 
 ## Repository layout
@@ -32,12 +32,12 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 ├── doc                 # Installation, options and app reference, devshells
 ├── flake               # checks.nix (= CI), vm-*.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive)
 ├── lib                 # Shared disko layout (GPT + ESP + LUKS + btrfs), unfree package allow-list
-├── modules             # Imported by every host, configured through `myConfig.*`
+├── modules             # `common/` base config, `desktop/` Plasma session, `home/` Home Manager config, the rest is enabled with `myConfig.*`
 ├── pkgs                # Custom packages
-├── roles               # Lists of app bundles for a kind of PC
+├── roles               # Lists of imports. `system/`: one per host, `home/`: one per user
 ├── systems             # `hosts.nix` inventory, then one folder per host
 ├── tests               # Sample projects for the devshells
-├── users               # Per-user system and Home Manager configuration, `users/apps/` = Home Manager apps
+├── users               # One folder per user: system account, personal Home Manager settings
 ├── .sops.yaml          # sops-nix recipients, one creation rule per host file
 └── Makefile
 ```
@@ -48,22 +48,24 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 
 ```nix
 {
-  server-1-m710q.ip = "192.168.1.26"; # optional: port, deployUser, channel
+  server-1-m710q.ip = "192.168.1.26"; # optional: port, deployUser, channel, buildOnTarget
 }
 ```
 
 - A commented-out entry keeps the folder but removes the host from the flake outputs.
 - Without `ip`, a host is not a Colmena deployment target.
+- `buildOnTarget = false` makes Colmena build on the admin PC instead of the host (too small to build, e.g. the Pi).
 - Every listed host needs `myConfig.system.ageRecipient` ([sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix)), or evaluation fails.
 
-| Host             | Role    | Status                       |
-| ---------------- | ------- | ---------------------------- |
-| `server-1-m710q` | full    | installed (enrolled in sops) |
-| `celestia`       | full    | installed (enrolled in sops) |
-| `rainbow-dash`   | full    | not installed (disabled)     |
-| `fluttershy`     | server  | not installed (disabled)     |
-| `luna`           | family  | WIP (disabled)               |
-| `pinkie-pie`     | desktop | WIP (disabled)               |
+| Host             | Role                 | Status                       |
+| ---------------- | -------------------- | ---------------------------- |
+| `server-1-m710q` | full                 | installed (enrolled in sops) |
+| `celestia`       | full                 | installed (enrolled in sops) |
+| `rainbow-dash`   | full                 | not installed (disabled)     |
+| `fluttershy`     | server               | not installed (disabled)     |
+| `pi-zero2`       | server, Raspberry Pi | not installed (disabled)     |
+| `luna`           | family               | WIP (disabled)               |
+| `pinkie-pie`     | desktop              | WIP (disabled)               |
 
 New host: [doc/installation.md](doc/installation.md).
 
@@ -72,26 +74,35 @@ New host: [doc/installation.md](doc/installation.md).
 ```mermaid
 flowchart LR
   inventory["systems/hosts.nix"] --> flake["flake/hosts.nix"]
-  flake --> modules["modules/<br/>every host"]
+  flake --> common["roles/system/common.nix<br/>every host"]
+  common --> homecommon["roles/home/common.nix<br/>every user"]
   flake --> host["systems/NAME/configuration.nix"]
-  host --> role["roles/*.nix"]
-  host --> users["users/NAME/system.nix"]
+  host --> role["roles/system/*.nix"]
+  host --> users["users/NAME/"]
+  host -- per user --> home["roles/home/*.nix"]
   role --> apps["apps/**/*.nix"]
+  homecommon --> homemodules["modules/home/"]
+  home --> homemodules
+  role -. graphical roles .-> desktop["modules/desktop/"]
   host -. extras .-> apps
-  users --> home["users/NAME/home"]
-  home -. imports .-> homeapps["users/apps/*.nix"]
   flake --> out["nixosConfigurations<br/>colmenaHive (hosts with an ip)"]
 ```
 
-A host imports one role, plus any extra bundle and its users:
+A host imports one system role, its users and any extra bundle, then picks one home role per user (no role means `common` only):
 
 ```nix
 imports = [
   ./hardware-configuration.nix
   ./disko.nix
-  ../../roles/family.nix
+  ../../roles/system/family.nix
   ../../apps/games/minecraft.nix
-  ../../users/bensuperpc/system.nix
+  ../../users/bensuperpc
+  ../../users/daisy
+];
+
+home-manager.users.bensuperpc.imports = [
+  ../../users/bensuperpc/home.nix # personal: git identity, SSH keys and hosts
+  ../../roles/home/desktop.nix
 ];
 ```
 
@@ -102,15 +113,24 @@ services.printing.enable = false;                          # one service set by 
 disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
-| Role          | Content                                                                                                  |
+| System role   | Content                                                                                                  |
 | ------------- | -------------------------------------------------------------------------------------------------------- |
-| `server`      | Headless, `latest` kernel, Docker                                                                        |
+| `server`      | Headless, Docker                                                                                         |
 | `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files, backup                    |
 | `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office                  |
 | `workstation` | `desktop` role + maker, security, development, virtualization, network servers                           |
 | `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, VNC, Docker, games, AI |
 
-Graphical roles all include the `desktop/base` bundle. Exact lists are in `roles/*.nix`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
+Graphical roles all include the Plasma session (`modules/desktop/`) and the KDE apps (`apps/desktop/kde.nix`).
+
+| Home role     | Content                                                      |
+| ------------- | ------------------------------------------------------------ |
+| `common`      | Every user: zsh, starship, direnv, tmux, CLI tools           |
+| `desktop`     | Plasma settings, Firefox, Chromium, mpv, KeePassXC           |
+| `dev`         | Git, jj, gh, ccache, pandoc, VS Code (only if Plasma is on)  |
+| `workstation` | `desktop` role + `dev` role                                  |
+
+Exact lists are in `roles/`, the Home Manager config itself in `modules/home/`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).
 With impermanence, modules and bundles add their directories to `environment.persistence."/persist".directories`, hosts add theirs to the same option.
 
 ## Prerequisites

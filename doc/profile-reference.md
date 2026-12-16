@@ -10,14 +10,13 @@ Main typed `myConfig.*` options, set in `systems/<host>/configuration.nix` (the 
 | `myConfig.drivers.gpu.intel.enable`     | `false`                        | Intel GPU stack                                                                     |
 | `myConfig.drivers.gpu.intel.generation` | `"skylake"`, `"old"`, `"xe"`   | `old`: Haswell and older, `skylake`: Broadwell–Comet Lake, `xe`: Alder Lake+, Arc   |
 | `myConfig.drivers.gpu.amd.enable`       | `false`                        | AMD GPU stack (GCN and RDNA), LACT daemon                                           |
-| `myConfig.drivers.gpu.software.enable`  | `false`                        | Software rendering, no hardware GPU (e.g. VMs)                                      |
 | `myConfig.drivers.bluetooth.enable`     | `false`                        | Bluetooth stack (`bluez`)                                                           |
-| `myConfig.system.kernel`                | `"latest"`, `"zen"`, `"lts"`   | `server` role sets `"latest"`                                                       |
 | `myConfig.system.tpm.enable`            | `false`                        | TPM 2.0 and `systemd-cryptenroll`                                                   |
 | `myConfig.system.secureboot.enable`     | `false`                        | Secure Boot with Lanzaboote, replaces `systemd-boot`                                |
 | `myConfig.system.impermanence.enable`   | `false`                        | `/persist` bind mounts, root rolled back to `@root-blank` at each boot              |
 | `myConfig.system.snapper.enable`        | `false`                        | Snapper btrfs snapshots                                                             |
-| `myConfig.gui.desktop`                  | `"none"`, `"plasma"`, `"lxqt"` | Desktop environment, graphical roles set `"plasma"`; `"none"`: no audio, fonts or Plymouth |
+
+There is no option for the desktop: the graphical system roles import `modules/desktop/` (Plasma 6).
 
 ## App bundles
 
@@ -25,13 +24,14 @@ Each file of `apps/` is a plain list of packages and services.
 A host gets it through its role (`roles/`) or by importing it.
 Importing the `dev`, `games` or `multimedia` folder gets every file of that folder.
 Services use `lib.mkDefault`, so a host can override them (`services.printing.enable = false;`), and `disabledModules = [ ../../apps/<folder>/<file>.nix ];` drops a whole bundle.
-Home Manager programs and services are not in `apps/`: each user imports the files of `users/apps/` it needs (see `users/<name>/home/default.nix`).
+Home Manager programs and services are not in `apps/`: they are in `modules/home/`, grouped by the roles of `roles/home/`, and each host picks one per user with `home-manager.users.<name>.imports`.
 
 Only open source packages by default: `lib/unfree-predicate.nix` is the allow-list of the few unfree ones, a new proprietary package fails evaluation and names itself, add that name to the list if you accept it.
 
 | File                                     | Content                                                                                      |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `desktop/base.nix`                       | Power management (power-profiles-daemon), hardware info tools                                |
+| `desktop/base.nix`                       | Power management (power-profiles-daemon), hardware info and EFI tools, GPG agent |
+| `desktop/kde.nix`                        | KDE apps on top of what Plasma already installs                                              |
 | `desktop/terminals.nix`                  | Extra terminals                                                                              |
 | `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, CUPS printing and drivers, scanners, Nerd Fonts     |
 | `internet/browser.nix`                   | Chromium policies (Firefox and Chromium themselves are in Home Manager)                      |
@@ -39,7 +39,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `internet/communication.nix`             | Chat, voice and mail                                                                         |
 | `internet/torrent.nix`                   | qBittorrent, Transmission (clients only)                                                     |
 | `internet/torrent-ports.nix`             | Opens the peer ports 6881 and 51413 (TCP and UDP)                                            |
-| `network/tools.nix`                      | Wireshark, nmap, tcpdump, OpenVPN, Tailscale, mosh, diagnostics, sshx, weechat               |
+| `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, sshfs, OpenVPN, Tailscale, mosh, diagnostics, sshx, weechat |
 | `network/servers.nix`                    | Nginx, Caddy, Traefik, HAProxy, sslh packages (services stay off)                            |
 | `network/syncthing.nix`                  | Syncthing tray, opens ports 22000 and 21027 (the service itself is in Home Manager)          |
 | `network/vnc.nix`                        | TigerVNC                                                                                     |
@@ -48,8 +48,8 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `multimedia/audio.nix`                   | Audio editing, DAW, notation, DJ, routing and effects, conversion, playback control          |
 | `multimedia/image.nix`                   | Image editing, DTP, tile maps, photo management, diagrams                                    |
 | `multimedia/documents.nix`               | Calibre, PDF tools, Typst, OCR, handwritten notes                                            |
-| `utilities/base.nix`                     | Monitoring, compression, data recovery, ClamAV, offline reader                               |
-| `utilities/cli.nix`                      | ripgrep, fd, jq, openssl and other command line and security tools                           |
+| `utilities/base.nix`                     | Monitoring, disk and filesystem tools, compression, data recovery, ClamAV, offline reader |
+| `utilities/cli.nix`                      | ripgrep, fd, jq, openssl and other command line and security tools, nix-ld, comma |
 | `utilities/science.nix`                  | Plotting, QGIS                                                                               |
 | `utilities/files.nix`                    | Transfer, encryption, file search; LocalSend (opens its port)                                |
 | `utilities/backup.nix`                   | Backup tools (restic, rustic, resticprofile)                                                 |
@@ -61,7 +61,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `dev/`                                   | The bundles below (Clang, WebAssembly and embedded toolchains live in the devshells)         |
 | `dev/base.nix`                           | GCC and base build tools                                                                     |
 | `dev/cpp.nix`                            | C/C++ build systems, caching, quality, debugging                                             |
-| `dev/python.nix`                         | Python 3.13, uv, Ruff (libraries live in the `python314` devshell)                           |
+| `dev/python.nix`                         | Python 3.14, uv, Ruff (libraries live in the `python` devshell)                              |
 | `dev/rust.nix` / `go.nix` / `dotnet.nix` | Language toolchains and language servers                                                     |
 | `dev/qt.nix`                             | Qt Creator, KDE development tools (Plasma only)                                              |
 | `dev/ide.nix`                            | Pragtical (VS Code is in Home Manager)                                                       |
@@ -76,4 +76,4 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `virtualization/vm.nix`                  | KVM/libvirt host, MicroVM host, Waydroid, quickemu, aarch64-linux emulation                  |
 | `maker.nix`                              | Electronics, logic analyzer, flashing, 3D design and printing, Flipper Zero                  |
 | `security.nix`                           | Password cracking, reverse engineering (Ghidra, ImHex, Cutter, binwalk), hardening audit     |
-| `ai.nix`                                 | Ollama service (127.0.0.1:11434), llama.cpp, whisper.cpp                                     |
+| `ai.nix`                                 | Ollama service (127.0.0.1:11434), local inference, chat clients, opencode, speech, markitdown |

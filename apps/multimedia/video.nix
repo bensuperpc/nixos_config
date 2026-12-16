@@ -27,6 +27,7 @@
       # Codecs
       ffmpeg-full
       svt-av1
+      svt-av1-hdr
       rav1e
       rav1d
       libaom
@@ -55,7 +56,6 @@
       video-downloader
       media-downloader
     ])
-    ++ lib.optional (pkgs ? svt-av1-hdr) pkgs.svt-av1-hdr
     ++ (with pkgsSets.stable-2605; [
       subtitleedit # Removed from nixpkgs after 26.05 (GTK 2)
       # losslesscut

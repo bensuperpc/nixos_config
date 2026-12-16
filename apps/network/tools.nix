@@ -4,6 +4,7 @@
     openvpn
     wireguard-tools
     inetutils
+    sshfs
     ethtool
     dig
     iperf3
@@ -17,9 +18,12 @@
     weechat
   ];
 
-  programs.wireshark = {
-    enable = lib.mkDefault true;
-    package = pkgs.wireshark;
+  programs = {
+    mtr.enable = lib.mkDefault true;
+    wireshark = {
+      enable = lib.mkDefault true;
+      package = pkgs.wireshark;
+    };
   };
 
   environment.persistence."/persist".directories = [ "/var/lib/tailscale" ];

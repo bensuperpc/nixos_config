@@ -17,5 +17,8 @@
     pkgs.deadnix
     pkgs.nix-output-monitor
     pkgs.nixpkgs-review
+    pkgs.nix-du
+    pkgs.nix-fast-build
+    pkgs.nvd
   ];
 }

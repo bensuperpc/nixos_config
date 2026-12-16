@@ -9,8 +9,8 @@
 {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix" # SD layout, U-Boot, `system.build.sdImage`
-    ../../roles/server.nix
-    ../../users/bensuperpc/system.nix
+    ../../roles/system/server.nix
+    ../../users/bensuperpc
   ];
 
   # The installer profile brings ZFS, vim and rescue tools: not for a 512 MB board.

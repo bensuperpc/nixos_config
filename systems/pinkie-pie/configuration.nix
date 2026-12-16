@@ -2,7 +2,7 @@
 
 _: {
   imports = [
-    ../../roles/desktop.nix
+    ../../roles/system/desktop.nix
     ../../apps/maker.nix
     ../../apps/security.nix
     ../../apps/dev
@@ -15,7 +15,12 @@ _: {
     ../../apps/utilities/files.nix
     ../../apps/utilities/backup.nix
     ../../apps/network/syncthing.nix
-    ../../users/bensuperpc/system.nix
+    ../../users/bensuperpc
+  ];
+
+  home-manager.users.bensuperpc.imports = [
+    ../../users/bensuperpc/home.nix
+    ../../roles/home/workstation.nix
   ];
 
   myConfig.drivers.gpu.intel = {
@@ -24,5 +29,5 @@ _: {
   };
 
   # Don't touch that unless you know what you're doing!
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }

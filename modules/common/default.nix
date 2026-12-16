@@ -1,22 +1,15 @@
 { ... }:
 {
   imports = [
-    ./network
-    ./nixos
-    ./services
     ./boot.nix
-    ./kernel.nix
-    ./audio.nix
     ./environment.nix
-    ./filesystem.nix
     ./firmware.nix
-    ./hardware-tools.nix
+    ./kernel.nix
     ./locales.nix
     ./tools.nix
     ./user.nix
-    ./tpm.nix
-    ./secureboot.nix
-    ./impermanence
-    ./snapper.nix
+    ./network
+    ./nixos
+    ./services
   ];
 }

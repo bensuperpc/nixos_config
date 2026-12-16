@@ -36,7 +36,7 @@
       nanosaur
       nanosaur2
     ])
-    ++ lib.optionals (config.myConfig.gui.desktop == "plasma") (
+    ++ lib.optionals config.services.desktopManager.plasma6.enable (
       with pkgs.kdePackages;
       [
         kblackbox

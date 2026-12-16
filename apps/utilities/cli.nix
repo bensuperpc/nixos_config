@@ -1,5 +1,12 @@
-{ pkgs, ... }:
 {
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [ inputs.nix-index-database.nixosModules.nix-index ];
+
   environment.systemPackages = with pkgs; [
     ripgrep
     ripgrep-all
@@ -27,6 +34,9 @@
     jhead
     parsync
     internetarchive
+    fff
+    parallel
+    xdelta
 
     # Security
     # bitwarden-desktop
@@ -34,4 +44,9 @@
     osslsigncode
     openssl
   ];
+
+  programs = {
+    nix-ld.enable = lib.mkDefault true;
+    nix-index-database.comma.enable = lib.mkDefault true;
+  };
 }

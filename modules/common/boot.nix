@@ -13,8 +13,6 @@ let
   efiPackages = with pkgs; [
     sbctl
     efibootmgr
-    efitools
-    efivar
   ];
 in
 {
@@ -37,8 +35,6 @@ in
       useZram = true;
       zramSettings.zram-size = "ram * 0.20";
     };
-
-    plymouth.enable = lib.mkDefault (config.myConfig.gui.desktop != "none");
 
     kernelParams = bootKernelParams;
   };

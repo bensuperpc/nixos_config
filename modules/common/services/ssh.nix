@@ -1,14 +1,11 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
 let
   cfg = config.myConfig.system.ssh;
-
-  sshPackages = [ pkgs.sshfs ];
 in
 {
   options.myConfig.system.ssh.enable =
@@ -19,7 +16,6 @@ in
 
   config = lib.mkMerge [
     {
-      environment.systemPackages = sshPackages;
       assertions =
         let
           sshd = config.services.openssh;

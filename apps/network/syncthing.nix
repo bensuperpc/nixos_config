@@ -1,7 +1,7 @@
-{ pkgs, ... }:
+{ pkgsSets, ... }:
 {
   environment.systemPackages = [
-    (pkgs.syncthingtray.overrideAttrs { doCheck = false; })
+    pkgsSets.stable-2605.syncthingtray
   ];
 
   networking.firewall = {

@@ -1,38 +1,19 @@
+{ pkgs, ... }:
 {
-  lib,
-  pkgs,
-  ...
-}:
-let
-  toolsPackages = with pkgs; [
-    wget
-    tree
-    parallel
+  environment.systemPackages = with pkgs; [
     cryptsetup
+    pciutils
+    usbutils
+    wget
     btop
-    xdelta
-    ncdu
-    fastfetch # System information tool
-    fio # Benchmarking tool for storage devices
-    fff
   ];
-
-  nixToolsPackages = with pkgs; [
-    nix-du
-    nix-fast-build
-    nvd
-  ];
-in
-{
-  environment.systemPackages = toolsPackages ++ nixToolsPackages;
 
   programs = {
-    nix-ld.enable = true;
+    git.enable = true;
 
     nh = {
       enable = true;
       flake = "github:bensuperpc/nixos_config";
     };
-    nix-index-database.comma.enable = lib.mkDefault true;
   };
 }

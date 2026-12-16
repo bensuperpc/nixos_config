@@ -19,8 +19,13 @@ _: {
   imports = [
     ./hardware-configuration.nix
     ./disko.nix
-    ../../roles/family.nix
-    ../../users/bensuperpc/system.nix
+    ../../roles/system/family.nix
+    ../../users/bensuperpc
+  ];
+
+  home-manager.users.bensuperpc.imports = [
+    ../../users/bensuperpc/home.nix
+    ../../roles/home/desktop.nix
   ];
 
   myConfig = {
@@ -87,7 +92,7 @@ creation_rules:
           - *server_1_m710q
 ```
 
-**2. `systems/$HOST/secrets.yaml`**:
+**2. `systems/$HOST/secrets.yaml`**, with one `<user>.password` entry per user the host imports:
 
 ```bash
 # New file: print the password hash, then paste it in the editor as

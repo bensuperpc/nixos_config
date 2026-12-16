@@ -23,6 +23,7 @@
 
     # Benchmark
     stress-ng
+    fio
     hyperfine
     phoronix-test-suite
     perf

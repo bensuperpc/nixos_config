@@ -6,7 +6,18 @@
     htop
     bottom
     lm_sensors
+    fastfetch
+    ncdu
+    tree
     kiwix
+
+    # Disks and filesystems
+    compsize
+    dosfstools
+    exfatprogs
+    f2fs-tools
+    nvme-cli
+    ssdfs-utils
 
     # Data recovery
     testdisk

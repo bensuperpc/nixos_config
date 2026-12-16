@@ -2,8 +2,14 @@
 
 _: {
   imports = [
-    ../../roles/family.nix
-    ../../users/bensuperpc/system.nix
+    ../../roles/system/family.nix
+    ../../users/bensuperpc
+    ../../users/daisy
+  ];
+
+  home-manager.users.bensuperpc.imports = [
+    ../../users/bensuperpc/home.nix
+    ../../roles/home/desktop.nix
   ];
 
   myConfig.drivers.gpu.intel = {

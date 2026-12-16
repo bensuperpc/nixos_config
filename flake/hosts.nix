@@ -54,6 +54,7 @@ let
   hostModules = name: host: [
     ../systems/${name}/configuration.nix
     ../modules
+    ../roles/system/common.nix
     channels.${channelName host}.homeManager.nixosModules.home-manager
     inputs.impermanence.nixosModules.impermanence
     inputs.disko.nixosModules.disko
@@ -61,7 +62,6 @@ let
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.microvm.nixosModules.host
     inputs.nix-flatpak.nixosModules.nix-flatpak
-    inputs.nix-index-database.nixosModules.nix-index
     (
       { config, ... }:
       {
@@ -70,6 +70,7 @@ let
     )
     {
       networking.hostName = name;
+      nixpkgs.flake.source = channels.${channelName host}.nixpkgs.outPath;
       services.openssh.ports = [ (host.port or 22) ];
       home-manager = {
         useGlobalPkgs = true;
@@ -82,14 +83,6 @@ let
       };
     }
   ];
-
-  nixosSystemParity = nixpkgs: {
-    nixpkgs.flake.source = nixpkgs.outPath;
-    system.nixos = {
-      versionSuffix = nixpkgs.lib.trivial.versionSuffix;
-      revision = nixpkgs.lib.trivial.revisionWithDefault null;
-    };
-  };
 in
 {
   flake = {
@@ -110,6 +103,9 @@ in
             pkgsCache.${
               inputs.self.nixosConfigurations.${name}.config.nixpkgs.hostPlatform.system
             }.${channelName host}
+            // {
+              inherit (channels.${channelName host}.nixpkgs) lib;
+            }
           ) deployableHosts;
           inherit specialArgs;
         };
@@ -122,9 +118,7 @@ in
           buildOnTarget = host.buildOnTarget or true;
           allowLocalDeployment = true;
         };
-        imports = hostModules name host ++ [
-          (nixosSystemParity channels.${channelName host}.nixpkgs)
-        ];
+        imports = hostModules name host;
       }) deployableHosts
     );
   };

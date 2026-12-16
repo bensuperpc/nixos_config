@@ -17,9 +17,6 @@
     };
   };
 
-  # Some programs need SUID wrappers
-  programs.mtr.enable = true;
-
   assertions = [
     {
       assertion = config.networking.firewall.enable;
