@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
+  programs.k3b.enable = lib.mkDefault true;
+
+  services.hardware.bolt.enable = lib.mkDefault true;
+
   environment.systemPackages = with pkgs; [
     kdePackages.oxygen
     kdePackages.oxygen-icons
@@ -16,7 +20,6 @@
     kdePackages.kdialog
 
     kdePackages.plasma-disks
-    kdePackages.plasma-thunderbolt
     kdePackages.plasma-welcome
     # kdePackages.wacomtablet
     kdePackages.partitionmanager
@@ -66,7 +69,6 @@
     kdePackages.koko
     kdePackages.kimageannotator
     kdePackages.skanpage
-    kdePackages.k3b
     kdePackages.audex
     kdePackages.audiocd-kio
 

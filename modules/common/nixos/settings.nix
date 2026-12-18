@@ -7,6 +7,8 @@
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   nix = {
+    channel.enable = false;
+
     settings = {
       experimental-features = [
         "nix-command"

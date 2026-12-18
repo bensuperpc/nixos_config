@@ -15,7 +15,14 @@ in
     };
 
   config = lib.mkIf cfg.enable {
-    environment.persistence."/persist".directories = [ config.services.unbound.stateDir ];
+    environment.persistence."/persist".directories = [
+      config.services.unbound.stateDir
+      "/var/cache/private/dnscrypt-proxy"
+    ];
+
+    systemd.services.dnscrypt-proxy.unitConfig.RequiresMountsFor = [
+      "/var/cache/private/dnscrypt-proxy"
+    ];
 
     services = {
       resolved.enable = false;
@@ -24,8 +31,8 @@ in
         enable = true;
         settings = {
           listen_addresses = [
-            "127.0.0.1:5353"
-            "[::1]:5353"
+            "127.0.0.1:5300"
+            "[::1]:5300"
           ];
 
           doh_servers = true;
@@ -63,8 +70,8 @@ in
             {
               name = ".";
               forward-addr = [
-                "127.0.0.1@5353"
-                "::1@5353"
+                "127.0.0.1@5300"
+                "::1@5300"
               ];
             }
           ];

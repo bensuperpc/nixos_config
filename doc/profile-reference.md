@@ -33,7 +33,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `desktop/base.nix`                       | Power management (power-profiles-daemon), hardware info and EFI tools, GPG agent |
 | `desktop/kde.nix`                        | KDE apps on top of what Plasma already installs                                              |
 | `desktop/terminals.nix`                  | Extra terminals                                                                              |
-| `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, CUPS printing and drivers, scanners, Nerd Fonts     |
+| `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, CUPS printing and drivers, scanners, Avahi discovery, Nerd Fonts |
 | `internet/browser.nix`                   | Chromium policies (Firefox and Chromium themselves are in Home Manager)                      |
 | `internet/browser-extra.nix`             | Tor Browser, LibreWolf, Brave, Servo, CLI browsers                                           |
 | `internet/communication.nix`             | Chat, voice and mail                                                                         |
@@ -48,7 +48,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `multimedia/audio.nix`                   | Audio editing, DAW, notation, DJ, routing and effects, conversion, playback control          |
 | `multimedia/image.nix`                   | Image editing, DTP, tile maps, photo management, diagrams                                    |
 | `multimedia/documents.nix`               | Calibre, PDF tools, Typst, OCR, handwritten notes                                            |
-| `utilities/base.nix`                     | Monitoring, disk and filesystem tools, compression, data recovery, ClamAV, offline reader |
+| `utilities/base.nix`                     | Monitoring, disk and filesystem tools, compression, data recovery, ClamAV with a daily scan, offline reader |
 | `utilities/cli.nix`                      | ripgrep, fd, jq, openssl and other command line and security tools, nix-ld, comma |
 | `utilities/science.nix`                  | Plotting, QGIS                                                                               |
 | `utilities/files.nix`                    | Transfer, encryption, file search; LocalSend (opens its port)                                |

@@ -30,10 +30,6 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    home-manager-2605 = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-2605";
-    };
     home-manager-2611 = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-2611";
@@ -67,7 +63,7 @@
     };
 
     colmena = {
-      url = "github:zhaofengli/colmena/main";
+      url = "github:nix-community/colmena/main";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.stable.follows = "nixpkgs-2611";
     };

@@ -2,7 +2,6 @@
 {
   environment.systemPackages = with pkgs; [
     dnsmasq
-    virt-manager
     virt-viewer
     qemu
     quickemu
@@ -13,6 +12,8 @@
     "/var/lib/libvirt"
     "/var/lib/waydroid"
   ];
+
+  programs.virt-manager.enable = lib.mkDefault true;
 
   virtualisation.waydroid.enable = lib.mkDefault true;
 

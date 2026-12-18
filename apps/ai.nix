@@ -2,9 +2,7 @@
 {
   environment.systemPackages = with pkgs; [
     # Inference
-    llama-cpp
     llama-cpp-vulkan
-    ollama-cpu
     whisper-cpp-vulkan
     stable-diffusion-cpp-vulkan
     strata-cli
