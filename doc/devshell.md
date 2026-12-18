@@ -25,7 +25,7 @@ nix develop .#gcc        # GCC 16 + CMake/GDB/Ninja toolchain
 | `.#avr`           | AVR / Arduino: avr-gcc, avr-libc, avrdude                                                            |
 | `.#esp32-riscv`   | ESP-IDF environment (FHS) for ESP32-C5/C6, first run `esp-idf/install.sh`                            |
 | `.#python`        | Python 3.14 with data, CAN, testing and web libraries, ruff, pyright, uv                             |
-| `.#python-ml`     | Python 3.14 with torch (CPU), transformers, datasets, peft, trl, unsloth (x86_64), uv                |
+| `.#python-ml`     | Python 3.14 with torch (CPU), transformers, datasets, peft, trl, uv                                  |
 | `.#python2`       | Python 2 toolchain (from NixOS 26.05, removed in 26.11)                                              |
 | `.#rust`          | cargo, rustc, clippy, rust-analyzer, cargo-nextest, cargo-audit, OpenSSL                             |
 | `.#go`            | go, gopls, delve, golangci-lint                                                                      |

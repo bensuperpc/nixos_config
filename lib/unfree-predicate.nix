@@ -12,9 +12,6 @@ builtins.elem (lib.getName pkg) [
   "n64recomp"
   "veracrypt"
 
-  # AI-related software
-  "open-webui"
-
   # Source-available license, not OSI
   "open-webui"
 

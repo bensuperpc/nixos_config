@@ -85,11 +85,11 @@ in
       sops.age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
 
       system.activationScripts = {
-        persistVarLibPrivate = ''
-          mkdir -p /persist/var/lib/private
-          chmod 0700 /persist/var/lib/private
+        persistPrivateDirs = ''
+          mkdir -p /persist/var/lib/private /persist/var/cache/private
+          chmod 0700 /persist/var/lib/private /persist/var/cache/private
         '';
-        createPersistentStorageDirs.deps = [ "persistVarLibPrivate" ];
+        createPersistentStorageDirs.deps = [ "persistPrivateDirs" ];
       };
 
       assertions = [

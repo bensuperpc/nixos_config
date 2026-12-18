@@ -22,8 +22,6 @@
     "networkmanager"
     "wheel"
     "render"
-    "audio"
-    "video"
     "dialout"
   ];
 }

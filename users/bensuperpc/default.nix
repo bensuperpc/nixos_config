@@ -20,7 +20,9 @@ in
       vars.extraGroups
       ++ lib.optional config.virtualisation.docker.enable "docker"
       ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd"
-      ++ lib.optional config.programs.wireshark.enable "wireshark";
+      ++ lib.optional config.programs.wireshark.enable "wireshark"
+      ++ lib.optional config.programs.gamemode.enable "gamemode"
+      ++ lib.optional config.programs.k3b.enable "cdrom";
     openssh.authorizedKeys.keys = vars.sshPubKeyAccess;
     hashedPasswordFile = config.sops.secrets.${passwordSecret}.path;
   };

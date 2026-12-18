@@ -22,11 +22,11 @@
 
   environment.persistence."/persist".directories = [ "/var/lib/cups" ];
 
-  # services.avahi = {
-  #   enable = true;
-  #   nssmdns4 = true;
-  #   openFirewall = true;
-  # };
+  services.avahi = {
+    enable = lib.mkDefault true;
+    nssmdns4 = lib.mkDefault true;
+    openFirewall = lib.mkDefault true;
+  };
 
   hardware.sane = {
     enable = lib.mkDefault true;
