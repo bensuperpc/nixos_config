@@ -15,19 +15,30 @@
 
   programs.virt-manager.enable = lib.mkDefault true;
 
-  virtualisation.waydroid.enable = lib.mkDefault true;
+  virtualisation = {
+    waydroid.enable = lib.mkDefault true;
+    spiceUSBRedirection.enable = lib.mkDefault true;
+    libvirtd = {
+      enable = lib.mkDefault true;
+      allowedBridges = [ "virbr0" ];
+      qemu = {
+        package = pkgs.qemu_kvm;
+        vhostUserPackages = [ pkgs.virtiofsd ];
+      };
+    };
+  };
 
-  virtualisation.libvirtd = {
-    enable = lib.mkDefault true;
-    allowedBridges = [ "virbr0" ];
-    qemu.package = pkgs.qemu_kvm;
-    qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+  networking.firewall.interfaces.virbr0 = {
+    allowedUDPPorts = [
+      53
+      67
+    ];
+    allowedTCPPorts = [ 53 ];
   };
 
   systemd.services.libvirtd.serviceConfig = {
     StateDirectory = "libvirt";
     RuntimeDirectory = "libvirt";
-    LoadCredentialEncrypted = lib.mkForce [ "" ];
   };
 
   # Run and build aarch64 binaries through qemu-user.

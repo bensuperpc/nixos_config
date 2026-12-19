@@ -15,6 +15,7 @@
     pkgs.heroic
     pkgs.lgogdownloader
     pkgs.lutris
+    pkgs.umu-launcher
     pkgs.moonlight-qt
   ];
 

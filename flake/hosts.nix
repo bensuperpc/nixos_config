@@ -7,7 +7,6 @@ let
   channels = {
     stable-2605 = {
       nixpkgs = inputs.nixpkgs-2605;
-      homeManager = inputs.home-manager-2605;
     };
     stable-2611 = {
       nixpkgs = inputs.nixpkgs-2611;

@@ -16,9 +16,12 @@
     mosh
     sshx
     weechat
+    ipcalc
+    wakeonlan
   ];
 
   programs = {
+    iftop.enable = lib.mkDefault true;
     mtr.enable = lib.mkDefault true;
     wireshark = {
       enable = lib.mkDefault true;

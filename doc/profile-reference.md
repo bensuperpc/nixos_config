@@ -30,7 +30,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 
 | File                                     | Content                                                                                      |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `desktop/base.nix`                       | Power management (power-profiles-daemon), hardware info and EFI tools, GPG agent |
+| `desktop/base.nix`                       | Hardware info and EFI tools, GPG agent, AppImage support |
 | `desktop/kde.nix`                        | KDE apps on top of what Plasma already installs                                              |
 | `desktop/terminals.nix`                  | Extra terminals                                                                              |
 | `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, CUPS printing and drivers, scanners, Avahi discovery, Nerd Fonts |
@@ -39,12 +39,12 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `internet/communication.nix`             | Chat, voice and mail                                                                         |
 | `internet/torrent.nix`                   | qBittorrent, Transmission (clients only)                                                     |
 | `internet/torrent-ports.nix`             | Opens the peer ports 6881 and 51413 (TCP and UDP)                                            |
-| `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, sshfs, OpenVPN, Tailscale, mosh, diagnostics, sshx, weechat |
+| `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, iftop, sshfs, OpenVPN, Tailscale, mosh, diagnostics, sshx, weechat |
 | `network/servers.nix`                    | Nginx, Caddy, Traefik, HAProxy, sslh packages (services stay off)                            |
 | `network/syncthing.nix`                  | Syncthing tray, opens ports 22000 and 21027 (the service itself is in Home Manager)          |
 | `network/vnc.nix`                        | TigerVNC                                                                                     |
 | `multimedia/`                            | The four bundles below                                                                       |
-| `multimedia/video.nix`                   | Video editing, players, codecs, downloaders, OBS Studio                                      |
+| `multimedia/video.nix`                   | Video editing, players, Jellyfin client, codecs, downloaders, OBS Studio                                      |
 | `multimedia/audio.nix`                   | Audio editing, DAW, notation, DJ, routing and effects, conversion, playback control          |
 | `multimedia/image.nix`                   | Image editing, DTP, tile maps, photo management, diagrams                                    |
 | `multimedia/documents.nix`               | Calibre, PDF tools, Typst, OCR, handwritten notes                                            |
@@ -54,20 +54,19 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `utilities/files.nix`                    | Transfer, encryption, file search; LocalSend (opens its port)                                |
 | `utilities/backup.nix`                   | Backup tools (restic, rustic, resticprofile)                                                 |
 | `games/`                                 | The four bundles below                                                                       |
-| `games/launchers.nix`                    | Steam (opens Remote Play and transfer ports), Heroic, Lutris, Moonlight, GameMode, gamescope |
+| `games/launchers.nix`                    | Steam (opens Remote Play and transfer ports), Heroic, Lutris, umu-launcher, Moonlight, GameMode, gamescope |
 | `games/emulators.nix`                    | Standalone console, arcade and computer emulators (no RetroArch)                             |
 | `games/minecraft.nix`                    | Prism Launcher and map tools                                                                 |
 | `games/native.nix`                       | Free games (Doom ports, strategy), KDE games (Plasma only)                                   |
-| `dev/`                                   | The bundles below (Clang, WebAssembly and embedded toolchains live in the devshells)         |
-| `dev/base.nix`                           | GCC and base build tools                                                                     |
-| `dev/cpp.nix`                            | C/C++ build systems, caching, quality, debugging                                             |
+| `dev/`                                   | The bundles below (cross toolchains and project libraries live in the devshells)             |
+| `dev/cpp.nix`                            | GCC, C/C++ build systems, caching, quality, debugging                                        |
 | `dev/python.nix`                         | Python 3.14, uv, Ruff (libraries live in the `python` devshell)                              |
 | `dev/rust.nix` / `go.nix` / `dotnet.nix` | Language toolchains and language servers                                                     |
 | `dev/qt.nix`                             | Qt Creator, KDE development tools (Plasma only)                                              |
 | `dev/ide.nix`                            | Pragtical (VS Code is in Home Manager)                                                       |
 | `dev/tools.nix`                          | Lint and Git tools, Bruno, benchmarks                                                        |
 | `dev/databases.nix`                      | SQLite and its browser, PostgreSQL, MariaDB, Valkey (packages only)                          |
-| `dev/modeling.nix`                       | Godot, Ogre, Blender, FreeCAD, MeshLab                                                       |
+| `dev/modeling.nix`                       | Godot, Blender, FreeCAD, MeshLab                                                             |
 | `dev/graphics.nix`                       | Vulkan and OpenGL diagnostics, Mesa OpenCL                                                   |
 | `dev/docs.nix`                           | Man pages, Doxygen, Zola, NixOS manuals                                                      |
 | `dev/nix.nix`                            | Nix cache, pinning, lint and inspection tools                                                |

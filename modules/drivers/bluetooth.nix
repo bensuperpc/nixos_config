@@ -15,10 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ pkgs.bluez-tools ];
 
-    environment.persistence."/persist".directories = [
-      "/var/lib/bluetooth"
-      "/var/lib/systemd/rfkill"
-    ];
+    environment.persistence."/persist".directories = [ "/var/lib/bluetooth" ];
 
     hardware.bluetooth = {
       enable = true;

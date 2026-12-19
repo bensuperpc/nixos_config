@@ -18,11 +18,4 @@ builtins.elem (lib.getName pkg) [
   # Pulled by vgmtrans
   "libbass"
   "libbassmidi"
-
-  # hardware.enableAllFirmware
-  "b43-firmware"
-  "broadcom-bt-firmware"
-  "facetimehd-firmware"
-  "facetimehd-calibration"
-  "xone-dongle-firmware"
 ]

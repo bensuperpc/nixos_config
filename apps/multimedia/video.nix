@@ -21,7 +21,7 @@
       mpvc
       haruna
       vlc
-      vlc-bittorrent
+      jellyfin-desktop
       # webtorrent_desktop
 
       # Codecs
@@ -60,6 +60,8 @@
       subtitleedit # Removed from nixpkgs after 26.05 (GTK 2)
       # losslesscut
     ]);
+
+  environment.sessionVariables.VLC_PLUGIN_PATH = "${pkgs.vlc-bittorrent}/lib";
 
   programs.obs-studio = {
     enable = lib.mkDefault true;

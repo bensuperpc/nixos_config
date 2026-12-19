@@ -25,12 +25,12 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 
 ```text
 .
-├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs
+├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs, manual ISO build
 ├── apps                # App bundles: plain package and service files, sorted in one folder per theme
 ├── assets              # Images
 ├── devshells           # Development shells
 ├── doc                 # Installation, options and app reference, devshells
-├── flake               # checks.nix (= CI), vm-*.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive)
+├── flake               # checks.nix (= CI), vm-*.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive), iso.nix (live ISO)
 ├── lib                 # Shared disko layout (GPT + ESP + LUKS + btrfs), unfree package allow-list
 ├── modules             # `common/` base config, `desktop/` Plasma session, `home/` Home Manager config, the rest is enabled with `myConfig.*`
 ├── pkgs                # Custom packages
@@ -188,7 +188,7 @@ nixos-rebuild switch --sudo --flake github:bensuperpc/nixos_config/dev#$(hostnam
 
 ## Documentation
 
-- [doc/installation.md](doc/installation.md): new host (nixos-anywhere), sops, Secure Boot, TPM2
+- [doc/installation.md](doc/installation.md): live ISO, new host (nixos-anywhere), sops, Secure Boot, TPM2
 - [doc/profile-reference.md](doc/profile-reference.md): `myConfig.*` options and app bundles
 - [doc/devshell.md](doc/devshell.md): development shells
 

@@ -1,8 +1,7 @@
-# What is personal: identity, SSH keys and hosts. Anything reusable goes in modules/home/.
 {
   lib,
-  osConfig,
   pkgs,
+  osConfig,
   ...
 }:
 let
@@ -64,15 +63,20 @@ in
 
   programs = {
     # Inert until a role enables git or jujutsu (modules/home/dev.nix).
-    git.settings = {
-      user = {
-        name = vars.fullName;
-        inherit (vars) email;
-        signingKey = "~/.ssh/${vars.defaultOnlineSSHKeyName}.pub";
+    git = {
+      settings = {
+        user = {
+          name = vars.fullName;
+          inherit (vars) email;
+          signingKey = "~/.ssh/${vars.defaultOnlineSSHKeyName}.pub";
+        };
+        commit.gpgSign = true;
+        tag.gpgSign = true;
+        gpg.format = "ssh";
       };
-      commit.gpgSign = true;
-      tag.gpgSign = true;
-      gpg.format = "ssh";
+      signing.allowedSigners = lib.concatMapStrings (key: ''
+        ${vars.email} ${key}
+      '') vars.sshPubKeySigning;
     };
 
     jujutsu.settings.user = {
@@ -103,5 +107,5 @@ in
     };
   };
 
-  services.syncthing.enable = lib.mkDefault (!osConfig.services.syncthing.enable);
+  services.syncthing.enable = lib.mkDefault (osConfig.services.syncthing.enable);
 }

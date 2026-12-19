@@ -5,3 +5,5 @@ tests/**/__pycache__/
 secrets/age/
 tests/**/build/
 .direnv/
+result*
+sbom-*

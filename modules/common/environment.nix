@@ -15,10 +15,7 @@ in
       zsh
       bashInteractive
     ];
-    systemPackages = [ pkgs.nano ];
     sessionVariables = {
-      EDITOR = "nano";
-      VISUAL = "nano";
       COLORTERM = "truecolor";
     };
     shellAliases = {

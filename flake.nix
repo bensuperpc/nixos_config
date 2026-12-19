@@ -75,6 +75,7 @@
       imports = [
         ./flake/hosts.nix # package sets, hosts (nixosConfigurations, colmenaHive)
         ./flake/dev.nix # formatter, packages, devShells
+        ./flake/iso.nix # live ISO
         ./flake/checks.nix # checks (= CI)
         # (needs KVM)
         ./flake/vm-ssh.nix # NixOS VM tests

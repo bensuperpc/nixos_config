@@ -5,7 +5,6 @@ let
   insecurePkgs = import pkgs.path {
     inherit (pkgs.stdenv.hostPlatform) system;
     config = {
-      allowUnfree = true;
       permittedInsecurePackages = [ "python-2.7.18.12" ];
     };
   };

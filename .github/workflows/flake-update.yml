@@ -2,7 +2,7 @@ name: Flake update
 
 on:
   schedule:
-    - cron: "0 */8 * * *"
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -21,15 +21,16 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.BASE }}
-      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/install-nix-action@v32
       - uses: DeterminateSystems/magic-nix-cache-action@v15
         with:
           use-flakehub: false
       - name: Update flake.lock
         id: update
+        shell: bash
         run: |
           nix flake update 2>&1 | tee "$RUNNER_TEMP/update.log"
           if git diff --quiet flake.lock; then

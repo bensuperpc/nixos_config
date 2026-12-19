@@ -28,6 +28,14 @@
     # curaengine
   ];
 
+  services.udev.packages = with pkgs; [
+    openocd
+    picotool
+    platformio-core.udev
+    probe-rs-tools
+    stlink
+  ];
+
   hardware.flipperzero.enable = lib.mkDefault true;
 
   # Logic analyzers (sigrok udev rules).
