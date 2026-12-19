@@ -48,11 +48,11 @@
       enable = lib.mkDefault osConfig.services.desktopManager.plasma6.enable;
       profiles.default.extensions = with pkgs.vscode-extensions; [
         ms-vscode.cpptools
-        ms-vscode.cpptools-extension-pack
+        ms-vscode.cmake-tools
         ms-vscode-remote.remote-containers
         ms-vscode.makefile-tools
         ms-python.python
-        ms-azuretools.vscode-docker
+        ms-azuretools.vscode-containers
         yzhang.markdown-all-in-one
         redhat.vscode-yaml
         jnoortheen.nix-ide

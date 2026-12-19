@@ -2,7 +2,7 @@
 {
   environment.persistence."/persist".directories = [ "/var/lib/fwupd" ];
 
-  hardware.enableAllFirmware = lib.mkDefault true;
+  hardware.enableRedistributableFirmware = lib.mkDefault true;
 
   services.fwupd.enable = lib.mkDefault true;
 }

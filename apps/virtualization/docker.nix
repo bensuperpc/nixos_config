@@ -5,9 +5,7 @@
 }:
 {
   environment.systemPackages = with pkgs; [
-    docker
     docker-compose
-    docker-buildx
     docker-color-output
     lazydocker
     compose2nix

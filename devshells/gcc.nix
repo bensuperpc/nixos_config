@@ -8,6 +8,13 @@ pkgs.mkShell {
     makeWrapper
   ];
   packages = with pkgs; [
+    autoconf
+    automake
+    gnumake
+    binutils
+    bison
+    groff
+    m4
     cmake
     ninja
     valgrind

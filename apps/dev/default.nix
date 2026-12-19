@@ -1,6 +1,5 @@
 {
   imports = [
-    ./base.nix
     ./cpp.nix
     ./python.nix
     ./rust.nix

@@ -45,12 +45,10 @@ in
 
         directories = [
           "/var/lib/nixos"
-          "/var/lib/systemd/timers"
-          "/var/lib/systemd/pstore"
+          "/var/lib/systemd"
           "/var/lib/lastlog"
           "/var/lib/logrotate"
         ]
-        ++ lib.optional config.systemd.coredump.enable "/var/lib/systemd/coredump"
         ++ lib.optional config.services.upower.enable "/var/lib/upower"
         ++ lib.optional config.services.accounts-daemon.enable "/var/lib/AccountsService"
         ++ lib.optional config.services.hardware.bolt.enable "/var/lib/boltd"

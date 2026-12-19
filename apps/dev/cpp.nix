@@ -1,6 +1,9 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
+    # Compiler
+    gcc
+
     # Cache and distributed builds
     sccache
     distcc

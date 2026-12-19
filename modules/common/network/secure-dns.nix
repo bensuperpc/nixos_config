@@ -60,7 +60,6 @@ in
             do-not-query-localhost = "no";
 
             prefetch = "yes";
-            cache-min-ttl = 900;
             cache-max-ttl = 86400;
             serve-expired = "yes";
             local-data = [ ''"mabox. IN A 192.168.1.1"'' ];
@@ -87,11 +86,6 @@ in
 
       networkmanager = {
         dns = "none";
-
-        settings.connection = {
-          "ipv4.ignore-auto-dns" = true;
-          "ipv6.ignore-auto-dns" = true;
-        };
       };
     };
   };

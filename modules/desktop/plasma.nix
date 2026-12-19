@@ -8,6 +8,7 @@
       group = "plasmalogin";
       mode = "0750";
     }
+    "/var/lib/power-profiles-daemon"
   ];
 
   services = {
@@ -17,8 +18,6 @@
     };
 
     displayManager.plasma-login-manager.enable = true;
-
-    xserver.enable = true;
   };
 
   boot.plymouth = {

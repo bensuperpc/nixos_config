@@ -10,7 +10,7 @@
       "dl-audio" =
         "yt-dlp -f bestaudio --extract-audio --embed-thumbnail --restrict-filenames --embed-metadata --embed-chapters --output \"%(title).200B [%(id)s].%(ext)s\"";
       "dl-video" =
-        "yt-dlp -f bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio --restrict-filenames --embed-thumbnail --embed-metadata --embed-chapters --output \"%(title).200B [%(id)s].%(ext)s\"";
+        "yt-dlp -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio\" --restrict-filenames --embed-thumbnail --embed-metadata --embed-chapters --output \"%(title).200B [%(id)s].%(ext)s\"";
     };
 
     firefox = {

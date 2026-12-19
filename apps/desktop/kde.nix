@@ -22,7 +22,6 @@
     kdePackages.plasma-disks
     kdePackages.plasma-welcome
     # kdePackages.wacomtablet
-    kdePackages.partitionmanager
     kdePackages.filelight
     kdePackages.isoimagewriter
     kdePackages.kdf
@@ -87,4 +86,5 @@
     kdePackages.kwordquiz
     kdePackages.blinken
   ];
+  programs.partition-manager.enable = lib.mkDefault true;
 }

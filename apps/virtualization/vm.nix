@@ -17,6 +17,14 @@
 
   virtualisation.waydroid.enable = lib.mkDefault true;
 
+  networking.firewall.interfaces.virbr0 = {
+    allowedUDPPorts = [
+      53
+      67
+    ];
+    allowedTCPPorts = [ 53 ];
+  };
+
   virtualisation.libvirtd = {
     enable = lib.mkDefault true;
     allowedBridges = [ "virbr0" ];
@@ -27,7 +35,6 @@
   systemd.services.libvirtd.serviceConfig = {
     StateDirectory = "libvirt";
     RuntimeDirectory = "libvirt";
-    LoadCredentialEncrypted = lib.mkForce [ "" ];
   };
 
   # Run and build aarch64 binaries through qemu-user.

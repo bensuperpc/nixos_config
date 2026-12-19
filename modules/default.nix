@@ -4,7 +4,6 @@
     ./drivers
     ./impermanence
     ./microvm
-    ./power-management.nix
     ./secureboot.nix
     ./snapper.nix
     ./tpm.nix

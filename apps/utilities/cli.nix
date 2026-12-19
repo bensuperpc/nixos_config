@@ -10,6 +10,7 @@
   environment.systemPackages = with pkgs; [
     ripgrep
     ripgrep-all
+    file
     # pwgen # Abandoned
     fd
     dust
@@ -34,7 +35,6 @@
     jhead
     parsync
     internetarchive
-    fff
     parallel
     xdelta
 
