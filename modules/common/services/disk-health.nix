@@ -10,6 +10,8 @@ in
 {
   config = lib.mkMerge [
     {
+      services.fstrim.enable = true;
+
       services.smartd = {
         enable = lib.mkDefault true;
         notifications.systembus-notify.enable = config.services.earlyoom.enableNotifications;

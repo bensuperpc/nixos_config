@@ -16,6 +16,7 @@
       opencode-desktop
       unsloth-desktop
       mcp-nixos
+      llmfit
 
       # Speech
       handy

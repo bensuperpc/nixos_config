@@ -1,8 +1,18 @@
 _: {
-  programs.nh.clean = {
+  programs.nh = {
     enable = true;
-    dates = "daily";
-    extraArgs = "--keep 3 --keep-since 7d";
+    flake = "github:bensuperpc/nixos_config";
+    clean = {
+      enable = true;
+      dates = "daily";
+      extraArgs = "--keep 3 --keep-since 7d";
+    };
+  };
+
+  nix.optimise = {
+    automatic = true;
+    dates = [ "5:00" ];
+    randomizedDelaySec = "45min";
   };
 
   # system = {

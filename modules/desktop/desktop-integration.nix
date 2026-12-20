@@ -8,7 +8,5 @@
   environment.sessionVariables = {
     # Enable Wayland for Electron apps (e.g. Discord, chromium-based browsers, etc.)
     NIXOS_OZONE_WL = "1";
-
-    BROWSER = "firefox";
   };
 }

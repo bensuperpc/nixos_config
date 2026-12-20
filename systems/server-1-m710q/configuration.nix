@@ -27,6 +27,10 @@ _: {
       tpm.enable = true;
       snapper.enable = true;
       impermanence.enable = true;
+
+      deploy.authorizedKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOa8mBcHUUSKkmZH+aLZjGFMGzYXYEAILTys6WuEzVow"
+      ];
     };
 
     microvm = {

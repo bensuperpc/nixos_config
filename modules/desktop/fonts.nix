@@ -10,6 +10,11 @@
       noto-fonts-lgc-plus
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
+
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.fira-code
+      nerd-fonts.hack
+      nerd-fonts.symbols-only
     ];
   };
 }

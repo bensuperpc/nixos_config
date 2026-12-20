@@ -74,4 +74,9 @@
       ];
     };
   };
+
+  home = {
+    packages = [ pkgs.ccache ];
+    sessionVariables.BROWSER = "firefox";
+  };
 }

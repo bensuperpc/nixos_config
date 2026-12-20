@@ -1,4 +1,6 @@
 _: {
+  zramSwap.enable = true;
+
   systemd.oomd.enable = false;
 
   services.earlyoom = {

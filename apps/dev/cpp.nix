@@ -5,6 +5,7 @@
     gcc
 
     # Cache and distributed builds
+    ccache
     sccache
     distcc
     icecream
@@ -18,6 +19,7 @@
     # Quality
     gcovr
     cppcheck
+    codechecker
     clang-analyzer
     clang-tools
     include-what-you-use
@@ -31,5 +33,6 @@
     valgrind
     heaptrack
     hotspot
+    kdePackages.massif-visualizer
   ];
 }

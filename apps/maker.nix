@@ -20,6 +20,8 @@
     srecord
 
     # 3D design and printing
+    freecad
+    meshlab
     openscad
     prusa-slicer
     klipper

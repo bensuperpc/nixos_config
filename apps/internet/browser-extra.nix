@@ -7,6 +7,7 @@
 
     # Extra
     brave
+    kdePackages.konqueror
     # ladybird # CVE-2026-58592
     servo
     dillo

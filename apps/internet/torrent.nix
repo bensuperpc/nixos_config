@@ -6,6 +6,7 @@
     qbittorrent-nox
     transmission_4
     transmission_4-qt
+    kdePackages.ktorrent
     mkbrr
   ];
 }

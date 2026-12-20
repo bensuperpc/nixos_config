@@ -15,7 +15,7 @@ in
     description = "SSH public keys allowed to log in as `deploy`, which has passwordless root for deployments for colmena";
   };
 
-  config = lib.mkIf (cfg.authorizedKeys != [ ]) {
+  config = {
     users.groups.deploy = { };
     users.users.deploy = {
       isSystemUser = true;
@@ -36,5 +36,12 @@ in
       }
     ];
     nix.settings.trusted-users = [ "deploy" ];
+
+    assertions = [
+      {
+        assertion = cfg.authorizedKeys != [ ];
+        message = "No deploy authorized keys specified";
+      }
+    ];
   };
 }

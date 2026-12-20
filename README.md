@@ -26,7 +26,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 ```text
 .
 ├── .github/workflows   # CI: gitleaks + `nix flake check`, scheduled flake.lock update PRs, manual ISO build
-├── apps                # App bundles: plain package and service files, sorted in one folder per theme
+├── apps                # App bundles: plain package and service files, sorted by theme
 ├── assets              # Images
 ├── devshells           # Development shells
 ├── doc                 # Installation, options and app reference, devshells
@@ -52,10 +52,10 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 }
 ```
 
-- A commented-out entry keeps the folder but removes the host from the flake outputs.
 - Without `ip`, a host is not a Colmena deployment target.
 - `buildOnTarget = false` makes Colmena build on the admin PC instead of the host (too small to build, e.g. the Pi).
 - Every listed host needs `myConfig.system.ageRecipient` ([sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix)), or evaluation fails.
+
 
 | Host             | Role                 | Status                       |
 | ---------------- | -------------------- | ---------------------------- |
@@ -113,13 +113,13 @@ services.printing.enable = false;                          # one service set by 
 disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
-| System role   | Content                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------- |
-| `server`      | Headless, Docker                                                                                         |
-| `family`      | Plasma: browser, multimedia, utilities, office, communication, torrent, files, backup                    |
-| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities (CLI, science), office                  |
-| `workstation` | `desktop` role + maker, security, development, virtualization, network servers                           |
-| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, VNC, Docker, games, AI |
+| System role   | Content                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `server`      | Headless, Docker                                                                                                      |
+| `family`      | Plasma: browser, multimedia, utilities, office, printing, education, antivirus, communication, torrent, files, backup |
+| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities, science, office, printing, education, antivirus     |
+| `workstation` | `desktop` role + maker, security audit, development, virtualization, network servers                                  |
+| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, VNC, Docker, games, AI              |
 
 Graphical roles all include the Plasma session (`modules/desktop/`) and the KDE apps (`apps/desktop/kde.nix`).
 
@@ -127,7 +127,7 @@ Graphical roles all include the Plasma session (`modules/desktop/`) and the KDE 
 | ------------- | ------------------------------------------------------------ |
 | `common`      | Every user: zsh, starship, direnv, tmux, CLI tools           |
 | `desktop`     | Plasma settings, Firefox, Chromium, mpv, KeePassXC           |
-| `dev`         | Git, jj, gh, ccache, pandoc, VS Code (only if Plasma is on)  |
+| `dev`         | Git, gh, pandoc, VS Code (only if Plasma is on)          |
 | `workstation` | `desktop` role + `dev` role                                  |
 
 Exact lists are in `roles/`, the Home Manager config itself in `modules/home/`, options and bundles in [doc/profile-reference.md](doc/profile-reference.md).

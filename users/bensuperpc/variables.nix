@@ -6,10 +6,6 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOa8mBcHUUSKkmZH+aLZjGFMGzYXYEAILTys6WuEzVow"
   ];
 
-  sshPubKeyDeploy = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOa8mBcHUUSKkmZH+aLZjGFMGzYXYEAILTys6WuEzVow"
-  ];
-
   sshPubKeySigning = [ ];
 
   localSSHKeyName = "id_ed25519_local_2026";

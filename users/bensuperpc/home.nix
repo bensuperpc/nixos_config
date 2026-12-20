@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  osConfig,
   ...
 }:
 let
@@ -107,5 +106,5 @@ in
     };
   };
 
-  services.syncthing.enable = lib.mkDefault (osConfig.services.syncthing.enable);
+  services.syncthing.enable = lib.mkDefault false;
 }

@@ -6,7 +6,7 @@
     #homepageLocation = "";
     extraOpts = {
       MetricsReportingEnabled = false;
-      NewTabPageLocation = "https://github.com/notifications";
+      NewTabPageLocation = "";
       PasswordManagerEnabled = false;
       SpellcheckEnabled = true;
       SpellcheckLanguage = [
@@ -14,5 +14,8 @@
         "en-US"
       ];
     };
+  };
+  programs.firefox = {
+    enable = lib.mkDefault true;
   };
 }

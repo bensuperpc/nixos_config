@@ -1,8 +1,8 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    vim-full
-    neovim
-    helix
+    godot
+    blender
+    tiled
   ];
 }

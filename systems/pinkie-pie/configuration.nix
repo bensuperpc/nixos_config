@@ -4,7 +4,7 @@ _: {
   imports = [
     ../../roles/system/desktop.nix
     ../../apps/maker.nix
-    ../../apps/security.nix
+    ../../apps/security/audit.nix
     ../../apps/dev
     ../../apps/games
     ../../apps/virtualization/docker.nix

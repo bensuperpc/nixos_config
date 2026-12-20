@@ -5,16 +5,14 @@
     ./rust.nix
     ./go.nix
     ./dotnet.nix
-    ./qt.nix
-    ./ide.nix
+    ./editors.nix
     ./tools.nix
     ./databases.nix
-    ./modeling.nix
+    ./gamedev.nix
     ./graphics.nix
     ./docs.nix
     # ./docs-zim.nix
     ./nix.nix
     ./devshells.nix
-    ./text.nix
   ];
 }

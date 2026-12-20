@@ -10,6 +10,13 @@
     beets
     playerctl
 
+    # Recording, ripping and mixing
+    kdePackages.krecorder
+    kdePackages.kwave
+    kdePackages.kmix
+    kdePackages.audex
+    kdePackages.audiocd-kio
+
     # Routing and effects
     qpwgraph
     easyeffects

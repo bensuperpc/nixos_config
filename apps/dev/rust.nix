@@ -9,6 +9,5 @@
     cargo-nextest
     cargo-audit
     bugstalker
-    uutils-coreutils
   ];
 }

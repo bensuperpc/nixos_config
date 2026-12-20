@@ -20,6 +20,8 @@
       qmplay2
       mpvc
       haruna
+      kdePackages.dragon
+      kdePackages.kamoso
       vlc
       jellyfin-desktop
       # webtorrent_desktop

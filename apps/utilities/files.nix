@@ -25,8 +25,11 @@
     mc
   ];
 
-  programs.localsend = {
-    enable = lib.mkDefault true;
-    openFirewall = lib.mkDefault true;
+  programs = {
+    localsend = {
+      enable = lib.mkDefault true;
+      openFirewall = lib.mkDefault true;
+    };
+    yazi.enable = lib.mkDefault true;
   };
 }

@@ -1,7 +1,5 @@
 { inputs, ... }:
 {
-  services.fstrim.enable = true;
-
   environment.etc.nixos-current-system-flake-src.source = inputs.self;
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
@@ -35,15 +33,6 @@
       # fallback = false;
 
       trusted-users = [ "root" ];
-    };
-
-    # auto-optimise-store hardlinks the store synchronously after every
-    # build, slowing each build down; this periodic timer does the same
-    # deduplication asynchronously instead.
-    optimise = {
-      automatic = true;
-      dates = [ "5:00" ];
-      randomizedDelaySec = "45min";
     };
   };
 }

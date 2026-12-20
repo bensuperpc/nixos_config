@@ -28,8 +28,6 @@
     kdePackages.kcron
     kdePackages.ksystemlog
     kdePackages.kjournald
-    kdePackages.kbackup
-    kdePackages.kup
     kdePackages.kleopatra
     kdePackages.yakuake
 
@@ -42,13 +40,11 @@
     kdePackages.kcharselect
     kdePackages.kclock
     kdePackages.kcolorchooser
-    kdePackages.kolourpaint
     kdePackages.kfind
     kdePackages.kalarm
     kdePackages.klevernotes
     kdePackages.korganizer
-    kdePackages.calligra
-    # neochat # Unsafe due olm dependency
+    # itinerary # Unsafe due olm dependency
 
     kdePackages.kmag
     kdePackages.kmousetool
@@ -56,35 +52,6 @@
 
     kdePackages.kget
     kdePackages.krfb
-    kdePackages.ktorrent
-    kdePackages.konqueror
-
-    # Multimedia
-    kdePackages.dragon
-    kdePackages.kamoso
-    kdePackages.krecorder
-    kdePackages.kwave
-    kdePackages.kmix
-    kdePackages.koko
-    kdePackages.kimageannotator
-    kdePackages.skanpage
-    kdePackages.audex
-    kdePackages.audiocd-kio
-
-    # Education
-    # itinerary # Unsafe due olm dependency
-    kdePackages.step
-    kdePackages.kig
-    kdePackages.kgeography
-    kdePackages.klettres
-    kdePackages.kbruch
-    kdePackages.kalk
-    kdePackages.kalgebra
-    kdePackages.cantor
-    kdePackages.artikulate
-    kdePackages.marble
-    kdePackages.kwordquiz
-    kdePackages.blinken
   ];
   programs.partition-manager.enable = lib.mkDefault true;
 }

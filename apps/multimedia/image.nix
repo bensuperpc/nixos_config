@@ -12,14 +12,15 @@
       upscayl
       pencil2d
       pixelorama
+      kdePackages.kolourpaint
       synfigstudio
-      scribus
-      tiled
 
       # Management and formats
       digikam
       photoprism
       vipsdisp
+      kdePackages.koko
+      kdePackages.kimageannotator
       libjpeg-tools
       libavif
       libwebp
@@ -28,7 +29,6 @@
       oxipng
       mediainfo
       exiftool
-      tesseract
 
       # Plotting and diagrams
       gnuplot

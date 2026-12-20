@@ -6,7 +6,7 @@
 let
   inherit (config.networking) hostName;
   inherit (config.myConfig.system) ageRecipient;
-  hostSopsFile = ../../../systems + "/${hostName}/secrets.yaml";
+  hostSopsFile = ../../systems + "/${hostName}/secrets.yaml";
   hasHostSopsFile = builtins.pathExists hostSopsFile;
 in
 {

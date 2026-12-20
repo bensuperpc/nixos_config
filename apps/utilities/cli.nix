@@ -28,7 +28,6 @@
     fdupes
     help2man
     jp2a
-    llmfit
     colorls
     xxhash
     libxml2 # xmllint
@@ -38,6 +37,7 @@
     parallel
     xdelta
     lsof
+    uutils-coreutils
     progress
 
     # Security

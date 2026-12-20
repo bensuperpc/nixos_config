@@ -8,8 +8,10 @@
     ./locales.nix
     ./tools.nix
     ./user.nix
+    ./secrets.nix
+    ./deploy.nix
     ./network
-    ./nixos
+    ./nix
     ./services
   ];
 }

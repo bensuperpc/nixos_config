@@ -1,13 +1,13 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     shellcheck
-    codechecker
     shfmt
     actionlint
     hadolint
     gitleaks
     gource
+    kdiff3
     lazygit
     glab
     git-absorb
@@ -20,6 +20,8 @@
     xh
     scc
     osv-scanner
+    kdePackages.umbrello
+    kdePackages.lokalize
 
     # Benchmark
     stress-ng
@@ -28,7 +30,4 @@
     phoronix-test-suite
     perf
   ];
-  programs = {
-    yazi.enable = lib.mkDefault true;
-  };
 }

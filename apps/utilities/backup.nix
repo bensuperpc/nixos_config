@@ -5,5 +5,7 @@
     rustic
     restic-browser
     resticprofile
+    kdePackages.kbackup
+    kdePackages.kup
   ];
 }

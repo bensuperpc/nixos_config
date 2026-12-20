@@ -57,7 +57,5 @@ in
     });
   '';
 
-  myConfig.system.deploy.authorizedKeys = vars.sshPubKeyDeploy;
-
   home-manager.users.${vars.user} = { };
 }

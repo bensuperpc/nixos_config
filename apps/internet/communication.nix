@@ -6,6 +6,8 @@
     telegram-desktop
     signal-desktop
     element-desktop
+    # neochat # Unsafe due olm dependency
+    weechat
     mumble
 
     # Mail

@@ -15,7 +15,6 @@
     tcpdump
     mosh
     sshx
-    weechat
     ipcalc
     wakeonlan
   ];
