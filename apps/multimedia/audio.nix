@@ -8,7 +8,6 @@
     flacon
     vgmtrans
     beets
-    playerctl
 
     # Recording, ripping and mixing
     kdePackages.krecorder

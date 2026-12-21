@@ -34,5 +34,6 @@
     heaptrack
     hotspot
     kdePackages.massif-visualizer
+    bloaty
   ];
 }

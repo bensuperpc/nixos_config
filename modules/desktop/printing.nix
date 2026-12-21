@@ -1,7 +1,5 @@
 { lib, pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.kdePackages.skanpage ];
-
   environment.persistence."/persist".directories = [ "/var/lib/cups" ];
 
   services.avahi = {

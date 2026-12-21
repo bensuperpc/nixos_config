@@ -109,19 +109,19 @@ home-manager.users.bensuperpc.imports = [
 Exceptions on a host:
 
 ```nix
-services.printing.enable = false;                          # one service set by a bundle
+services.printing.enable = false;                          # one service set by a role
 disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
 | System role   | Content                                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `server`      | Headless, Docker                                                                                                      |
-| `family`      | Plasma: browser, multimedia, utilities, office, printing, education, antivirus, communication, torrent, files, backup |
-| `desktop`     | Plasma: terminals, network tools, browser, multimedia, utilities, science, office, printing, education, antivirus     |
+| `server`      | Headless: Docker, Tailscale, CLI and system tools                                                                     |
+| `family`      | Plasma: browser, multimedia, system tools, office, education, antivirus, communication, torrent, files, backup        |
+| `desktop`     | Plasma: terminals, network tools, Tailscale, browser, multimedia, utilities, science, office, education, antivirus    |
 | `workstation` | `desktop` role + maker, security audit, development, virtualization, network servers                                  |
-| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, VNC, Docker, games, AI              |
+| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI                   |
 
-Graphical roles all include the Plasma session (`modules/desktop/`) and the KDE apps (`apps/desktop/kde.nix`).
+Graphical roles all include the Plasma session with printing and scanning (`modules/desktop/`) and the KDE apps (`apps/desktop/kde.nix`).
 
 | Home role     | Content                                                      |
 | ------------- | ------------------------------------------------------------ |

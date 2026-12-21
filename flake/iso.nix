@@ -21,6 +21,8 @@ let
       environment.systemPackages = with pkgs; [
         disko
         git
+        curl
+        wet
       ];
     };
 in

@@ -17,7 +17,7 @@ Main typed `myConfig.*` options, set in `systems/<host>/configuration.nix` (the 
 | `myConfig.system.impermanence.enable`   | `false`                        | `/persist` bind mounts, root rolled back to `@root-blank` at each boot              |
 | `myConfig.system.snapper.enable`        | `false`                        | Snapper btrfs snapshots                                                             |
 
-There is no option for the desktop: the graphical system roles import `modules/desktop/` (Plasma 6).
+There is no option for the desktop: the graphical system roles import `modules/desktop/` (Plasma 6, audio, fonts, Flatpak, GPG agent, AppImage, printing and scanning).
 
 ## App bundles
 
@@ -31,26 +31,24 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 
 | File                                     | Content                                                                                                                  |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `desktop/base.nix`                       | GPG agent, AppImage support                                                                                              |
-| `desktop/kde.nix`                        | KDE apps that complete Plasma (system tools, accessibility, personal organisers), on top of what Plasma already installs |
+| `desktop/kde.nix`                        | KDE apps on top of Plasma's own: system tools, hardware info, accessibility, personal organisers                         |
 | `desktop/education.nix`                  | KDE education apps                                                                                                       |
-| `desktop/terminals.nix`                  | Extra terminals                                                                                                          |
-| `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, PDF tools, Calibre, Typst, Scribus, OCR, handwritten notes                      |
-| `desktop/printing.nix`                   | CUPS printing and drivers, scanners, Avahi discovery                                                                     |
+| `desktop/terminals.nix`                  | Extra terminals, Yakuake                                                                                                 |
+| `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, PDF tools, Calibre, Kiwix, draw.io, Typst, Scribus, OCR, handwritten notes      |
 | `internet/browser.nix`                   | Chromium policies (Firefox and Chromium themselves are in Home Manager)                                                  |
 | `internet/browser-extra.nix`             | Tor Browser, LibreWolf, Brave, Konqueror, Servo, CLI browsers                                                            |
 | `internet/communication.nix`             | Chat, voice, mail and IRC                                                                                                |
 | `internet/torrent.nix`                   | qBittorrent, Transmission, KTorrent (clients only)                                                                       |
 | `internet/torrent-ports.nix`             | Opens the peer ports 6881 and 51413 (TCP and UDP)                                                                        |
-| `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, iftop, sshfs, OpenVPN, Tailscale, mosh, diagnostics, sshx                                 |
+| `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, iftop, sshfs, OpenVPN, TigerVNC, mosh, diagnostics, sshx                                  |
+| `network/tailscale.nix`                  | Tailscale                                                                                                                |
 | `network/servers.nix`                    | Nginx, Caddy, Traefik, HAProxy, sslh packages (services stay off)                                                        |
 | `network/syncthing.nix`                  | Syncthing user service and tray, opens ports 22000 and 21027                                                             |
-| `network/vnc.nix`                        | TigerVNC                                                                                                                 |
 | `multimedia/`                            | The three bundles below                                                                                                  |
-| `multimedia/video.nix`                   | Video editing, players, webcam, Jellyfin client, codecs, downloaders, OBS Studio                                         |
+| `multimedia/video.nix`                   | Video editing, players, webcam, Jellyfin client, video codecs, downloaders, OBS Studio                                   |
 | `multimedia/audio.nix`                   | Audio editing, recording, CD ripping, DAW, notation, DJ, routing and effects, conversion, playback control               |
-| `multimedia/image.nix`                   | Image editing and viewing, photo management, diagrams                                                                    |
-| `utilities/system.nix`                   | Monitoring, hardware info, disk and filesystem tools, compression, data recovery, offline reader                         |
+| `multimedia/image.nix`                   | Image editing and viewing, photo management, image formats                                                               |
+| `utilities/system.nix`                   | Monitoring, hardware info, disk and filesystem tools, compression, data recovery (no GUI)                                |
 | `utilities/cli.nix`                      | ripgrep, fd, jq, openssl and other command line and security tools, uutils coreutils, nix-ld, comma                      |
 | `utilities/files.nix`                    | Transfer, encryption, file search and managers; LocalSend (opens its port)                                               |
 | `utilities/backup.nix`                   | Backup tools (restic, rustic, resticprofile, KBackup, Kup)                                                               |
@@ -69,7 +67,7 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `dev/databases.nix`                      | SQLite and its browser, PostgreSQL, MariaDB, Valkey (packages only)                                                      |
 | `dev/gamedev.nix`                        | Godot, Blender, Tiled                                                                                                    |
 | `dev/graphics.nix`                       | Vulkan and OpenGL diagnostics, Mesa OpenCL                                                                               |
-| `dev/docs.nix`                           | Man pages, Doxygen, Zola, NixOS manuals                                                                                  |
+| `dev/docs.nix`                           | Man pages, Doxygen, help2man, Graphviz, Mermaid, Zola, NixOS manuals                                                     |
 | `dev/nix.nix`                            | Nix cache, pinning, lint and inspection tools                                                                            |
 | `dev/devshells.nix`                      | `gcc` and `rust` devshells usable without Internet                                                                       |
 | `virtualization/docker.nix`              | Docker and Compose, ports of the default bridge on 127.0.0.1                                                             |

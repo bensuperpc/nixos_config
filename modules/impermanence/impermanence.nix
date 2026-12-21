@@ -49,20 +49,12 @@ in
           "/var/lib/lastlog"
           "/var/lib/logrotate"
         ]
-        ++ lib.optional config.services.upower.enable "/var/lib/upower"
-        ++ lib.optional config.services.accounts-daemon.enable "/var/lib/AccountsService"
-        ++ lib.optional config.services.hardware.bolt.enable "/var/lib/boltd"
         ++ lib.optional (config.security.acme.certs != { }) "/var/lib/acme"
         ++ lib.optional config.services.caddy.enable "/var/lib/caddy";
 
         files = [
           "/etc/machine-id"
           "/etc/adjtime"
-
-          "/etc/ssh/ssh_host_ed25519_key"
-          "/etc/ssh/ssh_host_ed25519_key.pub"
-          "/etc/ssh/ssh_host_rsa_key"
-          "/etc/ssh/ssh_host_rsa_key.pub"
         ];
       };
     }

@@ -2,8 +2,6 @@
 {
   programs.k3b.enable = lib.mkDefault true;
 
-  services.hardware.bolt.enable = lib.mkDefault true;
-
   environment.systemPackages = with pkgs; [
     kdePackages.oxygen
     kdePackages.oxygen-icons
@@ -29,7 +27,8 @@
     kdePackages.ksystemlog
     kdePackages.kjournald
     kdePackages.kleopatra
-    kdePackages.yakuake
+    hardinfo2
+    lshw-gui
 
     wayland-utils
     wl-clipboard

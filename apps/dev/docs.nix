@@ -8,6 +8,8 @@
     doxygen
     zola
     mermaid-cli
+    graphviz
+    help2man
   ];
 
   documentation = {

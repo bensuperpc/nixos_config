@@ -8,5 +8,6 @@
     foot
     xterm
     kitty
+    kdePackages.yakuake
   ];
 }

@@ -26,12 +26,10 @@
     glow
     dos2unix
     fdupes
-    help2man
     jp2a
     colorls
     xxhash
     libxml2 # xmllint
-    jhead
     parsync
     internetarchive
     parallel

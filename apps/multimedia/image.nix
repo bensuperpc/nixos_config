@@ -29,11 +29,9 @@
       oxipng
       mediainfo
       exiftool
-
-      # Plotting and diagrams
-      gnuplot
-      graphviz
-      drawio
+      jhead
+      libheif
+      openjph
     ])
     # Fails to build against phonon 4.12 on 26.11 and unstable
     ++ [ pkgsSets.stable-2605.kphotoalbum ];

@@ -5,7 +5,6 @@
     virt-viewer
     qemu
     quickemu
-    spice-gtk
   ];
 
   environment.persistence."/persist".directories = [

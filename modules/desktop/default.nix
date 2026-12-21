@@ -5,5 +5,6 @@
     ./flatpak.nix
     ./fonts.nix
     ./plasma.nix
+    ./printing.nix
   ];
 }

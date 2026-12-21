@@ -9,6 +9,8 @@
       mode = "0750";
     }
     "/var/lib/power-profiles-daemon"
+    "/var/lib/upower"
+    "/var/lib/AccountsService"
   ];
 
   services = {

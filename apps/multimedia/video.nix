@@ -40,10 +40,8 @@
       av1an
       ab-av1
       libcamera
-      openjph
       x264
       x265
-      libheif
       libde265
 
       # Conversion
