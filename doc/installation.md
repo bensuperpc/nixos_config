@@ -23,10 +23,7 @@ _: {
     ../../users/bensuperpc
   ];
 
-  home-manager.users.bensuperpc.imports = [
-    ../../users/bensuperpc/home.nix
-    ../../roles/home/desktop.nix
-  ];
+  home-manager.users.bensuperpc.imports = [ ../../roles/home/desktop.nix ];
 
   myConfig = {
     drivers.gpu.intel = {

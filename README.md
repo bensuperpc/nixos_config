@@ -100,10 +100,7 @@ imports = [
   ../../users/daisy
 ];
 
-home-manager.users.bensuperpc.imports = [
-  ../../users/bensuperpc/home.nix # personal: git identity, SSH keys and hosts
-  ../../roles/home/desktop.nix
-];
+home-manager.users.bensuperpc.imports = [ ../../roles/home/desktop.nix ];
 ```
 
 Exceptions on a host:

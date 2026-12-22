@@ -19,7 +19,6 @@ _: {
   ];
 
   home-manager.users.bensuperpc.imports = [
-    ../../users/bensuperpc/home.nix
     ../../roles/home/workstation.nix
   ];
 

@@ -8,10 +8,6 @@ _: {
     ../../users/bensuperpc
   ];
 
-  home-manager.users.bensuperpc.imports = [
-    ../../users/bensuperpc/home.nix
-  ];
-
   myConfig = {
     drivers.gpu.intel = {
       enable = true;

@@ -57,5 +57,5 @@ in
     });
   '';
 
-  home-manager.users.${vars.user} = { };
+  home-manager.users.${vars.user}.imports = [ ./home.nix ];
 }
