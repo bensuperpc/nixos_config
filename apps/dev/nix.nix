@@ -20,5 +20,6 @@
     pkgs.nix-du
     pkgs.nix-fast-build
     pkgs.nvd
+    pkgs.nix-update
   ];
 }

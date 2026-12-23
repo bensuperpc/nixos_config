@@ -22,7 +22,7 @@ let
         disko
         git
         curl
-        wet
+        wget
       ];
     };
 in
