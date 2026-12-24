@@ -1,12 +1,9 @@
 { inputs, lib, ... }:
 let
-  isoModule =
-    { modulesPath, pkgs, ... }:
+  commonModule =
+    { pkgs, ... }:
     {
-      imports = [
-        "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
-        ../modules/common/locales.nix
-      ];
+      imports = [ ../modules/common/locales.nix ];
 
       nixpkgs.hostPlatform = "x86_64-linux";
 
@@ -23,15 +20,28 @@ let
         git
         curl
         wget
+        colmena
+        gnumake
       ];
     };
+
+  mkIso =
+    profile:
+    (inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        commonModule
+        "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/${profile}.nix"
+      ];
+    }).config.system.build.isoImage;
 in
 {
   perSystem =
     { system, ... }:
     {
       packages = lib.optionalAttrs (system == "x86_64-linux") {
-        iso = (inputs.nixpkgs.lib.nixosSystem { modules = [ isoModule ]; }).config.system.build.isoImage;
+        iso = mkIso "installation-cd-minimal";
+        iso-graphical = mkIso "installation-cd-graphical-calamares-plasma6";
+        iso-new-kernel = mkIso "installation-cd-minimal-new-kernel";
       };
     };
 }

@@ -46,11 +46,12 @@ The official NixOS live USB works. `flake/iso.nix` builds one that also has the 
 
 ```bash
 nix build .#iso                              # result/iso/*.iso
+nix build .#iso-graphical                    # or: same with GUI
 lsblk                                        # find the USB stick
 sudo cp result/iso/*.iso /dev/sdX && sync    # erases /dev/sdX
 ```
 
-With this ISO, skip `passwd root`. In [Run the install](#run-the-install), drop the `read -rs SSHPASS` line and replace `--env-password` with `-i ~/.ssh/id_ed25519_bensuperpc_2027`.
+With ISO, skip `passwd root`. In [Run the install](#run-the-install), drop the `read -rs SSHPASS` line and replace `--env-password` with `-i ~/.ssh/id_ed25519_bensuperpc_2027`.
 
 To repair an installed host, mount its disk (it asks for the LUKS passphrase and formats nothing), then enter the system. This needs the network:
 

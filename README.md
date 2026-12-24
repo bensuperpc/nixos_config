@@ -61,7 +61,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | ---------------- | -------------------- | ---------------------------- |
 | `server-1-m710q` | full                 | installed (enrolled in sops) |
 | `celestia`       | full                 | installed (enrolled in sops) |
-| `rainbow-dash`   | full                 | not installed (disabled)     |
+| `rainbow-dash`   | full                 | installed (enrolled in sops) |
 | `fluttershy`     | server               | not installed (disabled)     |
 | `pi-zero2`       | server, Raspberry Pi | not installed (disabled)     |
 | `luna`           | family               | WIP (disabled)               |

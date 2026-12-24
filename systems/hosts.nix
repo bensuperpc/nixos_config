@@ -10,9 +10,12 @@
     ip = "192.168.1.179";
     deployUser = "deploy";
   };
+  rainbow-dash = {
+    ip = "192.168.1.253";
+    deployUser = "deploy";
+  };
 
   # Not installed yet.
-  # rainbow-dash.ip = "192.168.1.112";
   # fluttershy.ip = "192.168.1.32";
   # pi-zero2 = {
   #   ip = "192.168.1.60";
