@@ -62,7 +62,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | `server-1-m710q` | full                 | installed (enrolled in sops) |
 | `celestia`       | full                 | installed (enrolled in sops) |
 | `rainbow-dash`   | full                 | installed (enrolled in sops) |
-| `fluttershy`     | server               | not installed (disabled)     |
+| `fluttershy`     | desktop-minimal      | installed (enrolled in sops) |
 | `pi-zero2`       | server, Raspberry Pi | not installed (disabled)     |
 | `luna`           | family               | WIP (disabled)               |
 | `pinkie-pie`     | desktop              | WIP (disabled)               |
@@ -110,15 +110,16 @@ services.printing.enable = false;                          # one service set by 
 disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
 ```
 
-| System role   | Content                                                                                                               |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `server`      | Headless: Docker, Tailscale, CLI and system tools                                                                     |
-| `family`      | Plasma: browser, multimedia, system tools, office, education, antivirus, communication, torrent, files, backup        |
-| `desktop`     | Plasma: terminals, network tools, Tailscale, browser, multimedia, utilities, science, office, education, antivirus    |
-| `workstation` | `desktop` role + maker, security audit, development, virtualization, network servers                                  |
-| `full`        | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI                   |
+| System role       | Content                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `server`          | Headless: Docker, Tailscale, CLI and system tools                                                              |
+| `family`          | Plasma: browser, multimedia, system tools, office, education, antivirus, communication, torrent, files, backup |
+| `desktop-minimal` | Plasma: browser, LibreOffice, VLC, Haruna, Tailscale, CLI and system tools                                     |
+| `desktop`         | `desktop-minimal` role + KDE apps, terminals, network tools, multimedia, science, office, education, antivirus |
+| `workstation`     | `desktop` role + maker, security audit, development, virtualization, network servers                           |
+| `full`            | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI            |
 
-Graphical roles all include the Plasma session with printing and scanning (`modules/desktop/`) and the KDE apps (`apps/desktop/kde.nix`).
+Graphical roles all include the Plasma session with printing and scanning (`modules/desktop/`), and all but `desktop-minimal` the KDE apps (`apps/desktop/kde.nix`).
 
 | Home role     | Content                                                      |
 | ------------- | ------------------------------------------------------------ |

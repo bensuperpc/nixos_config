@@ -4,6 +4,7 @@ keys:
   - &server_1_m710q age17ht0wefecdy2ef04e6gjr3zkakj8uzffx47q9dss2mnssurqn9pq02kjcf
   - &celestia age1w5h3c970j7zvczjnpjze6ucdzefj9kaxvkk0qc3u864s4y257ghqrk6z77
   - &rainbow_dash age12rm8r397exuyhx2yl8mdux8mrr376zlnwdmqkkv3wj565wnrrdqqr9cyy5
+  - &fluttershy age105skc2xqcfh45tyqxvtjpxaepzqsx9relwgj3df3gvjkdvdrtgcs6maaxk
 
 creation_rules:
   - path_regex: systems/server-1-m710q/secrets\.yaml$
@@ -21,3 +22,8 @@ creation_rules:
       - age:
           - *admin_bensuperpc
           - *rainbow_dash
+  - path_regex: systems/fluttershy/secrets\.yaml$
+    key_groups:
+      - age:
+          - *admin_bensuperpc
+          - *fluttershy

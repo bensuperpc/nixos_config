@@ -14,9 +14,13 @@
     ip = "192.168.1.253";
     deployUser = "deploy";
   };
+  fluttershy = {
+    ip = "192.168.1.138"; # Wi-Fi
+    deployUser = "deploy";
+    buildOnTarget = false;
+  };
 
   # Not installed yet.
-  # fluttershy.ip = "192.168.1.32";
   # pi-zero2 = {
   #   ip = "192.168.1.60";
   #   deployUser = "deploy";
