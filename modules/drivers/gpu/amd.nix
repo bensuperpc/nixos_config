@@ -15,6 +15,8 @@ in
   config = lib.mkIf cfg.enable {
     environment.persistence."/persist".directories = [ "/etc/lact" ];
 
+    environment.systemPackages = [ pkgs.libva-utils ];
+
     services.lact.enable = lib.mkDefault true;
 
     hardware.graphics = {

@@ -58,7 +58,7 @@ in
                   crypttabExtraOpts = [
                     "fido2-device=auto"
                     "tpm2-device=auto"
-                    "token-timeout=40"
+                    "token-timeout=45"
                   ];
                 };
                 content = {

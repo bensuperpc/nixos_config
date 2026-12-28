@@ -7,6 +7,7 @@
     ngspice
 
     # Flashing and embedded buses
+    android-tools
     rpi-imager
     arduino-ide
     avrdude

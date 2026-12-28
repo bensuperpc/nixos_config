@@ -6,6 +6,8 @@
 
   nix = {
     channel.enable = false;
+    daemonCPUSchedPolicy = "batch";
+    daemonIOSchedClass = "idle";
 
     settings = {
       experimental-features = [

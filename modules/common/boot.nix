@@ -21,8 +21,9 @@ in
       efi.canTouchEfiVariables = lib.mkDefault true;
       systemd-boot = {
         enable = lib.mkDefault true;
-        configurationLimit = 5;
+        configurationLimit = 8;
         editor = false;
+        memtest86.enable = true;
       };
     };
     initrd = {

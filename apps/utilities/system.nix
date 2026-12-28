@@ -22,6 +22,7 @@
       efivar
 
       # Disks and filesystems
+      btdu
       compsize
       dosfstools
       exfatprogs

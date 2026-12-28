@@ -48,6 +48,9 @@ in
           intel-compute-runtime
         ];
     };
-    environment.systemPackages = [ pkgs.intel-gpu-tools ];
+    environment.systemPackages = with pkgs; [
+      intel-gpu-tools
+      libva-utils
+    ];
   };
 }
