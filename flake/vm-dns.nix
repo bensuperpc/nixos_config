@@ -15,8 +15,6 @@
           environment.persistence."/persist".enableWarnings = false;
           environment.systemPackages = [ pkgs.dig ];
         };
-
-        # No Internet in the VM: only the local record can be resolved.
         testScript = ''
           machine.wait_for_unit("unbound.service")
           machine.wait_for_unit("dnscrypt-proxy.service")

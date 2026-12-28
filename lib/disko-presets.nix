@@ -56,6 +56,7 @@ in
                   allowDiscards = true;
                   bypassWorkqueues = true;
                   crypttabExtraOpts = [
+                    "tries=4"
                     "fido2-device=auto"
                     "tpm2-device=auto"
                     "token-timeout=45"
