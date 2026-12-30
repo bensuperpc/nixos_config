@@ -4,6 +4,7 @@ _: {
   imports = [
     ./hardware-configuration.nix
     ./disko.nix
+    # ../../modules/usb-unlock.nix
     ../../roles/system/full.nix
     ../../users/bensuperpc
   ];

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgsSets, ... }:
 {
   environment.systemPackages = with pkgs; [
     shellcheck
@@ -13,7 +13,7 @@
     git-absorb
     git-cliff
     git-filter-repo
-    commitizen
+    pkgsSets.stable-2611.commitizen
     bruno
     just
     watchexec

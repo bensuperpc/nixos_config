@@ -10,14 +10,13 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 
 ## Highlights
 
-- Flake deployed with Colmena (checked to build exactly `nixosConfigurations`)
-- Open source only, unfree packages need an explicit entry in `lib/unfree-predicate.nix`
-- NixOS VM tests in `flake/vm-ssh.nix` and `flake/vm-dns.nix`, run by `nix flake check` (need KVM)
-- A host is a system role (`roles/system/`) + users (`users/`), and picks one home role (`roles/home/`) per user
-- Typed `myConfig.*` options for hardware and system settings
 - Home Manager and KDE Plasma 6
+- Flake deployed with Colmena on multiple hosts
+- Open source only (except firmware and few packages)
+- A system role + users/home role, per host and per user respectively
+- NixOS VM tests + ISO images generation
 - Declarative partitioning (disko), impermanence, sops-nix secrets
-- One nixpkgs channel per host (`unstable` by default, or `stable-2611`), single packages pinned to a channel (including 26.05) with `pkgsSets`
+- Multiple nixpkgs channels per host with `pkgsSets`
 - Devshells for C/C++, WebAssembly, embedded, Qt6, Rust etc...
 - `microvm.nix` host support (WIP)
 
@@ -30,9 +29,9 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 ├── assets              # Images
 ├── devshells           # Development shells
 ├── doc                 # Installation, options and app reference, devshells
-├── flake               # checks.nix (= CI), vm-*.nix (VM tests), dev.nix (formatter, devshells), hosts.nix (hosts, Colmena hive), iso.nix (live ISO)
+├── flake               # checks, VM tests, formatter, devshells, hosts, Colmena hive, iso generation
 ├── lib                 # Shared disko layout (GPT + ESP + LUKS + btrfs), unfree package allow-list
-├── modules             # `common/` base config, `desktop/` Plasma session, `home/` Home Manager config, the rest is enabled with `myConfig.*`
+├── modules             # `common/` base config, `desktop/` Plasma session, `home/` Home Manager config etc...
 ├── pkgs                # Custom packages
 ├── roles               # Lists of imports. `system/`: one per host, `home/`: one per user
 ├── systems             # `hosts.nix` inventory, then one folder per host
@@ -52,11 +51,6 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 }
 ```
 
-- Without `ip`, a host is not a Colmena deployment target.
-- `buildOnTarget = false` makes Colmena build on the admin PC instead of the host (too small to build, e.g. the Pi).
-- Every listed host needs `myConfig.system.ageRecipient` ([sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix)), or evaluation fails.
-
-
 | Host             | Role                 | Status                       |
 | ---------------- | -------------------- | ---------------------------- |
 | `server-1-m710q` | full                 | installed (enrolled in sops) |
@@ -68,6 +62,8 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | `pinkie-pie`     | desktop              | WIP (disabled)               |
 
 New host: [doc/installation.md](doc/installation.md).
+
+For [sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix).
 
 ## Composing a host
 
@@ -88,38 +84,15 @@ flowchart LR
   flake --> out["nixosConfigurations<br/>colmenaHive (hosts with an ip)"]
 ```
 
-A host imports one system role, its users and any extra bundle, then picks one home role per user (no role means `common` only):
 
-```nix
-imports = [
-  ./hardware-configuration.nix
-  ./disko.nix
-  ../../roles/system/family.nix
-  ../../apps/games/minecraft.nix
-  ../../users/bensuperpc
-  ../../users/daisy
-];
-
-home-manager.users.bensuperpc.imports = [ ../../roles/home/desktop.nix ];
-```
-
-Exceptions on a host:
-
-```nix
-services.printing.enable = false;                          # one service set by a role
-disabledModules = [ ../../apps/internet/torrent.nix ];     # a whole bundle (a mistyped path is silently ignored)
-```
-
-| System role       | Content                                                                                                        |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| `server`          | Headless: Docker, Tailscale, CLI and system tools                                                              |
-| `family`          | Plasma: browser, multimedia, system tools, office, education, antivirus, communication, torrent, files, backup |
-| `desktop-minimal` | Plasma: browser, LibreOffice, VLC, Haruna, Tailscale, CLI and system tools                                     |
-| `desktop`         | `desktop-minimal` role + KDE apps, terminals, network tools, multimedia, science, office, education, antivirus |
-| `workstation`     | `desktop` role + maker, security audit, development, virtualization, network servers                           |
-| `full`            | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI            |
-
-Graphical roles all include the Plasma session with printing and scanning (`modules/desktop/`), and all but `desktop-minimal` the KDE apps (`apps/desktop/kde.nix`).
+| System role       | Content                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `server`          | Headless: Docker, Tailscale, CLI and system tools                                                                                                |
+| `family`          | Plasma: browser, downloaders, multimedia without production tools, system tools, office, education, antivirus, communication, torrent, files, backup |
+| `desktop-minimal` | Plasma: browser, LibreOffice, VLC, Haruna, downloaders, Tailscale, CLI and system tools                                                                  |
+| `desktop`         | `desktop-minimal` role + KDE apps, terminals, network tools, multimedia, science, extra office tools, education, antivirus                       |
+| `workstation`     | `desktop` role + maker, security audit, development, virtualization, network servers                                                             |
+| `full`            | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI                                              |
 
 | Home role     | Content                                                      |
 | ------------- | ------------------------------------------------------------ |

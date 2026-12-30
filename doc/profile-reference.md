@@ -34,20 +34,26 @@ Only open source packages by default: `lib/unfree-predicate.nix` is the allow-li
 | `desktop/kde.nix`                        | KDE apps on top of Plasma's own: system tools, hardware info, accessibility, personal organisers                         |
 | `desktop/education.nix`                  | KDE education apps                                                                                                       |
 | `desktop/terminals.nix`                  | Extra terminals, Yakuake                                                                                                 |
-| `desktop/office.nix`                     | LibreOffice, dictionaries, LanguageTool, PDF tools, Calibre, Kiwix, draw.io, Typst, Scribus, OCR, handwritten notes      |
+| `desktop/office.nix`                     | LibreOffice, spelling and hyphenation dictionaries                                                                       |
+| `desktop/office-extra.nix`               | LanguageTool, PDF tools, Calibre, Kiwix, draw.io, Typst, Scribus, OCR, handwritten notes                                 |
 | `internet/browser.nix`                   | Chromium policies (Firefox and Chromium themselves are in Home Manager)                                                  |
 | `internet/browser-extra.nix`             | Tor Browser, LibreWolf, Brave, Konqueror, Servo, CLI browsers                                                            |
 | `internet/communication.nix`             | Chat, voice, mail and IRC                                                                                                |
+| `internet/downloaders.nix`               | yt-dlp, gallery-dl and two graphical video and media downloaders                                                         |
 | `internet/torrent.nix`                   | qBittorrent, Transmission, KTorrent (clients only)                                                                       |
 | `internet/torrent-ports.nix`             | Opens the peer ports 6881 and 51413 (TCP and UDP)                                                                        |
 | `network/tools.nix`                      | Wireshark, nmap, tcpdump, mtr, iftop, sshfs, OpenVPN, TigerVNC, mosh, diagnostics, sshx                                  |
 | `network/tailscale.nix`                  | Tailscale                                                                                                                |
 | `network/servers.nix`                    | Nginx, Caddy, Traefik, HAProxy, sslh packages (services stay off)                                                        |
 | `network/syncthing.nix`                  | Syncthing user service and tray, opens ports 22000 and 21027                                                             |
-| `multimedia/`                            | The three bundles below                                                                                                  |
-| `multimedia/video.nix`                   | Video editing, players, webcam, Jellyfin client, video codecs, downloaders, OBS Studio                                   |
-| `multimedia/audio.nix`                   | Audio editing, recording, CD ripping, DAW, notation, DJ, routing and effects, conversion, playback control               |
-| `multimedia/image.nix`                   | Image editing and viewing, photo management, image formats                                                               |
+| `multimedia/`                            | The seven bundles below                                                                                                  |
+| `multimedia/players.nix`                 | VLC, Haruna                                                                                                              |
+| `multimedia/video.nix`                   | Other players, webcam, Jellyfin client, video codecs, conversion, optical media                                          |
+| `multimedia/video-production.nix`        | Video and subtitle editing, upscaling, OBS Studio                                                                        |
+| `multimedia/audio.nix`                   | Music player, audio editing, recording, CD ripping, routing and effects, conversion, playback control                    |
+| `multimedia/audio-production.nix`        | DAW, trackers, notation, DJ, synthesizer                                                                                 |
+| `multimedia/image.nix`                   | GIMP and KolourPaint, viewing, photo management, image formats                                                           |
+| `multimedia/image-production.nix`        | Painting, vector and RAW editing, upscaling, animation, pixel art                                                        |
 | `utilities/system.nix`                   | Monitoring, hardware info, disk and filesystem tools, compression, data recovery (no GUI)                                |
 | `utilities/cli.nix`                      | ripgrep, fd, jq, openssl and other command line and security tools, uutils coreutils, nix-ld, comma                      |
 | `utilities/files.nix`                    | Transfer, encryption, file search and managers; LocalSend (opens its port)                                               |

@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  pkgsSets,
+  ...
+}:
 {
   environment.systemPackages =
     (with pkgs; [
@@ -15,7 +20,7 @@
       opencode
       opencode-desktop
       unsloth-desktop
-      mcp-nixos
+      pkgsSets.stable-2611.mcp-nixos
       llmfit
 
       # Speech
@@ -31,7 +36,7 @@
 
   services.ollama = {
     enable = lib.mkDefault true;
-    package = pkgs.ollama-vulkan;
+    package = pkgsSets.stable-2611.ollama-vulkan;
   };
 
   environment.persistence."/persist".directories = [ "/var/lib/private/ollama" ];

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgsSets, ... }:
 {
   environment.systemPackages = with pkgs; [
     # Compiler
@@ -19,7 +19,7 @@
     # Quality
     gcovr
     cppcheck
-    codechecker
+    pkgsSets.stable-2611.codechecker
     clang-analyzer
     clang-tools
     include-what-you-use

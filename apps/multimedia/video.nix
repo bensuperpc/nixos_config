@@ -1,74 +1,40 @@
+{ pkgs, ... }:
 {
-  lib,
-  pkgs,
-  pkgsSets,
-  ...
-}:
-{
-  environment.systemPackages =
-    (with pkgs; [
-      # Editing
-      video-compare
-      kdePackages.kdenlive
-      # openshot-qt
-      shotcut
-      # natron # Broken
+  environment.systemPackages = with pkgs; [
+    # Playback
+    qmplay2
+    mpvc
+    kdePackages.dragon
+    kdePackages.kamoso
+    jellyfin-desktop
+    # webtorrent_desktop
 
-      obs-studio-plugins.obs-vkcapture
+    # Codecs
+    ffmpeg-full
+    svt-av1
+    svt-av1-hdr
+    rav1e
+    rav1d
+    libaom
+    vvenc
+    libvpx
+    xeve
+    xevd
+    av1an
+    ab-av1
+    libcamera
+    x264
+    x265
+    libde265
 
-      # Playback
-      qmplay2
-      mpvc
-      haruna
-      kdePackages.dragon
-      kdePackages.kamoso
-      vlc
-      jellyfin-desktop
-      # webtorrent_desktop
+    # Conversion
+    handbrake
 
-      # Codecs
-      ffmpeg-full
-      svt-av1
-      svt-av1-hdr
-      rav1e
-      rav1d
-      libaom
-      vvenc
-      libvpx
-      xeve
-      xevd
-      av1an
-      ab-av1
-      libcamera
-      x264
-      x265
-      libde265
+    # Optical media
+    mkvtoolnix
+    libaacs
+  ];
 
-      # Conversion
-      handbrake
-      video2x
-
-      # Optical media and downloaders
-      mkvtoolnix
-      libaacs
-      yt-dlp
-      gallery-dl
-      video-downloader
-      media-downloader
-    ])
-    ++ (with pkgsSets.stable-2605; [
-      subtitleedit # Removed from nixpkgs after 26.05 (GTK 2)
-      # losslesscut
-    ]);
-
+  # BitTorrent plugin for VLC: not in players.nix, to keep it off the minimal desktop.
   environment.sessionVariables.VLC_PLUGIN_PATH = "${pkgs.vlc-bittorrent}/lib";
-
-  programs.obs-studio = {
-    enable = lib.mkDefault true;
-    plugins = with pkgs.obs-studio-plugins; [
-      obs-vkcapture
-      obs-pipewire-audio-capture
-      obs-backgroundremoval
-    ];
-  };
 }

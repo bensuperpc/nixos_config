@@ -4,10 +4,15 @@
     ../../apps/desktop/education.nix
     ../../apps/desktop/kde.nix
     ../../apps/desktop/office.nix
+    ../../apps/desktop/office-extra.nix
     ../../apps/internet/browser.nix
     ../../apps/internet/communication.nix
+    ../../apps/internet/downloaders.nix
     ../../apps/internet/torrent.nix
-    ../../apps/multimedia
+    ../../apps/multimedia/players.nix
+    ../../apps/multimedia/video.nix
+    ../../apps/multimedia/audio.nix
+    ../../apps/multimedia/image.nix
     ../../apps/security/antivirus.nix
     ../../apps/utilities/backup.nix
     ../../apps/utilities/files.nix

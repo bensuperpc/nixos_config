@@ -6,8 +6,8 @@
     audiosource
     lame
     flacon
-    vgmtrans
     beets
+    strawberry
 
     # Recording, ripping and mixing
     kdePackages.krecorder
@@ -19,15 +19,6 @@
     # Routing and effects
     qpwgraph
     easyeffects
-
-    # Production, notation and playback
-    ardour
-    musescore
-    mixxx
-    strawberry
-    lmms
-    furnace
-    fluidsynth
   ];
 
   services.playerctld.enable = lib.mkDefault true;

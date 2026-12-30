@@ -2,18 +2,10 @@
 {
   environment.systemPackages =
     (with pkgs; [
-      # Editing and animation
-      krita
+      # Basic editing
       gimp
       imagemagick
-      darktable
-      inkscape
-      rawtherapee
-      upscayl
-      pencil2d
-      pixelorama
       kdePackages.kolourpaint
-      synfigstudio
 
       # Management and formats
       digikam

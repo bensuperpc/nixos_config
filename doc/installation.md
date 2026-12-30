@@ -33,6 +33,7 @@ _: {
     system = {
       tpm.enable = true;
       impermanence.enable = true;
+      deploy.authorizedKeys = [ "ssh-ed25519 AAAA..." ];
     };
   };
 
@@ -202,6 +203,12 @@ export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
 File=systems/server-1-m710q/secrets.yaml
 ```
 
+A host can also decrypt its own file, so to edit it there, load its SSH key instead of `keys.txt` (`/etc/ssh/` without impermanence):
+
+```bash
+export SOPS_AGE_KEY=$(sudo cat /persist/etc/ssh/ssh_host_ed25519_key | nix run nixpkgs#ssh-to-age -- -private-key)
+```
+
 | Task                                            | Command                                                            |
 | ----------------------------------------------- | ------------------------------------------------------------------ |
 | Add, change or remove a value (opens `$EDITOR`) | `sops edit $File`                                                  |
@@ -209,10 +216,11 @@ File=systems/server-1-m710q/secrets.yaml
 | Read one value                                  | `sops decrypt --extract '["api"]["token"]' $File`                  |
 | After changing the recipients in `.sops.yaml`   | `sops updatekeys -y $File`                                         |
 
-- **Never use `sops set`**: it once broke this repository's secrets file (wrong MAC, missing key).
-- Before deploying, check that the **whole** file decrypts: `sops decrypt $File > /dev/null && echo OK`.
+**Never use `sops set`**: it once broke this repository's secrets file (wrong MAC, missing key).
 
-Declare a new secret in Nix too. `nix flake check` fails if a declared secret is missing from the host file.
+Before deploying, check that the **whole** file decrypts: `sops decrypt $File > /dev/null && echo OK`.
+
+Declare a new secret in Nix too, `nix flake check` fails if a declared secret is missing from the host file.
 
 ```nix
 sops.secrets."api/token" = { };                        # key ["api"]["token"] of the host file
@@ -292,21 +300,19 @@ sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --tpm2-device=auto --tpm2-p
 
 ## LUKS header backup
 
-Recommended:
+A damaged LUKS header makes the disk unreadable, even with the right passphrase. Back it up and keep the file on another disk:
 
 ```bash
 sudo cryptsetup luksHeaderBackup /dev/disk/by-partlabel/luks --header-backup-file luks-header-server-1-m710q.img
 ```
 
-Restore **if needed**:
+To restore it:
 
 ```bash
 sudo cryptsetup luksHeaderRestore /dev/disk/by-partlabel/luks --header-backup-file luks-header-server-1-m710q.img
 ```
 
-## Change password
-
-### Change the LUKS passphrase for the encrypted disk
+## Change the LUKS passphrase
 
 On the host:
 
