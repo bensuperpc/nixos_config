@@ -43,7 +43,7 @@ _: {
 
 ## Live ISO
 
-The official NixOS live USB works. `flake/iso.nix` builds one that also has the `sshPubKeyAccess` key for `root`, the French keyboard, flakes, `git` and `disko`:
+The official NixOS live USB works, `flake/iso.nix` builds one that also has the `sshPubKeyAccess` key for `root`, the French keyboard, flakes, `git` and `disko`:
 
 ```bash
 nix build .#iso                              # result/iso/*.iso
@@ -52,7 +52,7 @@ lsblk                                        # find the USB stick
 sudo cp result/iso/*.iso /dev/sdX && sync    # erases /dev/sdX
 ```
 
-With ISO, skip `passwd root`. In [Run the install](#run-the-install), drop the `read -rs SSHPASS` line and replace `--env-password` with `-i ~/.ssh/id_ed25519_bensuperpc_2027`.
+With ISO, skip `passwd root`, in [Run the install](#run-the-install), drop the `read -rs SSHPASS` line and replace `--env-password` with `-i ~/.ssh/id_ed25519_bensuperpc_2027`.
 
 To repair an installed host, mount its disk (it asks for the LUKS passphrase and formats nothing), then enter the system. This needs the network:
 
@@ -296,6 +296,33 @@ With `--tpm2-pcrs=0+1+2+7`, a firmware update (`fwupdmgr` included), a BIOS sett
 ```bash
 sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --wipe-slot=tpm2
 sudo systemd-cryptenroll /dev/disk/by-partlabel/luks --tpm2-device=auto --tpm2-pcrs=0+1+2+7
+```
+
+## USB stick for LUKS auto-unlock
+
+Prepare the stick, with the right partition instead of `/dev/sdX1`:
+
+```bash
+lsblk -o NAME,SIZE,MODEL,LABEL
+sudo mkfs.vfat -n UNLOCK /dev/sdX1   # erases the partition
+```
+
+Then on each host, after a [backup of the LUKS header](#luks-header-backup):
+
+```bash
+KEY=/mnt/$(hostname).key
+sudo mount /dev/disk/by-label/UNLOCK /mnt
+sudo dd if=/dev/urandom of=$KEY bs=512 count=8
+sudo cryptsetup luksAddKey --key-slot 1 /dev/disk/by-partlabel/luks $KEY   # fails if slot 1 is used
+sudo cryptsetup config /dev/disk/by-partlabel/luks --key-slot 1 --priority prefer
+sudo cryptsetup open --test-passphrase --key-file $KEY -v /dev/disk/by-partlabel/luks
+sudo umount /mnt
+```
+
+To remove the USB key from the LUKS configuration, use:
+
+```bash
+sudo cryptsetup luksKillSlot /dev/disk/by-partlabel/luks 1
 ```
 
 ## LUKS header backup

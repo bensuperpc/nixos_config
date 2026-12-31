@@ -6,14 +6,25 @@
 let
   vars = import ./variables.nix;
 
-  sshKeys = lib.unique [
+  sshPostQuantumKeys = [
     vars.localSSHKeyName
-    vars.githubSSHKeyName
     vars.gitlabSSHKeyName
-    vars.codebergSSHKeyName
     vars.forgejoSSHKeyName
+    vars.codebergSSHKeyName
+  ];
+  sshLegacyKeys = lib.unique [
+    vars.githubSSHKeyName
     vars.defaultOnlineSSHKeyName
   ];
+
+  generateSshKey = keyType: keyName: ''
+    if [ ! -f "$HOME/.ssh/${keyName}" ]; then
+      install -d -m 700 "$HOME/.ssh"
+      ${pkgs.openssh}/bin/ssh-keygen -t ${keyType} -f "$HOME/.ssh/${keyName}" -N "" -C "${vars.email}"
+      chmod 600 "$HOME/.ssh/${keyName}"
+      chmod 644 "$HOME/.ssh/${keyName}.pub"
+    fi
+  '';
 
   sshHosts = {
     "github.com".key = vars.githubSSHKeyName;
@@ -49,19 +60,12 @@ in
     };
 
     activation.generateSshKey = lib.hm.dag.entryAfter [ "installPackages" ] (
-      lib.concatMapStringsSep "\n" (keyName: ''
-        if [ ! -f "$HOME/.ssh/${keyName}" ]; then
-          install -d -m 700 "$HOME/.ssh"
-          ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -a 256 -f "$HOME/.ssh/${keyName}" -N "" -C "${vars.email}"
-          chmod 600 "$HOME/.ssh/${keyName}"
-          chmod 644 "$HOME/.ssh/${keyName}.pub"
-        fi
-      '') sshKeys
+      lib.concatMapStrings (generateSshKey "mldsa44-ed25519") sshPostQuantumKeys
+      + lib.concatMapStrings (generateSshKey "ed25519") sshLegacyKeys
     );
   };
 
   programs = {
-    # Inert until a role enables git or jujutsu (modules/home/dev.nix).
     git = {
       settings = {
         user = {

@@ -8,13 +8,13 @@
 
   sshPubKeySigning = [ ];
 
-  localSSHKeyName = "id_ed25519_local_2026";
+  localSSHKeyName = "local_2027";
 
-  githubSSHKeyName = "id_ed25519_github_2026";
-  gitlabSSHKeyName = "id_ed25519_gitlab_2026";
-  codebergSSHKeyName = "id_ed25519_codeberg_2026";
-  forgejoSSHKeyName = "id_ed25519_forgejo_2026";
-  defaultOnlineSSHKeyName = "id_ed25519_github_2026";
+  githubSSHKeyName = "github_2027";
+  gitlabSSHKeyName = "gitlab_2027";
+  codebergSSHKeyName = "codeberg_2027";
+  forgejoSSHKeyName = "forgejo_2027";
+  defaultOnlineSSHKeyName = "github_2027";
 
   extraGroups = [
     "networkmanager"

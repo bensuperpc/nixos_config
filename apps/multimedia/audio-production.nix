@@ -7,6 +7,5 @@
     musescore
     mixxx
     fluidsynth
-    vgmtrans
   ];
 }
