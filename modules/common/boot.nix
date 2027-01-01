@@ -24,6 +24,7 @@ in
         configurationLimit = 8;
         editor = false;
         memtest86.enable = true;
+        netbootxyz.enable = true;
       };
     };
     initrd = {

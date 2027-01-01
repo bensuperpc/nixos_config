@@ -62,6 +62,7 @@ in
     activation.generateSshKey = lib.hm.dag.entryAfter [ "installPackages" ] (
       lib.concatMapStrings (generateSshKey "mldsa44-ed25519") sshPostQuantumKeys
       + lib.concatMapStrings (generateSshKey "ed25519") sshLegacyKeys
+      # mldsa87-p384
     );
   };
 

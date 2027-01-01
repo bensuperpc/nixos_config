@@ -61,9 +61,7 @@ Personal NixOS flake for my desktops, servers and a few family machines.
 | `luna`           | family               | WIP (disabled)               |
 | `pinkie-pie`     | desktop              | WIP (disabled)               |
 
-New host: [doc/installation.md](doc/installation.md).
-
-For [sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix).
+New host: [doc/installation.md](doc/installation.md), including [sops enrollment](doc/installation.md#enroll-the-host-in-sops-nix).
 
 ## Composing a host
 
@@ -85,14 +83,14 @@ flowchart LR
 ```
 
 
-| System role       | Content                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `server`          | Headless: Docker, Tailscale, CLI and system tools                                                                                                |
-| `family`          | Plasma: browser, downloaders, multimedia without production tools, system tools, office, education, antivirus, communication, torrent, files, backup |
-| `desktop-minimal` | Plasma: browser, LibreOffice, VLC, Haruna, downloaders, Tailscale, CLI and system tools                                                                  |
-| `desktop`         | `desktop-minimal` role + KDE apps, terminals, network tools, multimedia, science, extra office tools, education, antivirus                       |
-| `workstation`     | `desktop` role + maker, security audit, development, virtualization, network servers                                                             |
-| `full`            | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI                                              |
+| System role       | Content                                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server`          | Headless: Docker, Tailscale, CLI and system tools                                                                                                              |
+| `family`          | Plasma: KDE apps, browser, downloaders, multimedia without production tools, system tools, office, education, antivirus, communication, torrent, files, backup |
+| `desktop-minimal` | Plasma: browser, LibreOffice, VLC, Haruna, downloaders, Tailscale, CLI and system tools                                                                        |
+| `desktop`         | `desktop-minimal` role + KDE apps, terminals, network tools, multimedia, science, extra office tools, education, antivirus                                     |
+| `workstation`     | `desktop` role + maker, security audit, development, virtualization, network servers                                                                           |
+| `full`            | `workstation` + extra browsers, communication, torrent, files, backup, Syncthing, Docker, games, AI                                                            |
 
 | Home role     | Content                                                      |
 | ------------- | ------------------------------------------------------------ |

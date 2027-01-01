@@ -140,6 +140,8 @@
       };
     };
 
+    kwin.nightLight.enable = true;
+
     configFile = {
       baloofilerc."Basic Settings"."Indexing-Enabled" = false;
     };
